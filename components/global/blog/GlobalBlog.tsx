@@ -9,7 +9,9 @@ import Link from "next/link";
 import type { BlogPost } from "@/components/blog/BlogExperience";
 import { BlogContent } from "@/components/blog/BlogContent";
 import { DIR, localeBlogPath, type GlobalLocale } from "@/lib/global/config";
-import { BLOG_COPY, formatBlogDate } from "@/lib/global/blogCopy";
+import { BLOG_COPY, BLOG_TAGS_LABEL, formatBlogDate } from "@/lib/global/blogCopy";
+// BLOG EK ALANLAR (ADDITIVE, 29 Kas 2026): ürün kartı (mağazayla aynı ProductCard) + etiketler.
+import { ProductCard, type Product } from "@/components/home/ProductCard";
 
 function BlogCard({ locale, post, priority = false }: { locale: GlobalLocale; post: BlogPost; priority?: boolean }) {
   const t = BLOG_COPY[locale];
@@ -51,7 +53,7 @@ export function GlobalBlogList({ locale, posts }: { locale: GlobalLocale; posts:
 }
 
 /** /<dil>/blog/<slug> — tek yazı. */
-export function GlobalBlogArticle({ locale, post }: { locale: GlobalLocale; post: BlogPost }) {
+export function GlobalBlogArticle({ locale, post, productCards }: { locale: GlobalLocale; post: BlogPost; productCards?: Record<string, { card: Product; href: string }> }) {
   const t = BLOG_COPY[locale];
   const date = formatBlogDate(locale, post.publishedAt);
   return (
@@ -66,11 +68,29 @@ export function GlobalBlogArticle({ locale, post }: { locale: GlobalLocale; post
           </header>
           {post.image ? (
             <div className="v80-frame v80-blog-cover">
-              <img src={post.image} alt={post.title} className="v80-img" loading="eager" decoding="async" />
+              <img src={post.image} alt={post.imageAlt || post.title} className="v80-img" loading="eager" decoding="async" />
             </div>
           ) : null}
           {post.excerpt ? <p className="v80-blog-lead" style={{ marginBottom: 28 }}>{post.excerpt}</p> : null}
-          <BlogContent content={post.content} fallback={post.excerpt} />
+          <BlogContent
+            content={post.content}
+            fallback={post.excerpt}
+            productSlot={(slug) => {
+              const hit = productCards?.[slug];
+              return hit ? (
+                <div style={{ maxWidth: 320, margin: "32px auto" }}>
+                  <ProductCard product={hit.card} idx={0} href={hit.href} />
+                </div>
+              ) : null;
+            }}
+          />
+          {post.tags && post.tags.length > 0 ? (
+            <nav aria-label={BLOG_TAGS_LABEL[locale]} className="v80-blog-tags">
+              {post.tags.map((tag) => (
+                <Link key={tag.path} href={tag.path} className="v80-blog-chip">{tag.label}</Link>
+              ))}
+            </nav>
+          ) : null}
           <div className="v80-blog-cta">
             <h2>{t.ctaTitle}</h2>
             <Link href={`/${locale}`} className="v80-btn">{t.ctaButton}</Link>

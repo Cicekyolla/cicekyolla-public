@@ -22,7 +22,50 @@ export type InlineNode =
 export type BlockNode =
   | { type: "h2"; inline: InlineNode[] }
   | { type: "p"; inline: InlineNode[] }
-  | { type: "ul"; items: InlineNode[][] };
+  | { type: "ul"; items: InlineNode[][] }
+  // ADDITIVE (29 Kas 2026): `[[urun:slug]]` kısa kodu → ürün kartı yuvası.
+  | { type: "product"; slug: string };
+
+// ---------------------------------------------------------------------------
+// KISA KODLAR (ADDITIVE, 29 Kas 2026)
+//   [[urun:slug]]   → kendi satırında: ürün kartı (ürün aktif değilse kart HİÇ basılmaz).
+// Desteklenmeyen / hatalı kısa kod sitede metin olarak GÖRÜNMEZ; Blog Merkezi editörü
+// aynı kuralla uyarı verir. `[[` içermeyen içerikte davranış bugünküyle birebir aynıdır.
+// ---------------------------------------------------------------------------
+const SHORTCODE_ANY = /\[\[[^\]\n]*\]\]/g;
+const SHORTCODE_LINE = /^\[\[\s*([^\]:\s]+)\s*:\s*([^\]\s]+)\s*\]\]$/;
+const PRODUCT_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+/** Satır tek başına geçerli bir ürün kısa koduysa slug, değilse null. */
+export function productShortcodeSlug(line: string): string | null {
+  const m = SHORTCODE_LINE.exec(line.trim());
+  if (!m || m[1].toLowerCase() !== "urun") return null;
+  const slug = m[2].toLowerCase();
+  return PRODUCT_SLUG.test(slug) ? slug : null;
+}
+
+/** İçerikteki ürün kısa kodlarının slug'ları (yinelenmeden, yazıldığı sırayla). */
+export function extractProductSlugs(content: string): string[] {
+  if (typeof content !== "string" || !content.includes("[[")) return [];
+  const out: string[] = [];
+  for (const raw of content.split("\n")) {
+    const slug = productShortcodeSlug(raw);
+    if (slug && !out.includes(slug)) out.push(slug);
+  }
+  return out;
+}
+
+/** Desteklenmeyen / yanlış yerde duran kısa kodlar (editör uyarısı için; sitede basılmazlar). */
+export function unsupportedShortcodes(content: string): string[] {
+  if (typeof content !== "string" || !content.includes("[[")) return [];
+  const out: string[] = [];
+  for (const raw of content.split("\n")) {
+    const line = raw.trim();
+    if (productShortcodeSlug(line)) continue;
+    for (const m of line.matchAll(SHORTCODE_ANY)) if (!out.includes(m[0])) out.push(m[0]);
+  }
+  return out;
+}
 
 /** Yalnız site içi yollar ve http(s) adresleri geçer. javascript:/data: reddedilir. */
 export function safeHref(raw: string): string | null {
@@ -35,7 +78,9 @@ export function safeHref(raw: string): string | null {
 }
 
 /** Satır içi işaretlemeyi düğümlere çevirir. Eşleşmeyen işaretler düz metin kalır. */
-export function parseInline(text: string): InlineNode[] {
+export function parseInline(input: string): InlineNode[] {
+  // Satır içinde kalan kısa kod metin olarak basılmaz (`[[` yoksa metin aynen kalır).
+  const text = input.includes("[[") ? input.replace(SHORTCODE_ANY, "").replace(/ {2,}/g, " ").trim() : input;
   const nodes: InlineNode[] = [];
   // Sıra önemli: bağlantı → kalın → italik. Kalın (**) italikten (*) önce denenir.
   const pattern = /\[([^\]\n]+)\]\(([^)\s]+)\)|\*\*([^*\n]+)\*\*|\*([^*\n]+)\*/g;
@@ -76,13 +121,26 @@ export function parseBlogContent(content: string): BlockNode[] {
 
     const flushParagraph = () => {
       if (buffer.length === 0) return;
-      blocks.push({ type: "p", inline: parseInline(buffer.join(" ")) });
+      const joined = buffer.join(" ");
       buffer = [];
+      // Yalnız kısa koddan oluşan (desteklenmeyen) paragraf boş <p> bırakmaz.
+      if (joined.includes("[[") && !joined.replace(SHORTCODE_ANY, "").trim()) return;
+      blocks.push({ type: "p", inline: parseInline(joined) });
     };
 
     let i = 0;
     while (i < lines.length) {
       const line = lines[i];
+
+      if (line.startsWith("[[")) {
+        const productSlug = productShortcodeSlug(line);
+        if (productSlug) {
+          flushParagraph();
+          blocks.push({ type: "product", slug: productSlug });
+          i += 1;
+          continue;
+        }
+      }
 
       if (line.startsWith("## ")) {
         flushParagraph();
