@@ -325,6 +325,10 @@
 .v80 .v80-blog-back { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8125rem; font-weight: 600; color: var(--v80-primary-strong); text-decoration: none; }
 .v80 .v80-blog-back:focus-visible { outline: 2px solid var(--v80-primary); outline-offset: 3px; border-radius: 4px; }
 .v80 .v80-blog-cover { margin: 28px 0 32px; aspect-ratio: 16 / 9; border-radius: var(--v80-radius-lg); }
+/* Blog etiketleri (ADDITIVE, 29 Kas 2026) — mevcut .v80-blog-chip görünümü, bağlantı olarak. */
+.v80 .v80-blog-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--v80-line, rgba(0,0,0,0.08)); }
+.v80 .v80-blog-tags .v80-blog-chip { padding: 7px 14px; font-size: 0.8125rem; text-decoration: none; }
+.v80 .v80-blog-tags .v80-blog-chip:hover, .v80 .v80-blog-tags .v80-blog-chip:focus-visible { background: var(--v80-primary); color: var(--v80-bg); }
 .v80 .v80-blog-cta { margin-top: 48px; padding: 32px; border-radius: var(--v80-radius-lg); background: var(--v80-dark); color: var(--v80-bg); }
 .v80 .v80-blog-cta h2 { font-family: var(--v80-font-serif); font-weight: 300; font-size: 1.75rem; margin: 0 0 18px; color: var(--v80-bg); }
 @media (max-width: 1024px) {

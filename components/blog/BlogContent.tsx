@@ -47,7 +47,12 @@ function Inline({ nodes }: { nodes: InlineNode[] }) {
   );
 }
 
-export function BlogContent({ content, fallback }: { content: string; fallback: string }) {
+/**
+ * `productSlot` (ADDITIVE, 29 Kas 2026): `[[urun:slug]]` kısa kodunun yerine basılacak öğeyi verir.
+ * Sayfa ürünü önceden çözer; ürün aktif değilse null döner → kart HİÇ basılmaz (kırık kart yok).
+ * Prop verilmezse kısa kod yine görünmez; `[[` içermeyen içerikte çıktı bugünküyle aynıdır.
+ */
+export function BlogContent({ content, fallback, productSlot }: { content: string; fallback: string; productSlot?: (slug: string) => React.ReactNode }) {
   const blocks = parseBlogContent(content);
 
   if (blocks.length === 0) {
@@ -57,6 +62,10 @@ export function BlogContent({ content, fallback }: { content: string; fallback: 
   return (
     <>
       {blocks.map((block, i) => {
+        if (block.type === "product") {
+          const node = productSlot ? productSlot(block.slug) : null;
+          return node ? <div key={i} data-blog-product={block.slug}>{node}</div> : null;
+        }
         if (block.type === "h2") {
           return (
             <h2

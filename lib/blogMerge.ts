@@ -66,8 +66,37 @@ export function fromBlock(b: ManagedBlock): BlogPost | null {
   // GLOBAL BLOG MERKEZİ (ADDITIVE): alan yoksa çıktı bugünküyle birebir aynı.
   const translationKey = str(b.translationKey).trim();
   if (translationKey) post.translationKey = translationKey;
+  // BLOG EK ALANLAR (ADDITIVE, 29 Kas 2026): alan yoksa çıktı bugünküyle birebir aynı.
+  const id = str(b.id).trim();
+  if (id) post.id = id;
+  const tags = parseTags(b.tags);
+  if (tags.length > 0) post.tags = tags;
+  const imageAlt = str(b.imageAlt).trim();
+  if (imageAlt) post.imageAlt = imageAlt;
+  if (b.faqSchema === true || str(b.faqSchema).trim().toLowerCase() === "true") post.faqSchema = true;
 
   return post;
+}
+
+export const MAX_BLOG_TAGS = 12;
+
+/**
+ * Etiketler: yalnız SİTE İÇİ yol ("/..." — "//" ve şema reddedilir) + görünen ad. Aynı yol bir kez.
+ * Bozuk kayıt sessizce düşer; sayfa hiçbir koşulda site dışına etiket bağlantısı basmaz.
+ */
+export function parseTags(v: unknown): { path: string; label: string }[] {
+  if (!Array.isArray(v)) return [];
+  const out: { path: string; label: string }[] = [];
+  for (const raw of v) {
+    if (!raw || typeof raw !== "object") continue;
+    const path = str((raw as ManagedBlock).path).trim();
+    const label = str((raw as ManagedBlock).label).trim().slice(0, 80);
+    if (!label || !/^\/[^\s/][^\s]*$/.test(path) || path.length > 200) continue;
+    if (out.some((t) => t.path === path)) continue;
+    out.push({ path, label });
+    if (out.length >= MAX_BLOG_TAGS) break;
+  }
+  return out;
 }
 
 /** body_blocks dizisi → geçerli blog kayıtları. */

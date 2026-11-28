@@ -18,6 +18,7 @@ import { resolveLegacyNeighborhoodRedirect } from "@/lib/legacy-neighborhood-red
 import { occasionCategoryTarget } from "@/lib/occasionLegacy";
 import { isGlobalLocalePath } from "@/lib/global/config";
 import { resolveRootProductRedirect } from "@/lib/rootProductRedirect";
+import { trBlogPreviewRewrite, isLocaleBlogPreviewRequest } from "@/lib/blogPreviewPath";
 const categorySlugs = new Set(legacyCategorySlugs);
 /* ADDITIVE (Kategori Merkezi URL Kararı): legacy kategori kuralları hedefi
    statik listeden (/kategori/{eski-slug}) üretir. Kategori Merkezi'nden onaylı
@@ -30,6 +31,28 @@ async function flattenManagedTarget(target: string): Promise<string> {
   return managed?.to ?? target;
 }
 export async function middleware(req: NextRequest, event?: NextFetchEvent) {
+  /* EK (BLOG TASLAK ÖNİZLEME, 29 Kas 2026) — ADDITIVE, DAR KAPSAM: yalnız /blog/<slug> adresinde
+     VE `preview` sorgusu varken istek dinamik önizleme rotasına YAZILIR (adres çubuğu değişmez).
+     Sorgusuz /blog/<slug> bu dala girmez → yayındaki sayfanın ISR'ı, canonical'ı, yönlendirme
+     kuralları ve matcher AYNEN. Önizleme yanıtı arama motorlarına ve ara önbelleklere kapalıdır. */
+  const blogPreview = trBlogPreviewRewrite(req.nextUrl.pathname, req.nextUrl.searchParams);
+  if (blogPreview) {
+    const target = req.nextUrl.clone();
+    target.pathname = `/onizleme/blog/${blogPreview.slug}`;
+    const res = NextResponse.rewrite(target);
+    res.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
+    res.headers.set("Referrer-Policy", "no-referrer");
+    res.headers.set("Cache-Control", "private, no-store");
+    return res;
+  }
+  // Dil yazısı önizlemesi (/<dil>/blog/<slug>?preview=…): yeniden yazılmaz, yalnız aynı kapatma başlıkları eklenir.
+  if (isLocaleBlogPreviewRequest(req.nextUrl.pathname, req.nextUrl.searchParams)) {
+    const previewRes = NextResponse.next();
+    previewRes.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
+    previewRes.headers.set("Referrer-Policy", "no-referrer");
+    previewRes.headers.set("Cache-Control", "private, no-store");
+    return previewRes;
+  }
   // GLOBAL Faz 1: /de ve /en locale yüzeyleri legacy redirect/location
   // resolver'larına GİRMEZ (kanun: locale path'leri yutulmamalı).
   if (isGlobalLocalePath(req.nextUrl.pathname)) {

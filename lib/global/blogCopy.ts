@@ -38,6 +38,12 @@ export const BLOG_COPY: Record<GlobalLocale, BlogCopy> = {
   ko: { title: "플라워 저널", description: "이스탄불 ÇiçekYolla 플로리스트가 전하는 꽃 관리, 꽃말, 선물 아이디어와 배송 가이드.", guide: "가이드 & 영감", all: "모든 글", read: "글 읽기", back: "저널로 돌아가기", ctaTitle: "꽃으로 마음을 전하세요", ctaButton: "꽃 보기" },
 };
 
+/** Yazı altındaki etiket bölümünün erişilebilir adı (ADDITIVE, 29 Kas 2026). */
+export const BLOG_TAGS_LABEL: Record<GlobalLocale, string> = {
+  en: "Tags", de: "Schlagwörter", fr: "Étiquettes", nl: "Tags", it: "Tag", es: "Etiquetas", pt: "Etiquetas",
+  az: "Etiketlər", ru: "Теги", ar: "الوسوم", zh: "标签", ja: "タグ", ko: "태그",
+};
+
 /** Yayın tarihi — o dilin tarih biçimi (geçersiz tarih → null, uydurma tarih basılmaz). */
 export function formatBlogDate(locale: GlobalLocale, iso: string | undefined): string | null {
   if (!iso) return null;

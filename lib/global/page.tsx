@@ -91,6 +91,10 @@ import { BLOG_COPY } from "./blogCopy";
 import { isIndexable as isBlogIndexable } from "@/lib/blogMerge";
 import { getManagedBlogPosts } from "@/lib/blog";
 import { GlobalBlogArticle, GlobalBlogList, GlobalBlogRail } from "@/components/global/blog/GlobalBlog";
+// BLOG EK ALANLAR (ADDITIVE, 29 Kas 2026): FAQPage + ürün kısa kodu. Alanlar boşsa çıktı bugünküyle aynı.
+import { blogPostFaqJsonLd } from "@/lib/blogFaq";
+import { extractProductSlugs } from "@/lib/blogContent";
+import { fetchBlogPreview, previewGrantParam } from "@/lib/blogPreview";
 import {
   fetchProductLocaleCluster,
   fetchLocaleCatalog,
@@ -152,6 +156,31 @@ const BADGE_L10N: Record<GlobalLocale, Record<string, string>> = {
 
 /** Core ürün detayını mevcut ProductCard tipine çevirir (mediaUrl'lü görsel,
     gerçek fiyat/indirim/rozet); ad localized yüzeyden gelir. */
+/**
+ * Blog içeriğindeki `[[urun:<dil-slug>]]` kısa kodlarının kartları (ADDITIVE, 29 Kas 2026).
+ * Slug o dilin katalogundaki CANLI ürünle eşleşmeli; ürün aktif değilse / katalogda yoksa kart
+ * sonuçta yoktur → sayfa hiçbir şey basmaz. Vitrinle AYNI kart üreticisi (detailToCard).
+ */
+export async function globalBlogProductCards(
+  locale: GlobalLocale,
+  content: string,
+  catalog: { products: { slug: string; name: string; tr_slug: string }[] },
+): Promise<Record<string, { card: CardProductUi; href: string }>> {
+  const slugs = extractProductSlugs(content).slice(0, 12);
+  const out: Record<string, { card: CardProductUi; href: string }> = {};
+  if (slugs.length === 0) return out;
+  const bySlug = new Map(catalog.products.map((p) => [p.slug, p]));
+  await Promise.all(slugs.map(async (slug) => {
+    const row = bySlug.get(slug);
+    if (!row) return;
+    try {
+      const d = await fetchProductBySlug(row.tr_slug);
+      if (d) out[slug] = { card: detailToCard(locale, d, row.name || d.product.name), href: localeProductPath(locale, slug) };
+    } catch { /* ürün okunamadı → kart basılmaz */ }
+  }));
+  return out;
+}
+
 function detailToCard(locale: GlobalLocale, d: PublicProductDetail, localizedName: string): CardProductUi {
   const pr = d.product;
   const cover = d.images.find((i) => i.role === "cover") ?? d.images[0];
@@ -546,6 +575,9 @@ export async function localeMetadata(locale: GlobalLocale, path: string[], listi
   }
 
   if (parsed.kind === "blog-post") {
+    // TASLAK ÖNİZLEME notu: `preview` sorgusu burada OKUNMAZ (sorgu yalnız lokasyon / kategori dallarında okunur).
+    // Taslağın yayında karşılığı olmadığından aşağıdaki satır zaten noindex döner ve canonical basılmaz; ayrıca
+    // önizleme isteklerinin tamamı middleware'de X-Robots-Tag: noindex + no-store alır (lib/blogPreviewPath.ts).
     const post = reachableBlogPost(await fetchLocaleBlogPosts(locale), parsed.slug);
     if (!post) return { robots: NOINDEX };
     const canonical = blogPostCanonical(locale, post);
@@ -558,13 +590,17 @@ export async function localeMetadata(locale: GlobalLocale, path: string[], listi
     const title = post.seoTitle || post.title;
     const description = post.metaDescription || post.excerpt;
     const image = post.image ? (/^https?:\/\//i.test(post.image) ? post.image : absoluteUrl(post.image)) : null;
-    return {
+    const blogMeta = {
       title: titleForTemplate(title),
       description,
       robots: indexable ? undefined : NOINDEX,
       alternates: languages ? { canonical: self, languages } : { canonical: self },
       openGraph: { ...localeOpenGraph(locale, { url: self, title, description, image }), type: "article" as const },
     };
+    // Kapak ALT (ADDITIVE, 29 Kas 2026): yalnız alan doluyken og:image:alt basılır; boşsa çıktı bugünküyle aynı.
+    return image && post.imageAlt
+      ? { ...blogMeta, openGraph: { ...blogMeta.openGraph, images: [{ url: image, alt: post.imageAlt }] } }
+      : blogMeta;
   }
 
   if (parsed.kind === "page") {
@@ -1318,12 +1354,31 @@ export async function LocalePage({ locale, path, searchParams }: {
         </V80Shell>
       );
     }
+    // TASLAK ÖNİZLEME (ADDITIVE, 29 Kas 2026): /<dil>/blog/<slug>?preview=<izin> — yalnız imzalı, bu yazıya bağlı izinle.
+    // Yapılandırılmış veri basılmaz; sayfa noindex (localeMetadata). Sorgusuz istek bu dala girmez.
+    const previewGrant = previewGrantParam((searchParams as Record<string, string | string[] | undefined> | undefined)?.preview);
+    if (previewGrant) {
+      const draft = await fetchBlogPreview(previewGrant, locale, parsed.slug);
+      if (!draft) notFound();
+      const draftCards = await globalBlogProductCards(locale, draft.content, catalog);
+      return (
+        <V80Shell locale={locale} header={v80HeaderFromCatalog(locale, catalog)} footer={footer}>
+          <div role="status" style={{ background: "var(--v80-primary)", color: "var(--v80-bg)", padding: "8px 16px", textAlign: "center", fontSize: 12, fontWeight: 600 }}>
+            ÖNİZLEME · taslak · yalnız bu bağlantıyla görünür · arama motorlarına kapalı
+          </div>
+          <GlobalBlogArticle locale={locale} post={draft} productCards={draftCards} />
+        </V80Shell>
+      );
+    }
     const post = reachableBlogPost(posts, parsed.slug);
     if (!post) notFound();
+    const faqSchema = blogPostFaqJsonLd(post);
+    const productCards = await globalBlogProductCards(locale, post.content, catalog);
     return (
       <V80Shell locale={locale} header={v80HeaderFromCatalog(locale, catalog)} footer={footer}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: escapeJsonLdText(JSON.stringify(blogPostingJsonLd(locale, post, absoluteUrl))) }} />
-        <GlobalBlogArticle locale={locale} post={post} />
+        {faqSchema ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: escapeJsonLdText(JSON.stringify(faqSchema)) }} /> : null}
+        <GlobalBlogArticle locale={locale} post={post} productCards={productCards} />
       </V80Shell>
     );
   }
