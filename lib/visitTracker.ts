@@ -27,7 +27,9 @@ export type VisitEventType =
   | "page_view" | "view_item" | "add_to_cart" | "remove_from_cart" | "view_cart" | "begin_checkout"
   | "checkout_step" | "add_payment_info" | "order_created" | "ping"
   // Web AI satış danışmanı (lib/conciergeTracking.ts). Mesaj metni ASLA gönderilmez.
-  | "concierge_open" | "concierge_message" | "concierge_card_click" | "concierge_whatsapp";
+  | "concierge_open" | "concierge_message" | "concierge_card_click" | "concierge_whatsapp"
+  // Blog → satış ölçümü (lib/blogAttribution.ts). Yazı adresi olayın yolundan okunur; kişisel veri gönderilmez.
+  | "blog_product_card_click" | "blog_add_to_cart" | "blog_whatsapp_click" | "blog_phone_click";
 
 export interface VisitEventInput {
   /** Ürün id (products.id). */

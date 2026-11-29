@@ -95,6 +95,8 @@ import { GlobalBlogArticle, GlobalBlogList, GlobalBlogRail } from "@/components/
 import { blogPostFaqJsonLd } from "@/lib/blogFaq";
 import { extractProductSlugs } from "@/lib/blogContent";
 import { fetchBlogPreview, previewGrantParam } from "@/lib/blogPreview";
+import { localeCategoryTagNames, withResolvedTagLabels } from "@/lib/blogTags";
+import { blogCardFacts, blogCardHiddenReason, resolveLocaleProduct } from "@/lib/blogCardRules";
 import {
   fetchProductLocaleCluster,
   fetchLocaleCatalog,
@@ -169,13 +171,16 @@ export async function globalBlogProductCards(
   const slugs = extractProductSlugs(content).slice(0, 12);
   const out: Record<string, { card: CardProductUi; href: string }> = {};
   if (slugs.length === 0) return out;
-  const bySlug = new Map(catalog.products.map((p) => [p.slug, p]));
   await Promise.all(slugs.map(async (slug) => {
-    const row = bySlug.get(slug);
+    // O dilin ürün adresi; yoksa aynı ürünün TR adresi kabul edilir ama kart yine O DİLİN sayfasına gider.
+    // O dilde yayında ürün sayfası yoksa kart basılmaz (TR ürün sayfasına bağlanmaz).
+    const row = resolveLocaleProduct(slug, catalog.products);
     if (!row) return;
     try {
       const d = await fetchProductBySlug(row.tr_slug);
-      if (d) out[slug] = { card: detailToCard(locale, d, row.name || d.product.name), href: localeProductPath(locale, slug) };
+      // TR blogla AYNI satılabilirlik kuralı (30 Kas 2026): stoksuz / kapaksız / taban altı fiyatlı / TEST ürünü → kart yok.
+      const facts = d ? blogCardFacts(d as unknown as Parameters<typeof blogCardFacts>[0]) : null;
+      if (d && facts && !blogCardHiddenReason(facts)) out[slug] = { card: detailToCard(locale, d, row.name || d.product.name), href: localeProductPath(locale, row.slug) };
     } catch { /* ürün okunamadı → kart basılmaz */ }
   }));
   return out;
@@ -1358,20 +1363,23 @@ export async function LocalePage({ locale, path, searchParams }: {
     // Yapılandırılmış veri basılmaz; sayfa noindex (localeMetadata). Sorgusuz istek bu dala girmez.
     const previewGrant = previewGrantParam((searchParams as Record<string, string | string[] | undefined> | undefined)?.preview);
     if (previewGrant) {
-      const draft = await fetchBlogPreview(previewGrant, locale, parsed.slug);
-      if (!draft) notFound();
+      const draftRaw = await fetchBlogPreview(previewGrant, locale, parsed.slug);
+      if (!draftRaw) notFound();
+      const draft = { ...draftRaw, tags: withResolvedTagLabels(draftRaw.tags, localeCategoryTagNames(locale, SEGMENTS[locale].category, catalog.categories)) };
       const draftCards = await globalBlogProductCards(locale, draft.content, catalog);
       return (
         <V80Shell locale={locale} header={v80HeaderFromCatalog(locale, catalog)} footer={footer}>
           <div role="status" style={{ background: "var(--v80-primary)", color: "var(--v80-bg)", padding: "8px 16px", textAlign: "center", fontSize: 12, fontWeight: 600 }}>
-            ÖNİZLEME · taslak · yalnız bu bağlantıyla görünür · arama motorlarına kapalı
+            ÖNİZLEME · {draft.previewOfRevision ? "yayınlanmamış revizyon" : "taslak"} · yalnız bu bağlantıyla görünür · arama motorlarına kapalı
           </div>
           <GlobalBlogArticle locale={locale} post={draft} productCards={draftCards} />
         </V80Shell>
       );
     }
-    const post = reachableBlogPost(posts, parsed.slug);
-    if (!post) notFound();
+    const livePost = reachableBlogPost(posts, parsed.slug);
+    if (!livePost) notFound();
+    // Etiket adı kayıttan değil, o dilin kategori adından (30 Kas 2026); yol ve diğer alanlar aynen.
+    const post = livePost.tags ? { ...livePost, tags: withResolvedTagLabels(livePost.tags, localeCategoryTagNames(locale, SEGMENTS[locale].category, catalog.categories)) } : livePost;
     const faqSchema = blogPostFaqJsonLd(post);
     const productCards = await globalBlogProductCards(locale, post.content, catalog);
     return (

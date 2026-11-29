@@ -9,7 +9,7 @@
 import type { Metadata } from "next";
 import { BlogArticleView } from "@/components/blog/BlogArticleView";
 import { fetchBlogPreview, previewGrantParam } from "@/lib/blogPreview";
-import { loadBlogProductCards } from "@/lib/blogProducts";
+import { loadBlogProductCards, resolveBlogTagLabels } from "@/lib/blogProducts";
 
 export const metadata: Metadata = {
   title: "Blog önizleme",
@@ -30,7 +30,8 @@ function Mesaj({ children }: { children: React.ReactNode }) {
 
 export default async function BlogOnizleme({ params, searchParams }: Props) {
   const grant = previewGrantParam(searchParams?.preview);
-  const post = grant ? await fetchBlogPreview(grant, "tr", params.slug) : null;
+  const found = grant ? await fetchBlogPreview(grant, "tr", params.slug) : null;
+  const post = found ? await resolveBlogTagLabels(found) : null;
   if (!post) {
     return <Mesaj>Önizleme bulunamadı ya da bağlantının süresi doldu. Blog Merkezi&apos;nden yeni bir önizleme bağlantısı alın.</Mesaj>;
   }
@@ -38,7 +39,7 @@ export default async function BlogOnizleme({ params, searchParams }: Props) {
   return (
     <>
       <div role="status" className="bg-[#8b5cf6] px-4 py-2 text-center text-xs font-semibold text-white">
-        ÖNİZLEME · {DURUM[post.state ?? "published"] ?? "Taslak"} · yalnız bu bağlantıyla görünür · arama motorlarına kapalı
+        ÖNİZLEME · {post.previewOfRevision ? "Yayınlanmamış revizyon" : (DURUM[post.state ?? "published"] ?? "Taslak")} · yalnız bu bağlantıyla görünür · arama motorlarına kapalı
       </div>
       <BlogArticleView post={post} productCards={productCards} />
     </>
