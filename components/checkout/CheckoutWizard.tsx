@@ -12,6 +12,7 @@
 // API'den string gelen değerler Zod validasyonunu düşürüyordu.
 // ---------------------------------------------------------------------------
 
+import { clearBlogAttribution, readEntryBlogField } from "@/lib/blogAttribution";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "motion/react";
@@ -469,6 +470,9 @@ export default function CheckoutWizard({ productName, productId, variantId, pric
         // C5 (126): siparişi verenin alışveriş dili — ölçüm + operatör bilgisi. Opsiyonel;
         // API bilinmeyen değeri null'a indirir, kolon yoksa yazmaz (sipariş akışı değişmez).
         sender_locale: locale,
+        // 141: blog kaynağı — sepette blog kartından eklenmiş ürün varsa "<dil>/<yazı>"; yoksa alan hiç gitmez.
+        // Yalnız analiz onayıyla tutulur; API biçime uymayanı null'a indirir, kolon yoksa yazmaz.
+        ...readEntryBlogField(items.map((it) => it.product_id)),
         meta_fbc: metaAttr.fbc,
         meta_fbp: metaAttr.fbp,
         occasion: occasion || null,
@@ -489,6 +493,7 @@ export default function CheckoutWizard({ productName, productId, variantId, pric
         // Havale: sipariş 'ödeme bekliyor' oluşur; dönen numara = havale referansı.
         const r = await createHavaleOrder(orderBody);
         trackVisit("order_created", { o: r.order_number, m: typeof r.total_amount_minor === "number" ? r.total_amount_minor : total });
+        clearBlogAttribution();
         // GA4/Ads `purchase` olayı burada ATILMAZ (20 Kas 2026). Havale siparişi
         // oluştuğunda para henüz gelmemiştir; ödenmeyen her havale siparişi Google
         // Ads / GA4'te "satın alma" sayılıyordu. Satın alma artık yalnız ödeme
@@ -526,6 +531,7 @@ export default function CheckoutWizard({ productName, productId, variantId, pric
         // Aynı sipariş için yedek altyapıyla "tekrar dene" yetkisi (yalnız bu sekme; asla fırlatmaz).
         saveRetryInfo(tabStorage(), { oid: r.merchant_oid, order_id: r.order_id, retry_key: r.retry_key });
         trackVisit("order_created", { o: orderNumberFromOid(r.merchant_oid) ?? undefined, m: typeof r.total_amount_minor === "number" ? r.total_amount_minor : total });
+        clearBlogAttribution();
         // Gelişmiş dönüşüm: sonuç sayfasındaki purchase için YALNIZ hash'ler
         // sessionStorage'a (≤300 ms, asla fırlatmaz; ödeme akışı etkilenmez).
         await stashCardPurchaseUserData(r.merchant_oid, senderEmail, senderPhone);

@@ -1,5 +1,6 @@
 "use client";
 
+import { noteBlogAddToCart } from "@/lib/blogAttribution";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { PendingDelivery } from "@/lib/pendingDelivery";
 import { pushEcommerceEvent } from "@/lib/analytics";
@@ -160,6 +161,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
           },
         ],
       });
+      // Blog → satış ölçümü (30 Kas 2026): ürün bir blog kartı tıklamasından geliyorsa ek olay + sipariş kaynağı notu.
+      noteBlogAddToCart({ productId: item.productId, name: item.name });
       /* Meta Pixel — gerçek products.id (slug DEĞİL), Catalog retailer_id ile aynı kimlik. */
       metaTrack("AddToCart", {
         content_ids: [String(item.productId)],

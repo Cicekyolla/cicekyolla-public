@@ -12,6 +12,7 @@ import { DIR, localeBlogPath, type GlobalLocale } from "@/lib/global/config";
 import { BLOG_COPY, BLOG_TAGS_LABEL, formatBlogDate } from "@/lib/global/blogCopy";
 // BLOG EK ALANLAR (ADDITIVE, 29 Kas 2026): ürün kartı (mağazayla aynı ProductCard) + etiketler.
 import { ProductCard, type Product } from "@/components/home/ProductCard";
+import { BlogTracker } from "@/components/blog/BlogTracking";
 
 function BlogCard({ locale, post, priority = false }: { locale: GlobalLocale; post: BlogPost; priority?: boolean }) {
   const t = BLOG_COPY[locale];
@@ -58,6 +59,7 @@ export function GlobalBlogArticle({ locale, post, productCards }: { locale: Glob
   const date = formatBlogDate(locale, post.publishedAt);
   return (
     <main id="main-content" lang={locale} dir={DIR[locale]} className="v80-section">
+      <BlogTracker products={Object.fromEntries(Object.entries(productCards ?? {}).map(([k, v]) => [k, { id: v.card.id, name: v.card.name, slug: v.card.slug }]))} />
       <article className="v80-wrap">
         <div className="v80-blog-article">
           <Link href={localeBlogPath(locale)} className="v80-blog-back">← {t.back}</Link>
