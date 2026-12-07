@@ -6,7 +6,7 @@ import { buildProductJsonLd, serializeJsonLd } from "@/lib/productSchema";
 import { ProductDisplayName } from "@/lib/i18n/content";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
-import { fetchProductBySlug, fetchProductSeoById, fetchProducts, isCategoryVisible, toCardProduct } from "@/lib/api";
+import { fetchProductBySlug, fetchProductBySlugStrict, fetchProductSeoById, fetchProducts, isCategoryVisible, toCardProduct } from "@/lib/api";
 import { getCategoryTree } from "@/lib/categories";
 import {
   breadcrumbCategoryOf,
@@ -194,7 +194,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 export default async function ProductPage({ params, searchParams }: PageProps) {
-  const data = await fetchProductBySlug(params.slug);
+  // DÜZELTME (7 Ara 2026): API'ye ulaşılamayan an "ürün yok" sayılıp 404 dönüyordu (Search
+  // Console, 3–6 Ara: yayındaki ürünler ara ara 404). Strict okuma o durumda hata fırlatır →
+  // Next önbellekteki son iyi sayfayı sunar, önbellek yoksa 5xx (geçici). Yalnız API'nin
+  // kesin "yok" dediği ya da yayında olmayan ürün 404'tür.
+  const data = await fetchProductBySlugStrict(params.slug);
   if (!data) notFound();
 
   // EK (SEO YAYIN ZİNCİRİ): istek slug'ı kayıtlı slug'tan farklıysa aynı ürün ikinci bir
