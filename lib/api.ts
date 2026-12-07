@@ -13,6 +13,7 @@ import { mediaUrl, mediaUrlOrNull, mediaDerivatives } from "./media";
 import { formatMoney } from "./currency/format";
 import { categoryTreeAttempts, fetchTreeViaAttempts, fetchCategoryRowById } from "./categoryTreeFetch";
 import { lastResortInit } from "./fetchFallback";
+import { isDefinitiveMiss, ProductApiUnavailableError } from "./productFetchOutcome";
 import { fetchWithDeadline } from "./fetchWithDeadline";
 import { isPillarPage, productDetailToListItem } from "./showcaseBlocks.ts";
 import { normalizeInternalPath, type RedirectMap } from "./internalHref.ts";
@@ -597,17 +598,28 @@ export interface PublicProductSeoContent {
   faq_json?: Array<{ q?: string | null; a?: string | null }> | null;
 }
 
-/** Tek ürünü slug ile çeker. 404/hata veya 'active' değilse null (public gizler). */
-export async function fetchProductBySlug(slug: string): Promise<PublicProductDetail | null> {
+/**
+ * Tek ürünü slug ile çeker. 404/hata veya 'active' değilse null (public gizler).
+ * `strict` verilirse API'ye ULAŞILAMAMA (5xx, ağ hatası, yetki/hız sınırı) null yerine
+ * ProductApiUnavailableError fırlatır — "ürün yok" ile karışmasın (lib/productFetchOutcome.ts).
+ * Varsayılan çağrı (strict yok) eskisi gibi her durumda null döner.
+ */
+export async function fetchProductBySlug(slug: string, opts?: { strict?: boolean }): Promise<PublicProductDetail | null> {
   const url = `${API_ORIGIN}/api/products/slug/${encodeURIComponent(slug)}`;
   const attempts: RequestInit[] = [
     { headers: apiHeaders(), next: { revalidate: 120 } } as RequestInit,
     lastResortInit(await staticRender(), apiHeaders(), 120),
   ];
+  let unreachable = false;
   for (const init of attempts) {
     try {
       const res = await fetch(url, init);
-      if (!res.ok) continue;
+      if (!res.ok) {
+        // API kesin "yok" dediyse tekrar denemeye gerek yok; aksi hâlde ulaşılamadı say.
+        if (isDefinitiveMiss(res.status)) return null;
+        unreachable = true;
+        continue;
+      }
       const data = (await res.json()) as PublicProductDetail;
       if (!data?.product || data.product.status !== "active") return null;
       // TEK FİYAT KURALI: müşteriye yalnız SATIN ALINABİLİR (status="active") varyantlar
@@ -621,9 +633,16 @@ export async function fetchProductBySlug(slug: string): Promise<PublicProductDet
       return data;
     } catch {
       // Render'ın geçici 502/cold-start hatasında no-store tekrarını dene.
+      unreachable = true;
     }
   }
+  if (opts?.strict === true && unreachable) throw new ProductApiUnavailableError(slug);
   return null;
+}
+
+/** Ürün sayfası için: API'ye ulaşılamazsa null (→ 404) değil hata (→ eski sayfa / 5xx). */
+export function fetchProductBySlugStrict(slug: string): Promise<PublicProductDetail | null> {
+  return fetchProductBySlug(slug, { strict: true });
 }
 
 /** Ürün SEO sekmesinde kaydedilmiş müşteri-facing SSS içeriği. */
