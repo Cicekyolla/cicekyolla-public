@@ -4,7 +4,7 @@ import { escapeJsonLdText } from "@/lib/jsonLdSafe";
 import { notFound, permanentRedirect, redirect } from "next/navigation";
 import Link from "next/link";
 import { Check, Clock3, MapPin, MessageCircle, ShieldCheck, Sparkles, Truck } from "lucide-react";
-import { fetchCityDistricts, fetchDeliveryZones, fetchDistrictNeighborhoods, fetchListingCardsByIds, fetchListingPage, fetchListingSettings, fetchLocationProducts, fetchProducts, fetchRedirectMap, fetchSeoPage, fetchProductCardById, formatMinorTRY, toCardProduct, type BodyBlock, type CardProduct, type CityDistrictSummary, type DistrictNeighborhoods, type LocationProductsPage, type SeoPublicPage } from "@/lib/api";
+import { fetchCityDistricts, fetchDeliveryZones, fetchDistrictNeighborhoods, fetchListingCardsByIds, fetchListingPage, fetchListingSettings, fetchLocationProducts, fetchProducts, fetchRedirectMap, fetchSeoPage, fetchSeoPageChecked, fetchProductCardById, formatMinorTRY, toCardProduct, type BodyBlock, type CardProduct, type CityDistrictSummary, type DistrictNeighborhoods, type LocationProductsPage, type SeoPublicPage } from "@/lib/api";
 import { ShowcaseGrid } from "@/components/location/ShowcaseGrid";
 import { descriptionWithPage, isSafeInternalPath, parseShowcasePath, titleWithPage } from "@/lib/showcasePagination";
 import { getLocationBlock, getShowcaseBlock, hierarchicalPathOf } from "@/lib/showcaseBlocks";
@@ -323,7 +323,16 @@ async function resolveRequest(requestedPath: string): Promise<Resolved> {
     return { kind: "ok", path: parsed.basePath, pageNumber: parsed.page, page: base, showcase: view };
   }
   const page = await resolvePage(requestedPath);
-  if (!page) return { kind: "notfound" };
+  if (!page) {
+    // EK (13 Ara 2026, İLÇE 404 OLAYI): resolvePage, SEO kaydı okunamadığında (API zaman aşımı / 5xx)
+    // da null döner. Kadıköy/Beşiktaş/Şişli bu yüzden 404 olarak ISR'a yazıldı ve sonraki üretimler
+    // içeriği düzeltse de durum 404'te kaldı (Google dizinden düşürdü). Kural #345 (ürün) ile aynı:
+    // yalnız API'nin KESİN "yok" dediği yol 404'tür; API'ye ulaşılamadıysa hata → Next son iyi
+    // sayfayı sunmaya devam eder (önbellek yoksa 5xx, arama motoru geçici sayar).
+    const checked = await fetchSeoPageChecked(requestedPath);
+    if (!checked.ok) throw new Error(`seo_api_ulasilamadi: ${requestedPath}`);
+    return { kind: "notfound" };
+  }
   // EK (2 Kas 2026): sabit 4 ilin KAYITSIZ yolu (syntheticDeliveryPage) artık doğrulanır — uydurma segment
   // "X Mahallesi" metniyle 200 dönmez. Kural ve fail-safe: lib/staticLocationGuard.ts.
   const fixedParts = page.synthetic === true ? deliveryParts(requestedPath) : null;
