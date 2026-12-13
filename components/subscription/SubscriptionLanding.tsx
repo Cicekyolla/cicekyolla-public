@@ -23,6 +23,7 @@ import {
   SectionLabel, CTAButton, BotanicalDivider, GuaranteeBand, TickIcon,
   BotaMarkFlower, BotaMarkCard, BotaMarkTouch, PerkControl, PerkDates,
 } from './SubscriptionUI';
+import { SUBSCRIPTION_FAQS } from './faq';
 
 export interface PublicPlan {
   id: string;
@@ -363,14 +364,8 @@ function PerksSection() {
 /* ─── SSS ──────────────────────────────────────────────────────────── */
 function FAQSection() {
   const [open, setOpen] = useState<number | null>(null);
-  const faqs = [
-    { q: 'Çiçeklerim ne zaman teslim edilir?', a: 'Abone olurken teslimat gününü kendin seçersin. Seçtiğin güne göre düzenli teslimat programın oluşturulur. Teslimat saatini belirttiğin aralıkta kapıda olacak şekilde planlanır.' },
-    { q: 'Hangi tür çiçekler gönderilir?', a: 'Her teslimatında mevsimin en taze ve güzel çiçekleri özenle seçilir. Güller, şakayıklar, ortancalar, lale, kasımpatı ve daha fazlası — her seferinde farklı bir sürpriz.' },
-    { q: 'Teslimatı atlayabilir veya ara verebilir miyim?', a: 'Evet, istediğin teslimatı kolayca atlayabilir ya da aboneliğine dilediğin süre ara verebilirsin.' },
-    { q: 'Aboneliği ne zaman iptal edebilirim?', a: 'Dilediğin zaman, herhangi bir ceza ödemeden iptal edebilirsin.' },
-    { q: 'Teslimat adresimi değiştirebilir miyim?', a: 'Evet. Teslimat adresini istediğin zaman güncelleyebilirsin. Değişiklik bir sonraki teslimatından itibaren geçerli olur.' },
-    { q: 'Çiçekler ne kadar süre dayanır?', a: 'Çiçeklerimiz tam açmadan önce gönderilir. Beraberinde gelen bakım rehberimiz ve özel çiçek besini ömrü uzatır.' },
-  ];
+  // EK (13 Ara 2026): liste ./faq.ts'e taşındı (şema ile ortak kaynak), metinler birebir aynı.
+  const faqs = SUBSCRIPTION_FAQS;
   return (
     <section style={{ background: C.cream, padding: '96px 40px' }}>
       <div style={{ maxWidth: 760, margin: '0 auto' }}>
@@ -391,9 +386,8 @@ function FAQSection() {
                   <path d="M5 7.5 L10 12.5 L15 7.5" stroke={C.ink2} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </button>
-              {open === i && (
-                <p style={{ fontSize: 14.5, color: C.ink2, lineHeight: 1.75, margin: '0 0 22px', paddingRight: 40 }}>{faq.a}</p>
-              )}
+              {/* EK (13 Ara 2026, SEO): cevap HTML'de HER ZAMAN var (Google okur); kapalıyken yalnız gizlenir — görünüm aynı. */}
+              <p hidden={open !== i} style={{ fontSize: 14.5, color: C.ink2, lineHeight: 1.75, margin: '0 0 22px', paddingRight: 40 }}>{faq.a}</p>
             </div>
           ))}
           <div style={{ borderTop: `1px solid ${C.border}` }} />
