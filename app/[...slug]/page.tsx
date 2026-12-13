@@ -17,6 +17,7 @@ import { CrossLinkBlock } from "@/components/location/CrossLinkBlock";
 import { LocationProducts } from "@/components/location/LocationProducts";
 import { KOMSU_ILCELER } from "@/lib/istanbulKomsuIlceler";
 import { yonelme } from "@/lib/turkish";
+import { cargoDistrictFaq, cargoFaqJsonLd, isCargoFaqPilot } from "@/lib/cargoDistrictFaq";
 import { cleanLocationName, neighborhoodTitle } from "@/lib/locationName";
 import { isClosedLocationPath } from "@/lib/neighborhoodNoindex";
 import type { LocationDeliveryContext } from "@/lib/locationDeliveryTag";
@@ -617,6 +618,18 @@ async function DeliveryLanding({ page, path, dyn, showcase, pageNumber = 1, self
     .map(toCardProduct)
     .slice(0, cargoMode ? 100 : LOCATION_PAGE_SIZE);
 
+  // EK (14 Ara 2026, SEO kazısı iş 8 — PİLOT): İstanbul dışı ilçe sayfasında operatör SSS yazmadıysa
+  // gerçek veriden SSS (mahalle listesi Delivery Motor, ürün adları bu sayfanın vitrini). Yalnız 10 pilot ilçe.
+  const cargoFaq = pageNumber === 1 && cargoMode && parts.length === 2 && !(page.faq && page.faq.length > 0) && isCargoFaqPilot(`/${parts[0]}/${parts[1]}`)
+    ? cargoDistrictFaq({
+        district: districtName,
+        city: cityName,
+        neighborhoods: (await fetchDistrictNeighborhoods(parts[0], parts[1]))?.neighborhoods.map((n) => n.name) ?? [],
+        products: products.map((p) => p.name),
+      })
+    : [];
+  const cargoFaqLd = cargoFaqJsonLd(cargoFaq);
+
   /* 23 Eyl 2026 — KIRINTI YOLU YALNIZ LOKASYON DALINDA.
      Page()'deki paylaşılan jsonLd fragment'ine EKLENMEZ: oradan CMS'teki
      lokasyon olmayan sayfalar da geçiyor ve onlara uydurma İl→İlçe zinciri
@@ -720,6 +733,7 @@ async function DeliveryLanding({ page, path, dyn, showcase, pageNumber = 1, self
     {pageNumber === 1 && injectedBodyBlocks && injectedBodyBlocks.length > 0 ?<section className="bg-white px-6 py-20 lg:px-14"><div className="mx-auto max-w-[1320px] prose prose-sm max-w-none text-[#4b5563]"><div className="space-y-6 text-lg leading-8">{injectedBodyBlocks.map((block, i) => block.type === 'paragraph' ? <p key={i} dangerouslySetInnerHTML={{ __html: block.text || '' }} /> : block.type === 'heading' ? <h2 key={i} dangerouslySetInnerHTML={{ __html: block.text || '' }} /> : <p key={i} dangerouslySetInnerHTML={{ __html: block.text || '' }} />)}</div></div></section> : null}
 
     {pageNumber === 1 && page.faq && page.faq.length > 0 ? <section className="bg-gradient-to-b from-[#f7f5fc] to-white px-6 py-20 lg:px-14"><div className="mx-auto max-w-[1320px]"><div className="mb-14 text-center"><h2 className="font-serif text-5xl font-semibold text-[#140b20]">Sıkça Sorulan Sorular</h2><p className="mt-4 text-lg text-[#667085]">{place} bölgesinde çiçek gönderimiyle ilgili merak edilen konular</p></div><div className="grid gap-6 md:grid-cols-2">{page.faq.map((item, i) => item.q && item.a ? <div key={i} className="rounded-[20px] border border-[#ebe7f2] bg-white p-8 shadow-sm"><h3 className="font-semibold text-[#140b20]">{item.q}</h3><p className="mt-4 text-[#667085]">{item.a}</p></div> : null)}</div></div></section> : null}
+    {cargoFaq.length > 0 ? <section className="bg-gradient-to-b from-[#f7f5fc] to-white px-6 py-20 lg:px-14"><div className="mx-auto max-w-[1320px]"><div className="mb-14 text-center"><h2 className="font-serif text-5xl font-semibold text-[#140b20]">Sıkça Sorulan Sorular</h2><p className="mt-4 text-lg text-[#667085]">{place} bölgesinde çiçek gönderimiyle ilgili merak edilen konular</p></div><div className="grid gap-6 md:grid-cols-2">{cargoFaq.map((item, i) => <div key={i} className="rounded-[20px] border border-[#ebe7f2] bg-white p-8 shadow-sm"><h3 className="font-semibold text-[#140b20]">{item.q}</h3><p className="mt-4 text-[#667085]">{item.a}</p></div>)}</div></div>{cargoFaqLd ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: escapeJsonLdText(cargoFaqLd) }} /> : null}</section> : null}
 
     {/* Gece Çiçek Siparişi — yalnız İstanbul içi (aynı gün) sayfalarında; kargo sayfalarında yok. */}
     {cargoMode || reachOut ? null : <NightOrderStrip />}
