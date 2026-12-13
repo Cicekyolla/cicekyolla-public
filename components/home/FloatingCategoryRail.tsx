@@ -177,7 +177,7 @@ export function FloatingCategoryRail({
                   >
                     {showImage ? (
                       <img
-                        src={cat.image}
+                        src={cat.thumb || cat.image}
                         alt={cat.name}
                         className="w-full h-full object-cover transition-transform duration-600 group-hover:scale-112"
                         loading="lazy"

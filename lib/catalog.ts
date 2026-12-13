@@ -16,6 +16,8 @@ export interface CategoryItem {
   name: string;
   href: string;
   image: string;
+  /** EK (14 Ara 2026): küçük daireler için 400w türev (API banner_thumb); yoksa image kullanılır. */
+  thumb?: string;
   count?: number;
   tag?: string;
 }
@@ -73,13 +75,16 @@ export function mapTreeToItems(nodes: CategoryNode[]): CategoryItem[] {
     if (!n || typeof n.name !== "string" || typeof n.slug !== "string") continue;
     if (!isCategoryVisible(n)) continue;
     const href = `/kategori/${n.slug}`;
-    const raw = n as { banner_image?: unknown; icon?: unknown; image?: unknown };
+    const raw = n as { banner_image?: unknown; banner_thumb?: unknown; icon?: unknown; image?: unknown };
+    const banner = normalizeCategoryImage(raw.banner_image);
     const image =
-      normalizeCategoryImage(raw.banner_image) ||
+      banner ||
       normalizeCategoryImage(raw.icon) ||
       normalizeCategoryImage(raw.image) ||
       categoryPlaceholder(n.name);
-    items.push({ id: n.slug, name: n.name, href, image });
+    // Türev yalnız görsel banner'dan geliyorsa kullanılır (aynı fotoğrafın küçük hali).
+    const thumb = banner ? normalizeCategoryImage(raw.banner_thumb) : "";
+    items.push(thumb ? { id: n.slug, name: n.name, href, image, thumb } : { id: n.slug, name: n.name, href, image });
   }
   return items;
 }

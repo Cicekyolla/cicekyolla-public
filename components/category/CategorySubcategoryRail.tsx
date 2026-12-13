@@ -119,7 +119,7 @@ export function CategorySubcategoryRail({
                     }}
                   >
                     {cat.image ? (
-                      <img src={cat.image} alt={cat.name} loading="lazy" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" draggable={false} />
+                      <img src={cat.thumb || cat.image} alt={cat.name} loading="lazy" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" draggable={false} />
                     ) : (
                       <span
                         aria-hidden
