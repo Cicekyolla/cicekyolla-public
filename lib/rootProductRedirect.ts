@@ -75,6 +75,34 @@ export async function resolveRootProductRedirect(
   return exists === true ? `/urun/${slug}` : null;
 }
 
+// EK (14 Ara 2026, SEO kazısı iş 7): eski ".html" ürün adresi büyük harfli slug taşıyorsa
+// (/52604-Kirmizi-Gul-Buketi.html → next.config 308 → /urun/Kirmizi-Gul-Buketi) API o yazımla ürün
+// döndürmüyor → 404. Ürün slug'larının hepsi küçük harf. Yalnız /urun/<tek segment> ve en az bir
+// büyük ASCII harf varsa adaydır; küçük harfli slug'la AKTİF ürün varsa 301 (tahmin YOK, aynı önbellek).
+const UPPER_CANDIDATE = /^\/urun\/([A-Za-z0-9]+(?:-[A-Za-z0-9]+)*)\/?$/;
+
+export function uppercaseProductCandidate(pathname: string): string | null {
+  const m = UPPER_CANDIDATE.exec(pathname || "");
+  if (!m || !/[A-Z]/.test(m[1])) return null;
+  return m[1].replace(/[A-Z]/g, (c) => c.toLowerCase());
+}
+
+/** /urun/<Büyük-Harfli> → küçük harfli slug aktif bir ürünse `/urun/<slug>`; değilse ya da okunamazsa null. */
+export async function resolveUppercaseProductRedirect(
+  pathname: string,
+  lookup: Lookup = lookupActiveProduct,
+  now: number = Date.now(),
+): Promise<string | null> {
+  const slug = uppercaseProductCandidate(pathname);
+  if (!slug) return null;
+  const hit = cache.get(slug);
+  if (hit && hit.expiresAt > now) return hit.exists ? `/urun/${slug}` : null;
+  const exists = await lookup(slug);
+  if (cache.size >= MAX_ENTRIES) cache.delete(cache.keys().next().value as string);
+  cache.set(slug, { exists: exists === true, expiresAt: now + (exists === null ? ERROR_TTL_MS : TTL_MS) });
+  return exists === true ? `/urun/${slug}` : null;
+}
+
 /** Yalnız testler için. */
 export function __resetRootProductCache(): void {
   cache.clear();

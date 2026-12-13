@@ -17,7 +17,7 @@ import { resolveManagedRedirect, isManagedRedirectTarget, resolveManagedLocaleRe
 import { resolveLegacyNeighborhoodRedirect } from "@/lib/legacy-neighborhood-redirect";
 import { occasionCategoryTarget } from "@/lib/occasionLegacy";
 import { isGlobalLocalePath } from "@/lib/global/config";
-import { resolveRootProductRedirect } from "@/lib/rootProductRedirect";
+import { resolveRootProductRedirect, resolveUppercaseProductRedirect } from "@/lib/rootProductRedirect";
 import { trBlogPreviewRewrite, isLocaleBlogPreviewRequest } from "@/lib/blogPreviewPath";
 const categorySlugs = new Set(legacyCategorySlugs);
 /* ADDITIVE (Kategori Merkezi URL Kararı): legacy kategori kuralları hedefi
@@ -230,6 +230,13 @@ const sayfaTarget = legacyMuaf ? null : resolveSayfaLegacy(req.nextUrl.pathname)
   // eski kök linkler). Yalnız tek segmentli ≥3 kelimelik slug ve API'de AYNI slug'la aktif ürün
   // varsa 308; sorgu dizesi (gclid, utm_*) yönetilen 301'lerle aynı süzgeçten geçer. En sonda bakılır; API yanıt vermezse istek
   // bugünkü gibi devam eder (lib/rootProductRedirect.ts).
+  // EK (14 Ara 2026): /urun/<Büyük-Harfli> (eski .html adreslerinden) → küçük harfli aktif ürün 301 (lib/rootProductRedirect.ts).
+  const upperProduct = await resolveUppercaseProductRedirect(req.nextUrl.pathname);
+  if (upperProduct) {
+    const target = new URL(upperProduct, req.nextUrl.origin);
+    target.search = managedRedirectSearch(upperProduct, req.nextUrl.search);
+    return NextResponse.redirect(target, 301);
+  }
   const rootProduct = await resolveRootProductRedirect(req.nextUrl.pathname);
   if (rootProduct) {
     const target = new URL(rootProduct, req.nextUrl.origin);
