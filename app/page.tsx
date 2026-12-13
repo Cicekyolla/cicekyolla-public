@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { floristLocalFields, resolveSiteIdentity, type SiteIdentity } from "@/lib/siteIdentity";
+import { FLORIST_ID, floristLocalFields, resolveSiteIdentity, type SiteIdentity } from "@/lib/siteIdentity";
 import { safeJsonLd } from "@/lib/jsonLdSafe";
 import { FloatingCategoryRail } from "../components/home/FloatingCategoryRail";
 import { fetchCityDistricts, fetchDeliveryZones, fetchProducts, fetchRedirectMap, fetchSeoPage, finalPathOf, toCardProduct, withMovedDistrictHrefs } from "@/lib/api";
@@ -149,8 +149,16 @@ function HomeJsonLd({ logoUrl, identity }: { logoUrl: string; identity: SiteIden
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
-      name: "Çiçekyolla",
+      // EK (13 Ara 2026, SEO kazısı iş 4 — marka sorgusu): Google site adı
+      // WebSite.name + alternateName'den seçer; arama sonucunda zaten "Çiçek Yolla"
+      // görünüyor. Ad iki kelime yazımıyla sabitlenir, diğer yazımlar alternatif,
+      // site Organization/Florist varlığına (#florist) bağlanır.
+      "@id": `${SITE_URL}/#website`,
+      name: "Çiçek Yolla",
+      alternateName: ["ÇiçekYolla", "Çiçekyolla", "Cicekyolla", "cicekyolla.com.tr"],
       url: SITE_URL,
+      inLanguage: "tr-TR",
+      publisher: { "@id": FLORIST_ID },
       potentialAction: {
         "@type": "SearchAction",
         target: `${SITE_URL}/arama?q={search_term_string}`,
