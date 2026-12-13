@@ -78,8 +78,10 @@ const metadata: Metadata = {
   // söylemiyordu. Yeni metin mobil önceliklidir: "çiçekçi" ve "İstanbul'da aynı
   // gün" ilk 45 karakterde. Vaat kuralı korunur — aynı gün İstanbul'a bağlı,
   // Türkiye geneli KARGO (bkz. lib/anasayfaAnahtarKelime.test.ts nöbetçisi).
+  // 13 Ara 2026 — SEO metin kuralı tamamlandı: "online", "taze", "çiçek siparişi" eklendi;
+  // "İstanbul'da aynı gün" + "çiçekçi" yine ilk 45 karakterde (150 karakter, fiyat/ücretsiz yok; organikSeoPaketi testindeki ortak ifade korunur).
   description:
-    "İstanbul'da aynı gün teslim eden çiçekçi. Adresi girin, o bölgeye gerçekten gidebilen çiçekleri görün; Türkiye genelinde kargoyla gönderin.",
+    "İstanbul'da aynı gün teslim eden çiçekçi. Online taze çiçek siparişi verin; adresinize gidebilen çiçekleri görün, Türkiye genelinde kargoyla gönderin.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
@@ -88,7 +90,7 @@ const metadata: Metadata = {
     siteName: "Çiçekyolla",
     title: "Çiçek Yolla - Online Çiçek Siparişi - Çiçek Gönder - Çiçekçi",
     description:
-      "İstanbul'da aynı gün teslim eden çiçekçi. Adresi girin, o bölgeye gerçekten gidebilen çiçekleri görün; Türkiye genelinde kargoyla gönderin.",
+      "İstanbul'da aynı gün teslim eden çiçekçi. Online taze çiçek siparişi verin; adresinize gidebilen çiçekleri görün, Türkiye genelinde kargoyla gönderin.",
     images: [
       {
         url: "/opengraph-image",
