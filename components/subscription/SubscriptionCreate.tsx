@@ -133,7 +133,7 @@ function Basarili({ sonuc, plan }: { sonuc: TalepSonucu; plan: PublicPlan }) {
         Abonelik talebiniz alındı
       </h1>
       <p style={{ fontSize: 15, color: C.ink2, lineHeight: 1.7, margin: '0 0 28px' }}>
-        Ekibimiz kısa süre içinde sizinle iletişime geçip aboneliğinizi başlatacak.
+        Ekibimiz aynı gün içinde WhatsApp&apos;tan size dönüp aboneliğinizi başlatacak.
       </p>
 
       <Kart style={{ textAlign: 'left', marginBottom: 24 }}>
@@ -341,7 +341,7 @@ export function SubscriptionCreate({ plan }: { plan: PublicPlan }) {
               {gonderiliyor ? 'Gönderiliyor…' : 'Abonelik Siparişini Oluştur'}
             </CTAButton>
             <p style={{ fontSize: 11.5, color: C.ink3, textAlign: 'center', lineHeight: 1.7, margin: 0 }}>
-              Bu adımda ödeme alınmaz. Talebiniz oluşturulur, ekibimiz sizinle iletişime geçer.
+              Bu adımda ödeme alınmaz. Talebiniz oluşturulur, ekibimiz aynı gün içinde WhatsApp&apos;tan size döner.
             </p>
           </aside>
         </div>
