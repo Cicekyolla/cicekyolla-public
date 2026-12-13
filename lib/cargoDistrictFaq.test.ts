@@ -44,9 +44,12 @@ test("veri yoksa uydurma yok: mahalle/ürün sorusu düşer", () => {
 test("mahalle etiketi", () => {
   assert.equal(neighborhoodLabel("Aksorguç Mah"), "Aksorguç Mahallesi");
   assert.equal(neighborhoodLabel("Yeşilköy Köyü"), "Yeşilköy Köyü");
+  assert.equal(neighborhoodLabel("Abdoğlu Mah (cennet Köyü)"), "Abdoğlu Mahallesi (Cennet Köyü)");
+  assert.equal(neighborhoodLabel("Aile Mah (ıhlamur Köyü)"), "Aile Mahallesi (Ihlamur Köyü)");
 });
 
 test("sayfa bağlantısı: yalnız kargo + ilçe + operatör SSS yokken + pilot", () => {
   const src = readFileSync(join(process.cwd(), "app/[...slug]/page.tsx"), "utf8");
+  assert.ok(src.includes("(showcase?.items ?? []).map((p) => p.name)"));
   assert.ok(src.includes("cargoMode && parts.length === 2 && !(page.faq && page.faq.length > 0) && isCargoFaqPilot("));
 });
