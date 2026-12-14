@@ -13,6 +13,7 @@
 import type { GlobalLocale } from "../config";
 import { V80_DESTINATIONS, type V80Destination } from "./schema";
 import { fetchGlobalPage, fetchLocaleCatalog, fetchGlobalPagesInventory, fetchLiveDestinations, type LocaleCatalog } from "../api";
+import { globalReads } from "../readCoalesce";
 import { fetchListingPage, fetchListingSettings, fetchProductBySlug, listingRowsLocalized, type ListingRow, type PublicProductDetail } from "@/lib/api";
 import { getPublishedHomepage } from "@/lib/homepage";
 import { buildV80Footer, type V80FooterModel, type V80Contact } from "./footer";
@@ -40,9 +41,17 @@ interface StorefrontBundle {
 
 async function fetchBundle(locale: GlobalLocale): Promise<StorefrontBundle | null> {
   try {
-    const resp = await fetch(`${API_ORIGIN}/api/public/global/storefront?locale=${locale}`, { cache: "no-store" });
-    if (!resp.ok) return null;
-    const body = (await resp.json()) as { data?: StorefrontBundle };
+    // EK (14 Ara 2026 — KAPASİTE P0): vitrin paketi eşzamanlı tek fetch + başarılı yanıt 10 sn (lib/global/readCoalesce.ts).
+    const text = await globalReads.read(`storefront:${locale}`, async () => {
+      try {
+        const resp = await fetch(`${API_ORIGIN}/api/public/global/storefront?locale=${locale}`, { cache: "no-store" });
+        return resp.ok ? await resp.text() : null;
+      } catch {
+        return null;
+      }
+    });
+    if (text === null) return null;
+    const body = JSON.parse(text) as { data?: StorefrontBundle };
     const d = body.data;
     if (!d || !Array.isArray(d.products) || !Array.isArray(d.categories)) return null;
     return d;

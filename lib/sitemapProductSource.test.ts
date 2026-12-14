@@ -73,6 +73,8 @@ const {
   renderNeighborhoodShardOrNull,
 } = await import("./sitemap.ts");
 const { renderLocaleSitemap, renderLocaleSitemapOrNull } = await import("./global/sitemap.ts");
+// EK (14 Ara 2026): Global okumalar süreç içi 10 sn birleştirilir; her senaryo kendi sahte API'siyle başlar.
+const { globalReads } = await import("./global/readCoalesce.ts");
 
 const SITE = "https://www.cicekyolla.com.tr";
 const R2 = "https://pub-34f640508a014b148011844b087a4e48.r2.dev";
@@ -86,6 +88,7 @@ let istekler: string[] = [];
 
 function kur(next: Record<string, Stub | ((url: URL) => Stub)>) {
   routes = next;
+  globalReads.clear();
   istekler = [];
   uyarilar = [];
 }
@@ -103,6 +106,11 @@ function kur(next: Record<string, Stub | ((url: URL) => Stub)>) {
     json: async () => {
       if (stub?.body === undefined) throw new Error("gövde yok");
       return stub.body;
+    },
+    // EK (14 Ara 2026): Global okumalar gövdeyi metin olarak alır (lib/global/readCoalesce.ts).
+    text: async () => {
+      if (stub?.body === undefined) throw new Error("gövde yok");
+      return JSON.stringify(stub.body);
     },
   };
 };
