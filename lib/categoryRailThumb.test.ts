@@ -19,3 +19,10 @@ test("iki ray da önce thumb'ı kullanır", () => {
     assert.ok(read(f).includes("cat.thumb || cat.image"), f);
   }
 });
+
+test("ana sayfa koleksiyon kaydırıcısı da banner_thumb taşır; eski görsel değişirse türev düşer", () => {
+  const src = read("lib/collectionSlider.ts");
+  assert.ok(src.includes("...(nodeThumb(n) ? { thumb: nodeThumb(n) } : {}),"));
+  const home = read("app/page.tsx");
+  assert.ok(home.includes(`return { ...item, image: image ?? "", thumb: undefined };`));
+});

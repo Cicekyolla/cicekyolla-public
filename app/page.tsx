@@ -193,11 +193,11 @@ export default async function HomePage() {
     collectionItems.map(async (item) => {
       if (item.image && !isLegacyPleskMedia(item.image)) return item;
       const categoryId = findCategoryIdBySlug(tree ?? [], item.id);
-      if (!categoryId) return { ...item, image: "" };
+      if (!categoryId) return { ...item, image: "", thumb: undefined };
       const candidates = await fetchProducts({ category_id: categoryId, page_size: 1 });
       // EK (TEK GÖRSEL KAYNAĞI): kapak ölü eski yoldaysa ürün kartının gösterdiği stüdyo kopyası; o da yoksa yer tutucu.
       const image = candidates.map((product) => productCoverTileUrl(product.cover_image_url)).find(Boolean);
-      return { ...item, image: image ?? "" };
+      return { ...item, image: image ?? "", thumb: undefined }; // türev eski banner'ındı → düşer
     })
   );
   const imagedCollections = liveItems.filter((c) => c.image); // Featured/Occasion görsel ister
