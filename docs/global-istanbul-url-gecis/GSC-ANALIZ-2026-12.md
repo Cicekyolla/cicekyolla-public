@@ -179,7 +179,7 @@ Karar kullanıcıda (noindex,follow ya da içerik zenginleştirme). Not: EN/RU'd
 | 2 İstanbul meta (13 dil) | Açıklamalar eski/kalıp | Düşük, tek alan | Admin API PUT, yalnız `meta_description` | 🟢 13 kayıt canlı; diğer alanlar değişmedi (okuma ile karşılaştırıldı); CF kopyası ~5 dk sonra yenilendi |
 | 3 Cloudflare | Kural zaten var (~5 dk TTL) | Panel erişimi yok | — | Kullanıcı: olduğu gibi kalsın |
 | 4 RU Kiril adlar | Başlıklarda Latin/Türkçe ad | Düşük; H1 korunur | 5 ilçe pilot → 33 ilçe | 🟢 38 ilçe canlı; Adalar elle; 11 açıklama 158–177 karakter → Adım 5 kapsamında |
-| 5 Uzunluk | 10 dilde başlıkların %35–72'si > 60 | Toplu değişiklik | Yalnız plan | `PLAN-ADIM-5-8-2026-12-15.md`; pilot onayı bekliyor |
+| 5 Uzunluk | 10 dilde başlıkların %35–72'si > 60 | Toplu değişiklik | Plan + EN 10 sayfa pilot | 🟢 pilot canlı 15 Ara, `<title>` 10/10 doğrulandı; ölçüm 22/29 Ara |
 | 6 İnce mahalle | 11.485 URL 0 gösterim | noindex geri dönüşü yavaş | Yalnız liste | `mahalle-0-gosterim-2026-12.csv`; karar bekliyor |
 | 7 Sayfa ağırlığı | per_page 50, sözlük 107 KB | TR'yi de etkiler | — | per_page 50'de kalsın (kullanıcı); sözlük ertelendi |
 | 8 Blog | 44 TR yazının çevirisi yok | Düşük | Yalnız plan | Plan dosyası §8 |

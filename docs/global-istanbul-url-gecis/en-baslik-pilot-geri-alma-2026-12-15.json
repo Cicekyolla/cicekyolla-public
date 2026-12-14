@@ -1,0 +1,16 @@
+{
+  "_not": "EN başlık kısaltma pilotu (15 Ara 2026). Yalnız seo_title değişti; geri almak için Admin › Global sayfalar (locale=en) aşağıdaki eski değerleri geri yaz.",
+  "locale": "en",
+  "kayitlar": [
+    {"key": "istanbul/sile/sogullu-mah", "basamak": 1, "eski": "Flower Delivery Soğullu, Şile · Same Day in Istanbul", "yeni": "Flower Delivery Soğullu, Şile · Same Day"},
+    {"key": "istanbul/sultangazi/habibler-mah", "basamak": 1, "eski": "Flower Delivery Habibler, Sultangazi · Same Day in Istanbul", "yeni": "Flower Delivery Habibler, Sultangazi · Same Day"},
+    {"key": "istanbul/sile/hacilli-mah", "basamak": 1, "eski": "Flower Delivery Hacıllı, Şile · Same Day in Istanbul", "yeni": "Flower Delivery Hacıllı, Şile · Same Day"},
+    {"key": "istanbul/arnavutkoy/hadimkoy-mah", "basamak": 1, "eski": "Flower Delivery Hadımköy, Arnavutköy · Same Day in Istanbul", "yeni": "Flower Delivery Hadımköy, Arnavutköy · Same Day"},
+    {"key": "istanbul/sile/komurluk-mah", "basamak": 1, "eski": "Flower Delivery Kömürlük, Şile · Same Day in Istanbul", "yeni": "Flower Delivery Kömürlük, Şile · Same Day"},
+    {"key": "istanbul/sultangazi/malkocoglu-mah", "basamak": 2, "eski": "Flower Delivery Malkoçoğlu, Sultangazi · Same Day in Istanbul", "yeni": "Flower Delivery Malkoçoğlu, Sultangazi"},
+    {"key": "istanbul/kucukcekmece/atakent-mah", "basamak": 2, "eski": "Flower Delivery Atakent, Küçükçekmece · Same Day in Istanbul", "yeni": "Flower Delivery Atakent, Küçükçekmece"},
+    {"key": "istanbul/buyukcekmece/pinartepe-mah", "basamak": 2, "eski": "Flower Delivery Pınartepe, Büyükçekmece · Same Day in Istanbul", "yeni": "Flower Delivery Pınartepe, Büyükçekmece"},
+    {"key": "istanbul/arnavutkoy/nenehatun-mah", "basamak": 2, "eski": "Flower Delivery Nenehatun, Arnavutköy · Same Day in Istanbul", "yeni": "Flower Delivery Nenehatun, Arnavutköy"},
+    {"key": "istanbul/arnavutkoy/dursunkoy-mah", "basamak": 2, "eski": "Flower Delivery Dursunköy, Arnavutköy · Same Day in Istanbul", "yeni": "Flower Delivery Dursunköy, Arnavutköy"}
+  ]
+}
