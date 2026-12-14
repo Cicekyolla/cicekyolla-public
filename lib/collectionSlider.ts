@@ -33,8 +33,16 @@ const nodeImage = (n: CategoryNode): string => {
     (typeof r.image === "string" && r.image) || "");
 };
 
+// EK (14 Ara 2026, SEO kazısı iş 6): API banner_thumb (400 px türev) yalnız görsel banner_image'dan geliyorsa.
+const nodeThumb = (n: CategoryNode): string | undefined => {
+  const r = n as { banner_image?: unknown; banner_thumb?: unknown };
+  if (!(typeof r.banner_image === "string" && r.banner_image)) return undefined;
+  return typeof r.banner_thumb === "string" && r.banner_thumb ? mediaUrl(r.banner_thumb) : undefined;
+};
+
 const toItem = (n: CategoryNode): CategoryItem => ({
   id: n.slug, name: n.name, href: `/kategori/${n.slug}`, image: nodeImage(n),
+  ...(nodeThumb(n) ? { thumb: nodeThumb(n) } : {}),
   // ADDITIVE: gerçek ürün adedi (API tree product_count) — 0/yoksa gösterilmez.
   count: typeof n.product_count === "number" && n.product_count > 0 ? n.product_count : undefined,
 });
