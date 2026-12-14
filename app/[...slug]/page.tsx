@@ -625,8 +625,8 @@ async function DeliveryLanding({ page, path, dyn, showcase, pageNumber = 1, self
         district: districtName,
         city: cityName,
         neighborhoods: (await fetchDistrictNeighborhoods(parts[0], parts[1]))?.neighborhoods.map((n) => n.name) ?? [],
-        // Vitrin bu sayfada lokasyon listesinden (locationData) de gelebilir → ikisinin adları, sırayla.
-        products: [...products.map((p) => p.name), ...(locationData?.items ?? []).map((p) => p.name)],
+        // Vitrin bu sayfada listeleme motorundan (showcase) ya da lokasyon listesinden de gelebilir → adlar sırayla.
+        products: [...(showcase?.items ?? []).map((p) => p.name), ...products.map((p) => p.name), ...(locationData?.items ?? []).map((p) => p.name)],
       })
     : [];
   const cargoFaqLd = cargoFaqJsonLd(cargoFaq);

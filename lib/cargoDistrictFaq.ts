@@ -23,10 +23,12 @@ export function isCargoFaqPilot(path: string): boolean {
 
 export type FaqItem = { q: string; a: string };
 
-/** "Aksorguç Mah" → "Aksorguç Mahallesi"; diğer adlar aynen. */
+/** "Aksorguç Mah" → "Aksorguç Mahallesi"; "Abdoğlu Mah (cennet Köyü)" → "Abdoğlu Mahallesi (Cennet Köyü)". */
 export function neighborhoodLabel(name: string): string {
   const n = name.trim().replace(/\s+/g, " ");
-  return /\sMah\.?$/i.test(n) ? n.replace(/\sMah\.?$/i, " Mahallesi") : n;
+  return n
+    .replace(/\sMah\.?(?=\s*\(|$)/i, " Mahallesi")
+    .replace(/\(\s*(\S)/, (_m, c: string) => `(${c.toLocaleUpperCase("tr")}`);
 }
 
 function list(names: string[]): string {
