@@ -6,14 +6,11 @@
 const API_ORIGIN =
   process.env.NEXT_PUBLIC_API_ORIGIN ?? "https://cicekyolla-api.skyversal.xyz";
 
-// Cloudflare R2 public "dev" URL'i (pub-*.r2.dev) Türkiye ağlarında bağlantı
-// reset'i (ERR_CONNECTION_RESET) aldığı için, medya same-origin /r2/... yoluna
-// çevrilip (lib/media.ts) buradan Vercel edge üzerinden R2'ye proxy'lenir.
-// TR müşterisi yalnız Vercel'e bağlanır, r2.dev'e hiç gitmez → görsel/video açılır.
-// Not: R2 bucket'a özel domain bağlanınca (cdn.cicekyolla.com.tr) bu proxy kaldırılabilir.
-const R2_PUBLIC_BASE =
-  process.env.NEXT_PUBLIC_R2_PUBLIC_BASE ??
-  "https://pub-34f640508a014b148011844b087a4e48.r2.dev";
+// Medya same-origin /r2/<anahtar> yolundan sunulur (lib/media.ts r2.dev adreslerini buna çevirir).
+// 15 Ara 2026: genel "dev" adresi (pub-*.r2.dev) Türkiye'de — Skyversal sunucusu dahil —
+// bloklu; vekil her görselde 60 sn bekleyip 500 dönüyordu. Artık /r2/ API'nin S3 okuma
+// ucuna gider (api#374: imzalı S3 GET, yüklemenin kullandığı bağlantı). Adresler değişmez.
+const MEDIA_ORIGIN = `${API_ORIGIN.replace(/\/+$/, "")}/api/public/media`;
 
 // Kanonik alan adı (lib/site-config.ts PRODUCTION_SITE_URL ile aynı; test eşitliği doğrular).
 // Değerler regex olarak eşlenir, noktalar kaçışlı.
@@ -46,7 +43,7 @@ const nextConfig = {
       },
       {
         source: "/r2/:path*",
-        destination: `${R2_PUBLIC_BASE}/:path*`,
+        destination: `${MEDIA_ORIGIN}/:path*`,
       },
     ];
   },
