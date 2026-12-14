@@ -45,16 +45,22 @@ Yalnız şehir adının ikinci tekrarı silindi; geri kalan metin canlıdakiyle 
 
 Not: Aynı şablon ilçe kayıtlarında doğru çalışıyor ("Şile, İstanbul"); hata yalnız il kaydında şehir = ilçe olduğu için.
 
-## İlerleme (14 Ara 2026)
+## İlerleme (15 Ara 2026)
 | Adım | Durum |
 |---|---|
-| P0 sunucu: eşzamanlı Global okumaları birleştirme | PR Cicekyolla/cicekyolla-public#358 — CI yeşil (build + test). Merge = deploy, onay bekliyor |
-| P0 tarama tuzağı: 13 dilde `?category=` robots kapatma | PR Cicekyolla/cicekyolla-public#359 |
-| Cloudflare HTML önbellek süresi | Panelden yapılacak (aşağıda) — bu oturumda Cloudflare erişimi yok |
-| İstanbul meta açıklaması 13 dil | Admin'den yapılacak (metinler yukarıda) — bu oturumda Admin API erişimi yok |
-| Sayfa ağırlığı: ürün sayısı | Admin → Listeleme ayarları: sayfa başı 50 → 24 önerilir (katalog bölümü ~345 KB → ~170 KB). TR'yi de etkiler; ticari karar |
-| Sayfa ağırlığı: 107 KB sözlük | Ertelendi: istemci anahtar analizi gerekir (büyük refactor sınırı) |
-| RU Kiril yer adları, başlık/açıklama kısaltma | Admin içerik işi (P1) |
+| P0 sunucu: eşzamanlı Global okumaları birleştirme | 🟢 public#358 merge 14 Ara 19:47Z. 15 Ara yük testi (8 paralel, 60'ar sayfa): EN 60/60, RU 60/60, DE 60/60 200; medyan 2,7 / 2,9 / 3,0 sn, p90 ≤ 4,3 sn, >10 sn = 0 (önce EN 38/60, RU 20/60 sayfa 45 sn+ zaman aşımı) |
+| P0 tarama tuzağı: 13 dilde `?category=` robots kapatma | 🟢 public#359 merge 14 Ara 19:47Z |
+| Sitemap yeniden gönderimi (13 dil) | 🟢 14 Ara GSC'de gönderildi, 13'ü "Başarılı" |
+| Cloudflare HTML önbellek süresi | Mevcut kural zaten çalışıyor (~5 dk, tekrar istekte HIT). Kullanıcı kararı 15 Ara: olduğu gibi kalsın |
+| İstanbul meta açıklaması 13 dil | 🟢 15 Ara Admin'den kaydedildi, canlıda doğrulandı |
+| RU Kiril yer adları | 🟢 15 Ara: 38 ilçe başlık + açıklama ("Кадыкёй (Kadıköy)"); H1 dokunulmadı; Adalar elle (dilbilgisi). Geri alma: `ru-kiril-geri-alma-2026-12-15.json` |
+| Başlık/açıklama kısaltma | Plan: `PLAN-ADIM-5-8-2026-12-15.md` (tam sayım + basamaklar); canlıya dokunulmadı, 10 sayfa pilot onayı bekliyor |
+| İnce mahalle sayfaları | Liste: `mahalle-0-gosterim-2026-12.csv` (11.485 URL, 60 günde 0 gösterim); karar bekliyor |
+| Sayfa ağırlığı: ürün sayısı | Kullanıcı kararı 15 Ara: 50'de kalsın |
+| Sayfa ağırlığı: 107 KB sözlük | Ertelendi: ayrı dal + PR, istemci anahtar analizi gerekir |
+| Blog çevirileri | Plan + liste: `PLAN-ADIM-5-8-2026-12-15.md` §8 (66 TR yazı: 18 tam, 4 tek dil eksik, 44 karşılıksız) |
+| api#372 (GSC servis token'ı) | Kullanıcı kararı: geri al → PR Cicekyolla/cicekyolla-api#373 açık, merge onayı bekliyor |
+| Sitemap `lastmod` | Doğrulandı: `global_pages.updated_at` izliyor (RU: 15 Ara düzenlenen 39 kayıt Aralık tarihli, diğerleri Ağu–Kas) |
 
 ### Cloudflare ayarı (panel)
 Caching → Cache Rules → global dil sayfaları için kural:
