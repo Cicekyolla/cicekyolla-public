@@ -15,6 +15,7 @@ import { categoryTreeAttempts, fetchTreeViaAttempts, fetchCategoryRowById } from
 import { lastResortInit } from "./fetchFallback";
 import { isDefinitiveMiss, ProductApiUnavailableError } from "./productFetchOutcome";
 import { fetchWithDeadline } from "./fetchWithDeadline";
+import { globalReads } from "./global/readCoalesce.ts";
 import { isPillarPage, productDetailToListItem } from "./showcaseBlocks.ts";
 import { normalizeInternalPath, type RedirectMap } from "./internalHref.ts";
 import { categoryUrlsResultOf, productUrlsResultOf, type CategoryUrlsResult, type ProductUrlsResult } from "./sitemapSources.ts";
@@ -971,18 +972,30 @@ function listingCacheInit(opts: ListingReadOptions | undefined, revalidate: numb
     : { headers: apiHeaders(), next: { revalidate } };
 }
 
+/**
+ * EK (14 Ara 2026 — GLOBAL KAPASİTE P0): listeleme okuması gövde metni olarak.
+ * noStore (Global yüzeyler): aynı URL eşzamanlı tek fetch + başarılı yanıt 10 sn süreç içi (lib/global/readCoalesce.ts);
+ * fetch yine no-store, Data Cache yok. noStore değilse (TR) bugünkü yol aynen: Data Cache revalidate.
+ * 2xx dışı / ağ hatası → null (bugünkü davranış); fırlatma yok.
+ */
+async function listingReadText(url: string, opts: ListingReadOptions | undefined, revalidate: number, deadlineMs: number): Promise<string | null> {
+  const load = async (): Promise<string | null> => {
+    try {
+      const res = await fetchWithDeadline(url, listingCacheInit(opts, revalidate), deadlineMs, fetch, false);
+      return res.ok ? await res.text() : null;
+    } catch {
+      return null;
+    }
+  };
+  return opts?.noStore ? globalReads.read(`listing:${url}`, load) : load();
+}
+
 /** Global listeleme ayarı; uç yoksa / okunamazsa sözleşme varsayılanları (her alan sınıra çekilmiş). */
 export async function fetchListingSettings(opts?: ListingReadOptions): Promise<ListingSettings> {
   try {
-    const res = await fetchWithDeadline(
-      `${API_ORIGIN}/api/public/seo/listing-settings`,
-      listingCacheInit(opts, 300),
-      4_000,
-      fetch,
-      false,
-    );
-    if (!res.ok) return { ...DEFAULT_LISTING_SETTINGS };
-    const json = (await res.json()) as { data?: { settings?: unknown } } | null;
+    const text = await listingReadText(`${API_ORIGIN}/api/public/seo/listing-settings`, opts, 300, 4_000);
+    if (text === null) return { ...DEFAULT_LISTING_SETTINGS };
+    const json = JSON.parse(text) as { data?: { settings?: unknown } } | null;
     return normalizeListingSettings(json?.data?.settings);
   } catch {
     return { ...DEFAULT_LISTING_SETTINGS };
@@ -1012,9 +1025,9 @@ export async function fetchListingPage(params: ListingQuery, opts?: ListingReadO
   for (const [k, v] of listingQueryParams(params)) q.set(k, v);
   const url = `${API_ORIGIN}/api/public/seo/listing?${q.toString()}`;
   try {
-    const res = await fetchWithDeadline(url, listingCacheInit(opts, 120), 6_000, fetch, false);
-    if (!res.ok) return null;
-    const json = (await res.json()) as { data?: { items?: unknown; pagination?: Partial<ListingPagination>; meta?: ListingPageResult["meta"] } } | null;
+    const text = await listingReadText(url, opts, 120, 6_000);
+    if (text === null) return null;
+    const json = JSON.parse(text) as { data?: { items?: unknown; pagination?: Partial<ListingPagination>; meta?: ListingPageResult["meta"] } } | null;
     const data = json?.data;
     if (!data || !Array.isArray(data.items)) return null;
     const items = normalizeListingRows(data.items);

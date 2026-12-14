@@ -7,6 +7,7 @@ import { isSalesPageRow } from "./salesPages.ts";
 import type { GlobalLocale } from "./config";
 import type { GlobalCatalogResponse } from "./globalCatalog";
 import { fetchWithDeadline } from "../fetchWithDeadline.ts";
+import { globalReads } from "./readCoalesce.ts";
 
 const API_ORIGIN =
   process.env.NEXT_PUBLIC_API_ORIGIN ?? "https://cicekyolla-api.skyversal.xyz";
@@ -62,10 +63,19 @@ export async function fetchDistrictReach(locale: GlobalLocale, city: string, dis
 }
 
 async function getJson<T>(path: string): Promise<T | null> {
+  // EK (14 Ara 2026 — KAPASİTE P0): aynı okuma eşzamanlı tek fetch + başarılı yanıt 10 sn (lib/global/readCoalesce.ts).
+  const text = await globalReads.read(`get:${path}`, async () => {
+    try {
+      const resp = await fetch(`${API_ORIGIN}${path}`, { cache: "no-store" });
+      if (!resp.ok) return null;
+      return await resp.text();
+    } catch {
+      return null;
+    }
+  });
+  if (text === null) return null;
   try {
-    const resp = await fetch(`${API_ORIGIN}${path}`, { cache: "no-store" });
-    if (!resp.ok) return null;
-    const body = (await resp.json()) as { data?: T };
+    const body = JSON.parse(text) as { data?: T };
     return body.data ?? null;
   } catch {
     return null;
@@ -108,6 +118,26 @@ export async function getJsonOrThrow<T>(
   fetchFn: typeof fetch = fetch,
   attempts = 2,
   timeoutMs = GLOBAL_PRIMARY_DEADLINE_MS,
+): Promise<T | null> {
+  // EK (14 Ara 2026 — KAPASİTE P0): üretimde (varsayılan fetch) aynı ana kayıt okuması birleştirilir;
+  // generateMetadata + sayfa gövdesi ve eşzamanlı tarayıcı istekleri tek API çağrısı yapar.
+  // Davranış aynı: veri → veri, kesin yok → null, okunamadı → GlobalApiUnavailableError (hata saklanmaz).
+  if (fetchFn === fetch) {
+    const text = await globalReads.read(`primary:${path}`, async () => {
+      const v = await getJsonOrThrowRaw<T>(path, fetchFn, attempts, timeoutMs);
+      return JSON.stringify(v === null ? { missing: true } : { data: v });
+    });
+    const parsed = JSON.parse(text as string) as { missing?: boolean; data?: T };
+    return parsed.missing ? null : (parsed.data ?? null);
+  }
+  return getJsonOrThrowRaw<T>(path, fetchFn, attempts, timeoutMs);
+}
+
+async function getJsonOrThrowRaw<T>(
+  path: string,
+  fetchFn: typeof fetch,
+  attempts: number,
+  timeoutMs: number,
 ): Promise<T | null> {
   for (let i = 0; i < attempts; i++) {
     const controller = new AbortController();
