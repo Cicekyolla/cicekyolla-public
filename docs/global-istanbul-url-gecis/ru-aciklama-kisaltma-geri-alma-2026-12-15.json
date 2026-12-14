@@ -1,0 +1,18 @@
+{
+  "_not": "RU İstanbul ilçe açıklaması kısaltma + Adalar düzeltmesi (15 Ara 2026). H1/URL/canonical değişmedi. Geri almak için Admin › Global sayfalar (locale=ru) eski değerleri yaz.",
+  "locale": "ru",
+  "kural_A": {
+    "_not": "Bu 11 ilçede yalnız son cümle değişti. Geri alma: yeni açıklamanın son cümlesini 'eski_cumle' ile değiştir.",
+    "keys": ["istanbul/arnavutkoy", "istanbul/avcilar", "istanbul/basaksehir", "istanbul/beylikduzu", "istanbul/buyukcekmece", "istanbul/catalca", "istanbul/esenyurt", "istanbul/kucukcekmece", "istanbul/sile", "istanbul/silivri", "istanbul/sultangazi"],
+    "eski_cumle": "Закажите онлайн из-за границы и добавьте открытку.",
+    "yeni_cumle": "Заказ онлайн из-за границы.",
+    "yeni_cumle_sile": "Закажите онлайн из-за границы с открыткой."
+  },
+  "tek_tek": [
+    {"key": "istanbul/bakirkoy", "meta_eski": "Цветы с доставкой в тот же день в Бакыркёй (Bakırköy) — Ataköy 1. Kısım, Ataköy 2-5-6. Kısım, Ataköy 3-4-11. Kısım и все кварталы района, фото-подтверждение включено.", "meta_yeni": "Цветы с доставкой в тот же день в Бакыркёй (Bakırköy) — Ataköy 1. Kısım, Ataköy 2-5-6. Kısım и все кварталы района, фото-подтверждение включено."},
+    {"key": "istanbul/gaziosmanpasa", "meta_eski": "Доставка цветов в Газиосманпаша (Gaziosmanpaşa), Стамбул: Barbaros Hayrettin Paşa, Bağlarbaşı, Fevzi Çakmak и остальные кварталы. Заказ из-за рубежа, оплата международной картой.", "meta_yeni": "Доставка цветов в Газиосманпаша (Gaziosmanpaşa), Стамбул: Bağlarbaşı, Fevzi Çakmak и остальные кварталы. Заказ из-за рубежа, оплата международной картой."},
+    {"key": "istanbul/sancaktepe", "meta_eski": "Доставка цветов в Санджактепе (Sancaktepe), Стамбул: Abdurrahmangazi, Akpınar, Atatürk и остальные кварталы. Заказ из-за рубежа, оплата международной картой.", "meta_yeni": "Доставка цветов в Санджактепе (Sancaktepe), Стамбул: Abdurrahmangazi, Akpınar и остальные кварталы. Заказ из-за рубежа, оплата международной картой."},
+    {"key": "istanbul/zeytinburnu", "meta_eski": "Отправить цветы в Зейтинбурну (Zeytinburnu): доставка в тот же день в Beştelsiz, Gökalp, Kazlıçeşme и во все кварталы района Zeytinburnu, с фото перед вручением.", "meta_yeni": "Отправить цветы в Зейтинбурну (Zeytinburnu): доставка в тот же день в Beştelsiz, Kazlıçeşme и во все кварталы района, с фото перед вручением."},
+    {"key": "istanbul/adalar", "seo_title_eski": "Доставка цветов в Adalar, Стамбул", "seo_title_yeni": "Доставка цветов на Принцевы острова (Adalar)", "meta_eski": "Отправить цветы в Adalar: доставка в тот же день в Burgazada, Heybeliada, Kınalıada и во все кварталы района Adalar, с фото перед вручением.", "meta_yeni": "Отправить цветы на Принцевы острова (Adalar), Стамбул: доставка в тот же день на Büyükada, Heybeliada, Burgazada и Kınalıada, с фото перед вручением."}
+  ]
+}

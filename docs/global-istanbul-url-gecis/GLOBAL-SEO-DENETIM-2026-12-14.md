@@ -53,7 +53,7 @@ Not: Aynı şablon ilçe kayıtlarında doğru çalışıyor ("Şile, İstanbul"
 | Sitemap yeniden gönderimi (13 dil) | 🟢 14 Ara GSC'de gönderildi, 13'ü "Başarılı" |
 | Cloudflare HTML önbellek süresi | Mevcut kural zaten çalışıyor (~5 dk, tekrar istekte HIT). Kullanıcı kararı 15 Ara: olduğu gibi kalsın |
 | İstanbul meta açıklaması 13 dil | 🟢 15 Ara Admin'den kaydedildi, canlıda doğrulandı |
-| RU Kiril yer adları | 🟢 15 Ara: 38 ilçe başlık + açıklama ("Кадыкёй (Kadıköy)"); H1 dokunulmadı; Adalar elle (dilbilgisi). Geri alma: `ru-kiril-geri-alma-2026-12-15.json` |
+| RU Kiril yer adları | 🟢 15 Ara: 38 ilçe başlık + açıklama ("Кадыкёй (Kadıköy)"); H1 dokunulmadı. Geri alma: `ru-kiril-geri-alma-2026-12-15.json`. Ek düzeltme 15 Ara: Adalar → "на Принцевы острова (Adalar)" + 15 ilçe açıklaması 141–153 karaktere indi (geri alma: `ru-aciklama-kisaltma-geri-alma-2026-12-15.json`) |
 | Başlık/açıklama kısaltma | Plan: `PLAN-ADIM-5-8-2026-12-15.md` (tam sayım + basamaklar); 🟢 EN 10 sayfa pilotu 15 Ara canlı (5 kısa kuyruk + 5 kuyruksuz); ölçüm 22/29 Ara; geri alma `en-baslik-pilot-geri-alma-2026-12-15.json` |
 | İnce mahalle sayfaları | Liste: `mahalle-0-gosterim-2026-12.csv` (11.485 URL, 60 günde 0 gösterim); karar bekliyor |
 | Sayfa ağırlığı: ürün sayısı | Kullanıcı kararı 15 Ara: 50'de kalsın |
