@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { absoluteUrl } from "@/lib/site-config";
+import { globalFilterDisallows } from "@/lib/global/robotsRules";
 
 /* ============================================================================
    CICEKYOLLA PUBLIC — robots.txt
@@ -13,6 +14,8 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
+        // EK (14 Ara 2026): 13 dilde kategori süzgeci (?category=) tarama tuzağı kapatılır; sayfalama açık (lib/global/robotsRules.ts).
+        disallow: globalFilterDisallows(),
       },
     ],
     sitemap: absoluteUrl("/sitemap.xml"),
