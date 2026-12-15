@@ -1051,6 +1051,13 @@ async function GlobalPageBody({ locale, row, catalog, source, sections, searchPa
   // Lokasyon yüzeyi ise: üst hiyerarşi (crawlable kırıntı) + bir alt seviyenin
   // GERÇEK listesi. Veri TR location core ∩ o dilde yayında olan yüzeyler.
   const loc = parseLocationKey(row.page_key);
+  // EK (15 Ara 2026 — İSTANBUL MERKEZ BAĞI): İstanbul ilçe / mahalle sayfasından merkez sayfaya AÇIKLAYICI metinli bağ.
+  // Kırıntı ve menüdeki bağın metni yalnız "Istanbul"; Google merkezin konusunu bağ metninden okur. Metin elle yazılmaz:
+  // merkezin Admin'deki H1'i (global_pages, approved). Satır yoksa / indexlenmiyorsa bağ basılmaz.
+  const hubRow = !intent && loc && loc.kind !== "city" && loc.city === DESTINATION_ROOT
+    ? await requireGlobalPage(locale, DESTINATION_ROOT).catch(() => null)
+    : null;
+  const hubLink = hubRow?.indexable && hubRow.h1?.trim() ? { href: canonicalLocationPath(locale, hubRow), text: hubRow.h1.trim() } : null;
   let kirinti: React.ReactNode = null;
   let izgara: React.ReactNode = null;
   // ADDITIVE (24 Eyl 2026): görsel kırıntının BreadcrumbList JSON-LD karşılığı (aynı adlar, aynı yollar)
@@ -1282,6 +1289,7 @@ async function GlobalPageBody({ locale, row, catalog, source, sections, searchPa
         {/* Hero: SEO metni (H1 + giriş) DB'den gelir — korunur. Devam sayfasında (?page ≥ 2) giriş basılmaz. */}
         <h1 style={S.h1}>{row.h1}</h1>
         {!continuation && row.intro_html ? <div style={{ ...S.p, maxWidth: 720 }} dangerouslySetInnerHTML={{ __html: rewriteLocaleLocationHrefs(row.intro_html) }} /> : null}
+        {!continuation && hubLink ? <p style={{ ...S.p, maxWidth: 720 }} data-hub-link><a href={hubLink.href} className="font-semibold text-[#6D28D9] underline underline-offset-4">{hubLink.text}</a> →</p> : null}
         {/* RELEASE 3: niyet sayfasında girişten hemen sonra gerçek kesme saati şeridi (yalnız motor verisi varsa). */}
         {intent && cutoffs && cutoffs.length > 0 ? <CutoffStrip locale={locale} rows={cutoffs} /> : null}
         {/* EK (14 Kas 2026 — teslimat bilgi notu): yalnız EN Kadıköy ilçe sayfası ve DE İstanbul sayfası; saat/ücret motordan (lib/deliveryFacts). */}
