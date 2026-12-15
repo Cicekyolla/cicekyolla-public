@@ -87,6 +87,28 @@ const nextConfig = {
         ],
       },
       {
+        // EK (15 Ara 2026 — GLOBAL HIZ P0): 13 dil yüzeyi force-dynamic render edilir ve Next
+        // tarayıcı başlığını "private, no-store" yazar; Cloudflare bu yüzden sayfayı ~0 sn tutuyordu
+        // (canlı ölçüm: Age 0, kazıda %99,8 MISS, CrUX TTFB 1,3 sn). Yalnız PAYLAŞILAN (CDN) önbellek
+        // başlığı eklenir: tarayıcı başlığına dokunulmaz, sayfa kodu / globalNoStore sözleşmesi AYNEN.
+        // Sayfalar kişiye özel değildir (global yüzey cookies()/headers() okumaz). Admin değişikliği
+        // kenarda en geç 1 saatte yansır; arka planda yenileme sırasında eski kopya sunulur.
+        // Önizleme (?preview=) istekleri kapsam DIŞI (middleware private/no-store kuralı geçerli).
+        // Nöbet testi: lib/globalCdnCache.test.ts.
+        source: "/:locale(de|en|fr|nl|it|es|pt|az|ru|ar|zh|ja|ko)/:path*",
+        missing: [{ type: "query", key: "preview" }],
+        headers: [
+          { key: "CDN-Cache-Control", value: "public, s-maxage=3600, stale-while-revalidate=86400, stale-if-error=86400" },
+        ],
+      },
+      {
+        source: "/:locale(de|en|fr|nl|it|es|pt|az|ru|ar|zh|ja|ko)",
+        missing: [{ type: "query", key: "preview" }],
+        headers: [
+          { key: "CDN-Cache-Control", value: "public, s-maxage=3600, stale-while-revalidate=86400, stale-if-error=86400" },
+        ],
+      },
+      {
         // ŞİFRE BELİRLEME — tek kullanımlık hesap devralma anahtarı taşır
         // (DESIGN §3.A.9). Bu sayfa:
         //   • hiçbir yere Referer SIZDIRMAZ ("?token=" biçimi hâlâ canlıyken
