@@ -17,6 +17,12 @@ import { ProductCard, type Product } from "@/components/home/ProductCard";
 import { GlobalPagination } from "@/components/global/GlobalPagination";
 import type { GlobalLocale } from "@/lib/global/config";
 import type { LocationCatalogView } from "@/lib/global/locationPaging";
+import type { CSSProperties } from "react";
+
+/** İlk ekran + bir kaydırma (mobil 2 sütun × 6 satır, masaüstü 4 × 3) hemen çizilir. */
+const EAGER_CARDS = 12;
+/** Ertelenen kartın yer tutucusu: yükseklik tahmini kaydırma çubuğunu oynatmaz (CLS korunur). */
+const DEFERRED_CARD: CSSProperties = { contentVisibility: "auto", containIntrinsicSize: "auto 380px" };
 
 export interface CatalogBrowserItem { id: number; href: string; card: Product }
 /** Plan kategori listesi biçimi (geriye uyum için dışa aktarılı kalır; tam liste bu bileşene GEÇİRİLMEZ). */
@@ -53,7 +59,16 @@ export function GlobalCatalogBrowser({ locale, items, view }: {
       </div>
       <div className="grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-4" data-catalog-grid={active ?? "all"} data-catalog-page={view.page}>
         {items.map((it, idx) => (
-          <ProductCard key={`${active ?? "all"}-${view.page}-${it.id}`} product={it.card} idx={Math.min(idx, 7)} href={it.href} />
+          // EK (15 Ara 2026 — GLOBAL HIZ): ilk EAGER_CARDS kart aynen; sonrakiler ekrana yaklaşana dek tarayıcı
+          // tarafından çizilmez (content-visibility:auto). Kart ve linki DOM'da ve HTML'de AYNEN durur (Google görür);
+          // gizleme değil, yalnız çizim ertelemesi. Mobil CrUX: LCP 2,9 sn / INP 444 ms.
+          idx < EAGER_CARDS ? (
+            <ProductCard key={`${active ?? "all"}-${view.page}-${it.id}`} product={it.card} idx={Math.min(idx, 7)} href={it.href} />
+          ) : (
+            <div key={`${active ?? "all"}-${view.page}-${it.id}`} style={DEFERRED_CARD} data-card-deferred>
+              <ProductCard product={it.card} idx={Math.min(idx, 7)} href={it.href} />
+            </div>
+          )
         ))}
       </div>
       <GlobalPagination locale={locale} pagination={view.pagination} />
