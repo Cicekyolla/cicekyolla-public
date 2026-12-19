@@ -45,7 +45,7 @@ export const IDENTITY_FALLBACK = {
   contact_phone: "0507 441 34 74",
   contact_whatsapp: "0545 881 34 50",
   contact_email: "info@cicekyolla.com.tr",
-  address_street: "Altayçeşme Mah. Adalı Sk. No: 37 A",
+  address_street: "Altayçeşme Mah. Atatürk Cad. No: 119",
   address_district: "Maltepe",
   address_city: "İstanbul",
   postal_code: "34843",
