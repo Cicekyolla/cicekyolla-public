@@ -9,6 +9,7 @@ import { isSalesPageRow, salesPagePath } from "./salesPages";
 import { absoluteUrl } from "@/lib/site-config";
 import { GLOBAL_LOCALES, SEGMENTS, type GlobalLocale } from "./config";
 import { localeLocationPath } from "./commercialUrl";
+import { isConsolidatedNeighborhood } from "./neighborhoodConsolidation";
 import {
   fetchLocaleInventory,
   fetchGlobalPagesInventory,
@@ -73,7 +74,8 @@ function localeSitemapXml(
   const seg = SEGMENTS[locale];
   const nodes = [
     // global_pages (yalnız approved+indexable döner): home → /de, diğerleri → /de/<page_key>
-    ...(pages ?? []).map((g) =>
+    // EK (19 Ara 2026 — MAHALLE TOPLAMA): ilçeye toplanan dilde mahalle düğümü basılmaz (adres ilçeye 301).
+    ...(pages ?? []).filter((g) => !isConsolidatedNeighborhood(locale, g.page_key)).map((g) =>
       // EK (14 Eki 2026): lokasyon yolu kanonik çözücüden — ticari adres açık dilde YALNIZ yeni adres listelenir.
       // EK (15 Eki 2026 — SATIŞ SAYFALARI): satış sayfası dilin url_slug adresiyle (yoksa anahtarla) — tek kanonik adres.
       node(g.page_key === "home" ? `/${locale}` : isSalesPageRow(g) ? salesPagePath(locale, g.page_key, g.url_slug) : localeLocationPath(locale, g.page_key), g.updated_at)

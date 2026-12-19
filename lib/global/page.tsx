@@ -60,6 +60,7 @@ import {
   parseLocationKey, fetchLocaleDistricts, fetchLocaleNeighborhoods, fetchLocationNames,
 } from "./locationTree";
 import { LocationBreadcrumb, LocationGrid, ilceBasligi, mahalleBasligi, cityDisplayName } from "./locationNav";
+import { districtKeyOf, isConsolidatedNeighborhood, limitNeighborhoodTiles } from "./neighborhoodConsolidation";
 import { CARGO, CARGO_COLLECTION_PATH } from "./cargoCopy";
 import {
   TrustStrip, EmotionSection, DistanceSection, AtelierSection,
@@ -457,7 +458,8 @@ function pageLanguages(locale: GlobalLocale, row: GlobalPage): Record<string, st
   if (!row.indexable) return null;
   const languages: Record<string, string> = {};
   for (const alt of row.locales ?? []) {
-    if (alt.indexable && isGlobalLocale(alt.locale)) {
+    // EK (19 Ara 2026 — MAHALLE TOPLAMA): ilçeye toplanan dilin mahalle sürümü kümeye girmez (301 adresine hreflang yok).
+    if (alt.indexable && isGlobalLocale(alt.locale) && !isConsolidatedNeighborhood(alt.locale, row.page_key)) {
       const path = row.page_key === "home" ? `/${alt.locale}`
         // EK (SATIŞ SAYFALARI): her dil karşılığı KENDİ url_slug adresiyle (yoksa anahtar).
         : isSalesPageRow(row) ? salesPagePath(alt.locale, row.page_key, alt.url_slug)
@@ -609,6 +611,8 @@ export async function localeMetadata(locale: GlobalLocale, path: string[], listi
   }
 
   if (parsed.kind === "page") {
+    // EK (19 Ara 2026 — MAHALLE TOPLAMA): toplanan dilde mahalle isteği LocalePage'de ilçeye 301 olur; metadata okunmaz.
+    if (isConsolidatedNeighborhood(locale, parsed.key)) return { robots: NOINDEX };
     // Pozitif tam sayı olmayan sayfa numarası: sayfa 404 verir (LocalePage) → metadata da index dışı.
     const listingPage = parseListingPageParam(listing?.page);
     if (listingPage === null) return { robots: NOINDEX };
@@ -1189,7 +1193,8 @@ async function GlobalPageBody({ locale, row, catalog, source, sections, searchPa
       };
     }
   }
-  const tiles = locationTiles(catalog, plan, cargo);
+  // EK (19 Ara 2026 — MAHALLE TOPLAMA): mahalle sayfasında en çok ürünlü 12 kategori kartı (diğer sayfalar aynen).
+  const tiles = limitNeighborhoodTiles(loc?.kind, locationTiles(catalog, plan, cargo));
   // Bölüm sırası: Admin (storefront structure.locationSections, catalog yanıtında) — yoksa varsayılan.
   // Kargo destinasyonunda emotion + cta listeden düşer (aynı gün / İstanbul vaadi yok).
   // Nötr modda da kapanış CTA'sı ("bugün gönder") basılmaz — vaat çağrışımı; duygu/hikâye bölümleri (vaat taşımaz) kalır.
@@ -1330,6 +1335,18 @@ export async function LocalePage({ locale, path, searchParams }: {
   if (sales?.redirect) permanentRedirect(withQuery(sales.redirect, searchParams as Record<string, string | string[] | undefined>));
   if (sales && !sales.row) notFound();
   const parsed: ParsedLocalePath = sales?.row ? { kind: "page", key: sales.row.page_key } : parsedPath;
+
+  // EK (19 Ara 2026 — MAHALLE TOPLAMA): toplanan dilde yayındaki mahalle sayfası → ilçenin kanonik adresine 301 (sorgu korunur).
+  // Middleware ticari dillerde bunu zaten tek adımda yapar; burası kalıbı olmayan diller (zh ja ko) ve envanter
+  // okunamadığında (fail-open) güvencedir. Yayında olmayan mahalle bugünkü gibi 404.
+  if (parsed.kind === "page" && isConsolidatedNeighborhood(locale, parsed.key)) {
+    const district = districtKeyOf(parsed.key);
+    const [neighborhoodRow, districtRow] = district
+      ? await Promise.all([requireGlobalPage(locale, parsed.key), requireGlobalPage(locale, district)])
+      : [null, null];
+    if (!neighborhoodRow || !districtRow || !district) notFound();
+    permanentRedirect(withQuery(canonicalLocationPath(locale, districtRow), searchParams as Record<string, string | string[] | undefined>));
+  }
 
   if (parsed.kind === "home") {
     // VERSION 80 — Global ana sayfa. SEO satırı (h1/intro/faq) view.content'e taşınır;
