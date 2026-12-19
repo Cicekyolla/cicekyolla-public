@@ -48,7 +48,8 @@ test("iki deneme de başarısız (5xx / ağ / bozuk gövde) → GlobalApiUnavail
 
 test("KAYNAK: Global sayfanın ANA kaydı (lokasyon/niyet, kategori, ürün — metadata + sayfa) require* ile okunur", () => {
   const page = readFileSync(new URL("./global/page.tsx", import.meta.url), "utf8");
-  assert.equal(page.split("requireGlobalPage(locale, parsed.key)").length - 1, 2);
+  // EK (19 Ara 2026 — MAHALLE TOPLAMA): üçüncü okuma, toplanan dilde mahallenin yayında olduğunu 301'den önce doğrular.
+  assert.equal(page.split("requireGlobalPage(locale, parsed.key)").length - 1, 3);
   assert.ok(page.includes('const row = await requireGlobalPage(locale, "home");'), "ana sayfa metadata: API hatasında noindex basılmaz");
   assert.equal(page.split("requireCategorySurface(locale, parsed.slug)").length - 1, 2);
   assert.equal(page.split("requireProductSurface(locale, parsed.slug)").length - 1, 2);

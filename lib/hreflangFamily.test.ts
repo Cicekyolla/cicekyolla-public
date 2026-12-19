@@ -2,6 +2,7 @@
 // Google kuralı: her sürüm kendini ve diğer TÜM sürümleri listeler; tek yönlü bağ yok sayılır; URL mutlaktır.
 // Çalıştırma: node --test lib/hreflangFamily.test.ts   (npm run test:unit)
 import test from "node:test";
+import { CONSOLIDATED_NEIGHBORHOOD_LOCALES } from "./global/neighborhoodConsolidation.ts";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { GLOBAL_LOCALES, localeProductPath, SEGMENTS } from "./global/config.ts";
@@ -425,8 +426,11 @@ test("İSTANBUL: iki tarafın kümesi BİREBİR eşit (karşılıklılık), tr d
   const globalTarafi = locationHreflangFamily(key, trLocationCandidatePath(key, HARITA), TUM_DILLER, mutlak)!;
   assert.deepEqual(trTarafi, globalTarafi);
   assert.equal(trTarafi[TR_HREFLANG], mutlak(trPath));
-  assert.equal(Object.keys(trTarafi).length, 1 + GLOBAL_LOCALES.length + 1, "tr + 13 dil + x-default");
-  for (const l of GLOBAL_LOCALES) assert.equal(trTarafi[l], mutlak(`/${l}/${key}`));
+  // EK (19 Ara 2026 — MAHALLE TOPLAMA): fr nl it es pt zh ja ko mahalle sürümü ilçeye toplandı → kümede yok.
+  const kalan = GLOBAL_LOCALES.filter((l) => !CONSOLIDATED_NEIGHBORHOOD_LOCALES.has(l));
+  assert.equal(Object.keys(trTarafi).length, 1 + kalan.length + 1, "tr + toplanmayan diller + x-default");
+  for (const l of kalan) assert.equal(trTarafi[l], mutlak(`/${l}/${key}`));
+  for (const l of CONSOLIDATED_NEIGHBORHOOD_LOCALES) assert.equal(trTarafi[l], undefined, `${l} toplandı`);
   assert.equal(trTarafi[X_DEFAULT_KEY], mutlak(`/en/${key}`));
   const kismi = locationHreflangFamily(key, trPath, [{ locale: "en", indexable: true }, { locale: "de", indexable: false }], mutlak)!;
   assert.deepEqual(Object.keys(kismi).sort(), ["en", "tr", "x-default"]);

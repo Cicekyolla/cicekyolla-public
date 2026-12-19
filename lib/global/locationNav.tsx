@@ -11,6 +11,7 @@ import type { LocationNode } from "./locationTree";
 import { LABELS } from "./locationLabels";
 // EK (14 Eki 2026): lokasyon bağlantıları kanonik yoldan (İstanbul ticari adres açık dilde tek adres, 301'e bağlantı yok).
 import { localeLocationPath } from "./commercialUrl";
+import { isConsolidatedNeighborhood } from "./neighborhoodConsolidation";
 
 export { CITY_NAMES, cityDisplayName, ilceBasligi, mahalleBasligi } from "./locationLabels";
 
@@ -84,7 +85,10 @@ export function LocationGrid({
   items: LocationNode[];
   title: string;
 }) {
-  if (items.length === 0) return null;
+  // EK (19 Ara 2026 — MAHALLE TOPLAMA): ilçeye toplanan dilde mahalle kartı basılmaz (adresleri ilçeye 301).
+  const base = baseHref.slice(locale.length + 2);
+  const visible = items.filter((it) => !isConsolidatedNeighborhood(locale, `${base}/${it.slug}`));
+  if (visible.length === 0) return null;
   return (
     <section className="mt-12 rounded-[22px] border border-[#EDE9FE] bg-[#FAF9FE] px-5 py-8 sm:px-7">
       <div className="mb-5 flex items-center gap-3">
@@ -99,7 +103,7 @@ export function LocationGrid({
         </div>
       </div>
       <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-        {items.map((it) => (
+        {visible.map((it) => (
           <Link
             key={it.slug}
             href={localeLocationPath(locale, `${baseHref.slice(locale.length + 2)}/${it.slug}`)}

@@ -17,6 +17,7 @@ import {
   isCommercialSlugCandidate,
 } from "./commercialUrl";
 import { isGlobalLocale } from "./config";
+import { CONSOLIDATED_NEIGHBORHOOD_LOCALES } from "./neighborhoodConsolidation";
 
 const API_ORIGIN = process.env.NEXT_PUBLIC_API_URL ?? process.env.NEXT_PUBLIC_API_ORIGIN ?? "https://cicekyolla-api.skyversal.xyz";
 const TTL_MS = 5 * 60_000;
@@ -61,7 +62,11 @@ export function isCommercialRedirectCandidate(pathname: string): boolean {
   const m = /^\/([a-z]{2})\/([^?#]+?)\/?$/.exec(pathname);
   if (!m || !isGlobalLocale(m[1]) || !COMMERCIAL_URL_PATTERNS[m[1]]) return false;
   const segs = m[2].split("/");
-  if (COMMERCIAL_LOCALES.has(m[1])) return segs[0] === COMMERCIAL_CITY && segs.length <= 3;
+  if (COMMERCIAL_LOCALES.has(m[1])) {
+    // EK (19 Ara 2026 — MAHALLE TOPLAMA): toplanan açık dilde ticari mahalle adresi de adaydır (→ ilçe 301).
+    if (segs.length === 1 && CONSOLIDATED_NEIGHBORHOOD_LOCALES.has(m[1])) return isCommercialSlugCandidate(m[1], segs[0]);
+    return segs[0] === COMMERCIAL_CITY && segs.length <= 3;
+  }
   return segs.length === 1 && isCommercialSlugCandidate(m[1], segs[0]);
 }
 

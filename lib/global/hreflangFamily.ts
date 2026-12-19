@@ -32,6 +32,7 @@ import { isGlobalLocale, localeProductPath, SEGMENTS } from "./config.ts";
 import { withXDefault } from "./hreflang.ts";
 import { parseLocationKey } from "./locationKey.ts";
 import { localeLocationPath } from "./commercialUrl.ts";
+import { isConsolidatedNeighborhood } from "./neighborhoodConsolidation.ts";
 import { getLocationBlock, hierarchicalPathOf } from "../showcaseBlocks.ts";
 
 export const TR_HREFLANG = "tr";
@@ -262,7 +263,8 @@ export function locationHreflangFamily(
   const urls: Record<string, string> = {};
   for (const alt of versionRows(locales)) {
     // EK (14 Eki 2026): her dilin KENDİ kanonik yolu (ticari adres açık dilde yeni adres; kapalı dilde bugünkü).
-    if (alt.indexable && isGlobalLocale(alt.locale)) urls[alt.locale] = absolute(localeLocationPath(alt.locale, key));
+    // EK (19 Ara 2026 — MAHALLE TOPLAMA): ilçeye toplanan dilin mahalle sürümü kümeye girmez (TR mahalle sayfası dahil).
+    if (alt.indexable && isGlobalLocale(alt.locale) && !isConsolidatedNeighborhood(alt.locale, key)) urls[alt.locale] = absolute(localeLocationPath(alt.locale, key));
   }
   return hreflangFamily(trPath ? absolute(trPath) : null, urls);
 }

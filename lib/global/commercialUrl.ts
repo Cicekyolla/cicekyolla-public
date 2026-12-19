@@ -16,6 +16,7 @@
 // tanımsız → hiçbir dil açık değil → TÜM çıktı bugünküyle BAYT BAYT aynı. Geri alma = değişkeni boşalt + yeniden deploy.
 // ============================================================================
 import { isGlobalLocale, type GlobalLocale } from "./config.ts";
+import { CONSOLIDATED_NEIGHBORHOOD_LOCALES, districtKeyOf, isConsolidatedNeighborhood } from "./neighborhoodConsolidation.ts";
 
 /** Kalıp: {önek}-[{mahalle}-][{ilçe}-]{şehir-adı}. Şehir adı o dilin eksonimi (ES "estambul", PT "istambul"). */
 export interface CommercialPattern {
@@ -117,21 +118,34 @@ export function commercialRedirectTarget(
   pathname: string,
   liveKeys: ReadonlySet<string> | null,
   enabled: ReadonlySet<string> = COMMERCIAL_LOCALES,
+  consolidated: ReadonlySet<string> = CONSOLIDATED_NEIGHBORHOOD_LOCALES,
 ): string | null {
   if (!liveKeys) return null;
   const m = /^\/([a-z]{2})\/(.+?)\/?$/.exec(pathname);
   if (!m || !isGlobalLocale(m[1]) || !COMMERCIAL_URL_PATTERNS[m[1]]) return null;
   const locale = m[1];
   const segs = m[2].split("/");
+  // EK (19 Ara 2026 — MAHALLE TOPLAMA): toplanan dilde yayındaki mahalle → ilçenin kanonik adresi (tek adım).
+  const toDistrict = (key: string | null): string | null => {
+    if (!key || !isConsolidatedNeighborhood(locale, key, consolidated)) return null;
+    const district = districtKeyOf(key);
+    return district && liveKeys.has(district) ? localeLocationPath(locale, district, enabled) : null;
+  };
   if (enabled.has(locale)) {
     const key = hierarchicalIstanbulKey(segs);
-    if (!key || !liveKeys.has(key)) return null;
+    if (!key) {
+      // Açık dilde ticari mahalle adresi yalnız toplanan dilde yönlenir; diğer ticari adresler kendi sayfasıdır.
+      return segs.length === 1 && consolidated.has(locale) ? toDistrict(commercialKeyFromSlug(locale, segs[0], liveKeys)) : null;
+    }
+    if (!liveKeys.has(key)) return null;
+    const merged = toDistrict(key);
+    if (merged) return merged;
     const slug = commercialSlug(locale, key);
     return slug ? `/${locale}/${slug}` : null;
   }
   if (segs.length !== 1) return null;
   const key = commercialKeyFromSlug(locale, segs[0], liveKeys);
-  return key ? `/${locale}/${key}` : null;
+  return key ? (toDistrict(key) ?? `/${locale}/${key}`) : null;
 }
 
 /** Gezinti/izleme için: dil durum etiketi (rapor ve testler). */
