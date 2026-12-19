@@ -18,7 +18,7 @@ type Side = "anadolu" | "avrupa";
 
 // Yaka temsil koordinatları (band/zone çözümü için; side param zaten zorlar).
 const REF: Record<Side, { lat: number; lng: number; label: string }> = {
-  anadolu: { lat: 40.9224, lng: 29.1309, label: "Anadolu Yakası" }, // Maltepe merkez
+  anadolu: { lat: 40.9337, lng: 29.1375, label: "Anadolu Yakası" }, // Maltepe merkez (Atatürk Cad. No:119)
   avrupa: { lat: 41.043, lng: 28.987, label: "Avrupa Yakası" }, // Avrupa yakası merkez
 };
 

@@ -64,7 +64,7 @@ test("aynı kaynak: Admin'de değişen saat/telefon/adres iletişim kanallarınd
   assert.equal(florist.hasMap, "https://maps.google.com/?cid=123");
 });
 
-test("Admin alanları boşken GBP yedeği: Adalı Sk. 37 A Maltepe, 0507 441 34 74, 08:00–22:00, harita cid", () => {
+test("Admin alanları boşken GBP yedeği: Atatürk Cad. No:119 Maltepe, 0507 441 34 74, 08:00–22:00, harita cid", () => {
   for (const cfg of [null, undefined, {}, { contact_phone: "   " }]) {
     const id = resolveSiteIdentity(cfg as Record<string, unknown> | null | undefined);
     assert.equal(id.cmsFields.length, 0);
@@ -72,7 +72,7 @@ test("Admin alanları boşken GBP yedeği: Adalı Sk. 37 A Maltepe, 0507 441 34 
     assert.equal(id.phoneDisplay, IDENTITY_FALLBACK.contact_phone);
     assert.equal(id.phoneE164, "+905074413474");
     assert.equal(id.whatsappE164, "+905458813450");
-    assert.equal(id.address.streetAddress, "Altayçeşme Mah. Adalı Sk. No: 37 A");
+    assert.equal(id.address.streetAddress, "Altayçeşme Mah. Atatürk Cad. No: 119");
     assert.equal(id.address.addressLocality, "Maltepe");
     assert.equal(id.address.postalCode, "34843");
     assert.equal(id.hoursLabel, "Her gün 08:00–22:00");

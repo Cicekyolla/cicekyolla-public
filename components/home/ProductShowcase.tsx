@@ -52,7 +52,7 @@ const THEMES: Record<ShowcaseTheme, {
 type DeliveryData = { same_day?: { available?: boolean; slots?: Array<{ remaining?: number }> } };
 
 const DELIVERY_REFS = [
-  { lat: 40.9224, lng: 29.1309, side: "anadolu" },
+  { lat: 40.9337, lng: 29.1375, side: "anadolu" },
   { lat: 41.043, lng: 28.987, side: "avrupa" },
 ] as const;
 
