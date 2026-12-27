@@ -73,7 +73,7 @@ test("kaynak nöbeti — TR landing: motor kararı (meta.reach) sözleri yöneti
   const src = readFileSync(new URL("../app/[...slug]/page.tsx", import.meta.url), "utf8");
   assert.ok(src.includes(`const reach = locationData?.meta?.reach ?? null;`), "reach meta'dan");
   assert.ok(src.includes(`const deliveryTime = cargoMode || reachOut ? "1–3 iş günü" : reachNeutral ? "Adrese göre belirlenir" : district?.time || "Aynı gün";`), "teslimat süresi kartı");
-  assert.ok(src.includes(`{cargoMode || reachOut ? "1–3 iş günü kargo" : reachNeutral ? "Teslimat adrese göre" : "Aynı gün hızlı teslimat"} — {place}`), "hero rozeti");
+  assert.ok(src.includes(`{cargoMode || reachOut ? "Ücretsiz kargo · 1–3 iş günü" : reachNeutral ? "Teslimat adrese göre" : "Aynı gün hızlı teslimat"} — {place}`), "hero rozeti");
   // EK (27 Eki 2026): alt fiyatlı (uzak/sınır İstanbul) ilçede de genel listeye düşülmez.
   assert.ok(src.includes(`useLocationGrid || (locationData != null && (reachOut || reach === "far" || sameDayFloorMinor != null))`), "boş liste kapısı");
   // EK (27 Eki 2026 — iş kuralı): uzak + sınır ilçe liste alt fiyatı → sayfa aynı gün konuşur; kargo/adrese göre sözü yok.
