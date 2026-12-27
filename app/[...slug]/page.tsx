@@ -35,6 +35,7 @@ import { locationHreflangFamily, trLocationKeyCandidate, trLocationKeyOf } from 
 import { withMovedHtmlHrefs } from "@/lib/internalHref";
 import { fetchLocationLocaleVersions, fetchTrLocationPathCached } from "@/lib/hreflangSources";
 import { injectLinksIntoHtml } from "@/lib/linkInjector";
+import { cargoBlockText } from "@/lib/cargoBlockText";
 import { DeliveryFactsNote } from "@/components/DeliveryFactsNote";
 import { ILCE_ADI } from "@/lib/istanbulYakaKurali";
 
@@ -533,7 +534,7 @@ async function DeliveryLanding({ page, path, dyn, showcase, pageNumber = 1, self
           .map((block) => ({
             ...block,
             text: injectLinksIntoHtml(
-              block.text || '',
+              cargoBlockText(block.text || '', cargoMode),
               linkData.map(w => ({ text: w.text, url: w.url, type: w.type })),
               ownPath
             ),
