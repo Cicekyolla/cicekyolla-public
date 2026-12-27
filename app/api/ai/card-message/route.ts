@@ -1,18 +1,19 @@
-import { NextResponse } from "next/server";
+import { forwardToApi } from "@/lib/apiProxyHeaders";
 
-const API_ORIGIN = process.env.NEXT_PUBLIC_API_ORIGIN ?? "https://cicekyolla-api.skyversal.xyz";
-
+/**
+ * AI kart mesajı proxy'si → `POST /api/public/card-message`.
+ *
+ * Bu uç ücretli AI çağırır ve API tarafında hız sınırlıdır. Kimlik başlıkları
+ * gönderilmezse tüm ziyaretçiler tek bir paylaşılan kovaya düşer; bu yüzden
+ * istek diğer uçlarla AYNI tek yoldan (lib/apiProxyHeaders) geçer.
+ *
+ * Gövde ve yanıt sözleşmesi DEĞİŞMEDİ; hata yine 502 `{error:'proxy_error'}`.
+ */
 export async function POST(request: Request) {
-  try {
-    const body = await request.json();
-    const res = await fetch(`${API_ORIGIN}/api/public/card-message`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
-    });
-    const data = await res.json().catch(() => ({}));
-    return NextResponse.json(data, { status: res.status });
-  } catch {
-    return NextResponse.json({ error: "proxy_error" }, { status: 502 });
-  }
+  return forwardToApi(request, {
+    path: "/api/public/card-message",
+    method: "POST",
+    contentType: "application/json",
+    body: await request.text(),
+  });
 }

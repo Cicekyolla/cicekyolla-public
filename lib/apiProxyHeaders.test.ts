@@ -280,3 +280,11 @@ test("contentType verilirse upstream content-type SABİTLENİR (istemcininki kop
   });
   assert.equal(legacy[0].init.headers["content-type"], "application/json; charset=utf-8");
 });
+
+test("AI kart mesajı ucu da tek yoldan geçer (kimlik başlıkları gitmezse hız sınırı ziyaretçi başına çalışmaz)", async () => {
+  const { readFileSync } = await import("node:fs");
+  const src = readFileSync(new URL("../app/api/ai/card-message/route.ts", import.meta.url), "utf8");
+  assert.match(src, /forwardToApi\(request, \{/);
+  assert.match(src, /path: "\/api\/public\/card-message"/);
+  assert.doesNotMatch(src, /\bfetch\(/);
+});
