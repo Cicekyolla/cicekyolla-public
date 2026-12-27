@@ -16,7 +16,7 @@ const DEFAULT_FEATURES = [
   { title: "81 İl Kargo", text: "Türkiye'nin her ilçe ve beldesine yaygın ağ.", kind: "map" },
   { title: "Hasarsız Teslimat", text: "Çift katmanlı kutu ve su haznesi ile tam koruma.", kind: "shield" },
   { title: "Kargo Takibi", text: "Takip numaranız için WhatsApp'tan yazmanız yeterli.", kind: "truck" },
-  { title: "Ücretsiz İade / Değişim", text: "Hasarlı ulaşan ürünü ücretsiz yeniliyoruz.", kind: "refresh" },
+  { title: "Hasarda Ücretsiz Yenileme", text: "Hasarlı ulaşan ürünü ücretsiz yeniliyoruz.", kind: "refresh" },
   { title: "Kurumsal Dağıtım", text: "Tek adresten binlerce noktaya eş zamanlı gönderim.", kind: "building" },
 ];
 const DEFAULT_STEPS = [
@@ -25,8 +25,8 @@ const DEFAULT_STEPS = [
   { title: "Kapına Gelsin", text: "Anlaşmalı özel kargo ile adresine veya yakın şubeye teslim." },
 ];
 const DEFAULT_FAQ = [
-  { title: "Hangi ürünler kargolanır?", text: "Kuru çiçek, sukulent, yapay çiçek ve hediye kutuları kargolanır. Taze kesme çiçekler sadece şehir içi motorlu kurye ile gider." },
-  { title: "Kargo süresi ne kadar?", text: "İstanbul, Ankara ve İzmir'e genellikle 1–2 iş günü; Doğu illerine 3–5 iş günüdür." },
+  { title: "Hangi ürünler kargolanır?", text: "Orkide, saksı bitkisi, bonsai, sukulent ve yapay çiçekler kargolanır. Kesme çiçek buketleri yalnız İstanbul içinde kendi kuryemizle gider." },
+  { title: "Kargo süresi ne kadar?", text: "Türkiye'nin her iline genellikle 1–3 iş günüdür. Yoğun dönemlerde kargo firmasının süresi değişebilir." },
   { title: "Çiçekler kırılır mı?", text: "Özel köpük ve sert kutu kullanıyoruz. Hasar durumunda ücretsiz yenileme garantimiz vardır." },
   { title: "Teslimat başarısız olursa?", text: "Kargo firması teslimatı yeniden dener. Paket bize dönerse destek ekibimiz yeniden gönderim sürecini başlatır." },
   { title: "Kurumsal sipariş var mı?", text: "Evet, 10'dan 10.000'e kadar logo baskılı kurumsal dağıtım yapıyoruz." },

@@ -53,20 +53,20 @@ const DELIVERY_DATA: Record<string, { label: string; districts: Record<string, {
     label: "Ankara",
     districts: {
       cankaya: { label: "Çankaya", time: "2–3 saat", cutoff: "12:00", neighborhoods: ["Kızılay", "Bahçelievler", "Çukurambar", "Ayrancı", "Gaziosmanpaşa", "Oran"], description: "Çankaya'da ofis, ev ve özel kutlama adreslerine premium çiçek seçeneklerini ulaştırın." },
-      kecioren: { label: "Keçiören", time: "3–4 saat", cutoff: "12:00", neighborhoods: ["Etlik", "Kalaba", "Ovacık", "Şenlik", "Aktepe", "Ufuktepe"], description: "Keçiören bölgesine taze ve özenli çiçek aranjmanları gönderin." },
+      kecioren: { label: "Keçiören", time: "3–4 saat", cutoff: "12:00", neighborhoods: ["Etlik", "Kalaba", "Ovacık", "Şenlik", "Aktepe", "Ufuktepe"], description: "Keçiören bölgesine orkide ve saksı çiçeklerini kargoyla gönderin." },
     },
   },
   izmir: {
     label: "İzmir",
     districts: {
-      konak: { label: "Konak", time: "2–3 saat", cutoff: "12:00", neighborhoods: ["Alsancak", "Göztepe", "Güzelyalı", "Kültür"], description: "Konak ve çevresine modern, zarif ve taze çiçek teslimatı yapın." },
+      konak: { label: "Konak", time: "2–3 saat", cutoff: "12:00", neighborhoods: ["Alsancak", "Göztepe", "Güzelyalı", "Kültür"], description: "Konak ve çevresine orkide ve saksı çiçeklerini kargoyla gönderin." },
       karsiyaka: { label: "Karşıyaka", time: "3–4 saat", cutoff: "12:00", neighborhoods: ["Bostanlı", "Mavişehir", "Alaybey", "Nergiz", "Atakent", "Bahriye Üçok"], description: "Karşıyaka'nın sevilen mahallelerine premium çiçek seçeneklerini güvenle gönderin." },
     },
   },
   bursa: {
     label: "Bursa",
     districts: {
-      nilufer: { label: "Nilüfer", time: "3–4 saat", cutoff: "12:00", neighborhoods: ["Özlüce", "Görükle", "Ertuğrul", "Balat", "Beşevler", "İhsaniye"], description: "Nilüfer bölgesine özel günler için taze çiçek ve aranjman gönderimi yapın." },
+      nilufer: { label: "Nilüfer", time: "3–4 saat", cutoff: "12:00", neighborhoods: ["Özlüce", "Görükle", "Ertuğrul", "Balat", "Beşevler", "İhsaniye"], description: "Nilüfer bölgesine özel günler için orkide ve saksı çiçeklerini kargoyla gönderin." },
     },
   },
 };
@@ -120,10 +120,17 @@ function locationSeoDescription(parts: string[], cityName: string, districtName:
     : districtName
       ? `${cityName} ${districtName}`
       : cityName;
-  if (!isIstanbul || mode === "cargo") return `${location} bölgesine taze çiçekler, premium buketler ve özel tasarım aranjmanlar 1–3 iş günü içinde güvenli kargoyla ulaştırılır.`;
+  if (!isIstanbul || mode === "cargo") return `${location} çiçek siparişi: çiçekçi atölyemizden orkide, saksı bitkisi, sukulent ve yapay çiçekler ücretsiz kargoyla 1–3 iş gününde teslim edilir.`;
   // 108 / TESLİMAT GERÇEĞİ: motor "adrese göre" diyorsa (far/mixed/unknown) statik aynı gün sözü yazılmaz.
   if (mode === "neutral") return `${location} bölgesine taze çiçekler, premium buketler ve özel tasarım aranjmanlar; teslimat seçenekleri adresinize göre ödeme adımında gösterilir.`;
   return `${location} bölgesine taze çiçekler, premium buketler ve özel tasarım aranjmanlarla aynı gün hızlı teslimat.`;
+}
+
+/** Kargoya uygun katalogda buket/kesme çiçek yok (orkide, saksı bitkisi, sukulent, yapay çiçek) → İstanbul dışında taze çiçek sözü yazılmaz. */
+function deliveryIntro(place: string, isIstanbul: boolean): string {
+  return isIstanbul
+    ? `${place} için özenle hazırlanan taze çiçekler ve premium aranjmanlar.`
+    : `${place} için kargoyla gönderilebilen orkideler, saksı bitkileri ve yapay çiçekler.`;
 }
 
 function syntheticDeliveryPage(path: string, parts: string[]): SeoPublicPage {
@@ -153,7 +160,7 @@ function syntheticDeliveryPage(path: string, parts: string[]): SeoPublicPage {
     title_tag: `${titlePlace} Çiçekçi — ${titlePlace} Çiçek Siparişi`,
     meta_description: locationSeoDescription(parts, cityName, districtName, neighborhood),
     h1: `${titlePlace} Çiçekçi — Çiçek Siparişi`,
-    intro_html: `<p>${district?.description || `${place} için özenle hazırlanan taze çiçekler ve premium aranjmanlar.`}</p>`,
+    intro_html: `<p>${district?.description || deliveryIntro(place, parts[0] === "istanbul")}</p>`,
     body_blocks: [],
     faq: [],
     schema_jsonld: {},
@@ -403,7 +410,7 @@ function syntheticDynamicDeliveryPage(path: string, dyn: DynDelivery): SeoPublic
     title_tag: `${titlePlace} Çiçekçi — ${titlePlace} Çiçek Siparişi`,
     meta_description: locationSeoDescription(dyn.parts, dyn.cityName, dyn.districtName, neighborhood),
     h1: `${titlePlace} Çiçekçi — Çiçek Siparişi`,
-    intro_html: `<p>${place} için özenle hazırlanan taze çiçekler ve premium aranjmanlar.</p>`,
+    intro_html: `<p>${deliveryIntro(place, dyn.parts[0] === "istanbul")}</p>`,
     body_blocks: [],
     faq: [],
     schema_jsonld: {},
@@ -739,7 +746,7 @@ async function DeliveryLanding({ page, path, dyn, showcase, pageNumber = 1, self
     {/* Gece Çiçek Siparişi — yalnız İstanbul içi (aynı gün) sayfalarında; kargo sayfalarında yok. */}
     {cargoMode || reachOut ? null : <NightOrderStrip />}
 
-    <section className="bg-gradient-to-r from-[#14051f] via-[#2e1065] to-[#6d28d9] px-6 py-20 text-white lg:px-14"><div className="mx-auto grid max-w-[1320px] gap-10 lg:grid-cols-[1fr_1.15fr]"><div><p className="text-xs font-bold uppercase tracking-[.3em] text-[#c4b5fd]">{yonelme(place)} özel</p><h2 className="mt-6 font-serif text-5xl font-semibold leading-tight">{cargoMode || reachOut ? <>Özenle Hazırlayalım,<br />Güvenle Ulaştıralım</> : reachNeutral ? <>Sipariş Ver,<br />Adrese Göre Teslim Edelim</> : <>Bugün Sipariş Ver,<br />Bugün Teslim Edelim</>}</h2><p className="mt-8 text-xl leading-9 text-[#ede9fe]">{cargoMode || reachOut ? `${place} bölgesine gönderilecek siparişiniz özenle hazırlanır, korumalı şekilde paketlenir ve 1–3 iş günü içinde kargoyla teslim edilir.` : reachNeutral ? `${place} bölgesine göndereceğiniz siparişin teslimat seçenekleri ödeme adımında adresinize göre gösterilir; acil ve gece siparişleri için WhatsApp'tan bilgi alabilirsiniz.` : `${place} bölgesine çiçek göndermek hiç bu kadar kolay olmamıştı. Uygun teslimat akışında siparişiniz aynı gün planlanır; acil ve gece siparişleri için WhatsApp'tan bilgi alabilirsiniz.`}</p><div className="mt-10 flex flex-wrap gap-4"><Link href="/kategori/cicekler" className="rounded-full bg-white px-8 py-4 font-bold text-[#6d28d9]">Çiçekleri İncele</Link><Link href="https://wa.me/905458813450" className="inline-flex items-center gap-3 rounded-full border border-white/25 px-8 py-4 font-bold text-white"><MessageCircle className="h-5 w-5" /> WhatsApp ile Sipariş</Link></div></div><div className="border-l border-white/15 pl-0 text-lg leading-9 text-[#ede9fe] lg:pl-10"><p>{cityName} ve çevresine çiçek göndermek için güvenilir adresiniz ÇiçekYolla. Taptaze çiçeklerimiz, özenle hazırlanmış buketlerimiz ve profesyonel ekibimizle sevdiklerinize özel anlar yaratıyoruz.</p><p className="mt-7">Doğum günü, sevgililer günü, anneler günü veya herhangi bir özel gün için zarif seçeneklerimiz mevcut. WhatsApp üzerinden de destek sağlıyoruz.</p></div></div></section>
+    <section className="bg-gradient-to-r from-[#14051f] via-[#2e1065] to-[#6d28d9] px-6 py-20 text-white lg:px-14"><div className="mx-auto grid max-w-[1320px] gap-10 lg:grid-cols-[1fr_1.15fr]"><div><p className="text-xs font-bold uppercase tracking-[.3em] text-[#c4b5fd]">{yonelme(place)} özel</p><h2 className="mt-6 font-serif text-5xl font-semibold leading-tight">{cargoMode || reachOut ? <>Özenle Hazırlayalım,<br />Güvenle Ulaştıralım</> : reachNeutral ? <>Sipariş Ver,<br />Adrese Göre Teslim Edelim</> : <>Bugün Sipariş Ver,<br />Bugün Teslim Edelim</>}</h2><p className="mt-8 text-xl leading-9 text-[#ede9fe]">{cargoMode || reachOut ? `${place} bölgesine gönderilecek siparişiniz özenle hazırlanır, korumalı şekilde paketlenir ve 1–3 iş günü içinde kargoyla teslim edilir.` : reachNeutral ? `${place} bölgesine göndereceğiniz siparişin teslimat seçenekleri ödeme adımında adresinize göre gösterilir; acil ve gece siparişleri için WhatsApp'tan bilgi alabilirsiniz.` : `${place} bölgesine çiçek göndermek hiç bu kadar kolay olmamıştı. Uygun teslimat akışında siparişiniz aynı gün planlanır; acil ve gece siparişleri için WhatsApp'tan bilgi alabilirsiniz.`}</p><div className="mt-10 flex flex-wrap gap-4"><Link href="/kategori/cicekler" className="rounded-full bg-white px-8 py-4 font-bold text-[#6d28d9]">Çiçekleri İncele</Link><Link href="https://wa.me/905458813450" className="inline-flex items-center gap-3 rounded-full border border-white/25 px-8 py-4 font-bold text-white"><MessageCircle className="h-5 w-5" /> WhatsApp ile Sipariş</Link></div></div><div className="border-l border-white/15 pl-0 text-lg leading-9 text-[#ede9fe] lg:pl-10"><p>{cityName} ve çevresine çiçek göndermek için güvenilir adresiniz ÇiçekYolla. {cargoMode || reachOut ? "Canlı orkidelerimiz, saksı bitkilerimiz ve profesyonel ekibimizle" : "Taptaze çiçeklerimiz, özenle hazırlanmış buketlerimiz ve profesyonel ekibimizle"} sevdiklerinize özel anlar yaratıyoruz.</p><p className="mt-7">Doğum günü, sevgililer günü, anneler günü veya herhangi bir özel gün için zarif seçeneklerimiz mevcut. WhatsApp üzerinden de destek sağlıyoruz.</p></div></div></section>
   </main>;
 }
 
