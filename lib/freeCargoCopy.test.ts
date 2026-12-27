@@ -18,3 +18,12 @@ test("Türkiye Geneli Kargo sayfası ücretsiz kargoyu açıklamada ve üst meti
   assert.ok(meta.length >= 140 && meta.length <= 155, `açıklama uzunluğu ${meta.length}`);
   assert.ok(src("components/category/CargoCategoryExperience.tsx").includes("ücretsiz ve güvenli kargo"));
 });
+
+test("kargo bölgelerinde buket/taze çiçek sözü yok; kargo sayfası tek süre ve yalnız hasar yenileme söyler", () => {
+  const page = src("app/[...slug]/page.tsx");
+  assert.ok(!/taze çiçekler, premium buketler[^`]*kargoyla/.test(page));
+  assert.ok(page.includes("orkide, saksı bitkisi, sukulent ve yapay çiçekler ücretsiz kargoyla 1–3 iş gününde"));
+  const cargo = src("components/category/CargoCategoryExperience.tsx");
+  assert.ok(!cargo.includes("3–5 iş günü"));
+  assert.ok(!cargo.includes("İade / Değişim"));
+});
