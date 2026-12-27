@@ -19,7 +19,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Türkiye Geneli Kargo",
-  description: "Kargoya uygun saksı bitkileri, sukulentler, yapay çiçekler ve hediye kutuları.",
+  description: "İstanbul'daki çiçekçinizden Türkiye geneline ücretsiz kargo: saksı bitkileri, sukulentler, yapay çiçekler ve hediye kutuları. Online çiçek siparişi verin.",
   alternates: { canonical: "/kategori/turkiye-geneli-kargo" },
 };
 
