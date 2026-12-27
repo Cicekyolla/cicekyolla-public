@@ -29,6 +29,12 @@ export function injectLinksIntoHtml(
     return html;
   }
 
+  // HEDEF KURALI (dosya başı) burada UYGULANIR: sözlük 2.184 mahalle adı da taşıyor
+  // ("Yeni", "Merkez", "Osmangazi"…); sıradan kelimeyi başka şehrin mahallesine
+  // bağlıyordu ("yeni iş" → Gaziantep, Bursa "Osmangazi" → Esenyurt).
+  const categoryWords = words.filter((w) => w.type === 'category');
+  if (categoryWords.length === 0) return html;
+
   const $ = cheerio.load(html);
   const linked = new Set<string>();
   let linkCount = 0;
@@ -50,7 +56,7 @@ export function injectLinksIntoHtml(
       let text = node.data || '';
       let modified = false;
 
-      for (const word of words) {
+      for (const word of categoryWords) {
         if (linkCount >= maxLinks) break;
 
         const wordKey = word.text.toLowerCase();
@@ -66,7 +72,8 @@ export function injectLinksIntoHtml(
         // Yer tutucu NUL karakteriyle sarılır: doğal metinde ASLA bulunmaz,
         // bu yüzden "en az 4 saat" gibi sıradan sayılarla çakışma riski yok.
         const url = escapeAttr(word.url);
-        const escapedWord = escapeHtml(word.text);
+        // Metindeki yazım korunur ("taze çiçekler" → "taze Çiçekler" olmaz).
+        const escapedWord = escapeHtml(match[2]);
         const token = `\u0000${anchors.length}\u0000`;
         // GÖRÜNÜRLÜK: Tailwind preflight `a { color: inherit }` uyguluyor ve
         // kapsayıcıdaki `prose` sınıfları ÖLÜ (@tailwindcss/typography kurulu
