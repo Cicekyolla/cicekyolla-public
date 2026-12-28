@@ -69,6 +69,8 @@ import {
 } from "./sections";
 import { GlobalGoogleTrust } from "@/components/global/GlobalGoogleTrust";
 import { GlobalAssuranceSection } from "@/components/global/GlobalAssurance";
+import { QuickPicks } from "@/components/global/QuickPicks";
+import { pickQuick, QUICK_PICKS_LIMIT } from "@/lib/global/quickPicks";
 import { GlobalCatalogBrowser, type CatalogBrowserItem } from "@/components/global/GlobalCatalogBrowser";
 import {
   type GlobalLocale,
@@ -1210,6 +1212,13 @@ async function GlobalPageBody({ locale, row, catalog, source, sections, searchPa
   // İlçe/mahalle kapsam dışı (1.000+ sayfada tekrar eden SSS şeması riski).
   const hubFaqLd = !intent && row.page_key === DESTINATION_ROOT && !continuation && order.includes("content") ? faqJsonLd(row.faq) : null;
   const t = mergedTexts(locale, null);
+  // TELEFON İLK EKRAN (EN pilotu): bu sayfanın kendi ürün listesinin ilk kayıtları; kargo / uzak / nötr sayfada yok.
+  const quickPicks = plan && view && !continuation && !cargoCity && !far && !neutral && (intent || row.page_key === DESTINATION_ROOT)
+    ? pickQuick(locale, catalogItems(locale, plan, view.ids.slice(0, QUICK_PICKS_LIMIT * 2)).map((it) => ({
+        id: it.id, href: it.href, name: it.card.name, image: it.card.image || null, priceMinor: it.card.priceMinor ?? it.card.price * 100,
+        derivatives: it.card.derivatives, blurhash: it.card.blurhash,
+      })))
+    : [];
 
   const render = (id: LocationSectionId): React.ReactNode => {
     switch (id) {
@@ -1293,6 +1302,8 @@ async function GlobalPageBody({ locale, row, catalog, source, sections, searchPa
         {hubFaqLd ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: escapeJsonLdText(hubFaqLd) }} /> : null}
         {/* Hero: SEO metni (H1 + giriş) DB'den gelir — korunur. Devam sayfasında (?page ≥ 2) giriş basılmaz. */}
         <h1 style={S.h1}>{row.h1}</h1>
+        {/* EK (28 Ara 2026 — TELEFON İLK EKRAN, EN pilotu): İstanbul merkezi + otel/hastane gibi niyet sayfaları, 1. sayfa. */}
+        {quickPicks.length > 0 ? <QuickPicks title={UI[locale].popular} bleed="-mx-4 px-4" items={quickPicks} /> : null}
         {!continuation && row.intro_html ? <div style={{ ...S.p, maxWidth: 720 }} dangerouslySetInnerHTML={{ __html: rewriteLocaleLocationHrefs(row.intro_html) }} /> : null}
         {!continuation && hubLink ? <p style={{ ...S.p, maxWidth: 720 }} data-hub-link><a href={hubLink.href} className="font-semibold text-[#6D28D9] underline underline-offset-4">{hubLink.text}</a> →</p> : null}
         {/* RELEASE 3: niyet sayfasında girişten hemen sonra gerçek kesme saati şeridi (yalnız motor verisi varsa). */}
