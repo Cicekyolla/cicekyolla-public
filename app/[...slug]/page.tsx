@@ -35,7 +35,7 @@ import { locationHreflangFamily, trLocationKeyCandidate, trLocationKeyOf } from 
 import { withMovedHtmlHrefs } from "@/lib/internalHref";
 import { fetchLocationLocaleVersions, fetchTrLocationPathCached } from "@/lib/hreflangSources";
 import { injectLinksIntoHtml } from "@/lib/linkInjector";
-import { cargoBlockText } from "@/lib/cargoBlockText";
+import { cargoBlockText, cargoNeighborhoodCopy } from "@/lib/cargoBlockText";
 import { DeliveryFactsNote } from "@/components/DeliveryFactsNote";
 import { ILCE_ADI } from "@/lib/istanbulYakaKurali";
 
@@ -431,7 +431,7 @@ async function resolvePage(path: string): Promise<SeoPublicPage | null> {
     if (category) return category;
   }
   const seo = await fetchSeoPage(path);
-  if (seo) return seo;
+  if (seo) return cargoNeighborhoodCopy(seo, path);
   const location = deliveryParts(path);
   if (location) return syntheticDeliveryPage(path, location);
   const dyn = await dynamicDeliveryParts(path);
