@@ -153,7 +153,7 @@ export default function AccountGate({ productName, productId, priceMinor, coverU
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4 }}>
       {/* Başlık */}
-      <div className="text-center mb-8">
+      <div className="text-center mb-5 lg:mb-8">
         <div className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#7C3AED] mb-3">
           <span style={{ fontFamily: "var(--font-display)" }}>Çiçek Yolla</span> <span>❤️</span>
         </div>
@@ -167,13 +167,13 @@ export default function AccountGate({ productName, productId, priceMinor, coverU
 
       {/* Tek anlatı — kendi 5 adımlı çubuğu kaldırıldı (Teslimat'ı 1. sıraya koyuyor,
           Wizard ise 2. sıraya koyuyordu). Hesap seçimi "Bilgiler" fazının girişidir. */}
-      <div className="mb-10">
+      <div className="mb-6 lg:mb-10">
         <CheckoutProgress current={2} />
       </div>
 
       <div className="grid lg:grid-cols-[1fr_360px] gap-6 lg:gap-8 items-start">
-        {/* Sol/İçerik — mobilde özetten SONRA */}
-        <div className="order-2 lg:order-1 space-y-5">
+        {/* Sol/İçerik — mobilde özetten ÖNCE (devam düğmesi ilk ekranda) */}
+        <div className="order-1 space-y-5">
           {/* Misafir kartı — tek büyük CTA */}
           <motion.div
             initial={{ opacity: 0, y: 14 }}
@@ -188,11 +188,12 @@ export default function AccountGate({ productName, productId, priceMinor, coverU
             </> : <>
               <h2 className="text-[20px] font-bold text-[#111827]" style={{ fontFamily: "var(--font-display)" }}>{t("co.gate.question")}</h2>
               <p className="mt-2 text-[14px] leading-relaxed text-[#6B7280]">{t("co.gate.desc")}</p>
-              <div className="mt-5 grid gap-3 sm:grid-cols-2">
-                <Link href={`/giris?next=${encodeURIComponent(loginReturnPath)}`} className="flex items-center justify-center gap-2 rounded-2xl bg-[#7C3AED] px-4 py-4 text-[14px] font-bold text-white hover:bg-[#6D28D9]"><LogIn className="h-4 w-4" /> {t("co.gate.login")}</Link>
-                <Link href={`/giris?next=${encodeURIComponent(loginReturnPath)}#uye-ol`} className="flex items-center justify-center gap-2 rounded-2xl border border-[#C4B5FD] bg-white px-4 py-4 text-[14px] font-bold text-[#7C3AED] hover:bg-[#F5F3FF]"><UserPlus className="h-4 w-4" /> {t("co.gate.register")}</Link>
+              {/* 28 Ara 2026: misafir devam BİRİNCİL ve ilk sırada; giriş/üyelik seçeneği aynen durur (yalnız sıra + görünüm). */}
+              <button data-gate-guest onClick={onContinue} className="group mt-5 flex w-full items-center justify-center gap-2 rounded-2xl bg-[#7C3AED] py-4 text-[15px] font-bold text-white shadow-[0_12px_30px_-10px_rgba(124,58,237,0.6)] hover:bg-[#6D28D9]">{t("co.gate.guest")} <ArrowRight className="h-4 w-4" /></button>
+              <div className="mt-3 grid grid-cols-2 gap-3">
+                <Link href={`/giris?next=${encodeURIComponent(loginReturnPath)}`} className="flex items-center justify-center gap-2 rounded-2xl border border-[#E5E7EB] bg-white px-3 py-3 text-center text-[13px] font-semibold text-[#4B5563] hover:border-[#C4B5FD] hover:text-[#7C3AED]"><LogIn className="h-4 w-4 shrink-0" /> {t("co.gate.login")}</Link>
+                <Link href={`/giris?next=${encodeURIComponent(loginReturnPath)}#uye-ol`} className="flex items-center justify-center gap-2 rounded-2xl border border-[#E5E7EB] bg-white px-3 py-3 text-center text-[13px] font-semibold text-[#4B5563] hover:border-[#C4B5FD] hover:text-[#7C3AED]"><UserPlus className="h-4 w-4 shrink-0" /> {t("co.gate.register")}</Link>
               </div>
-              <button onClick={onContinue} className="group mt-3 flex w-full items-center justify-center gap-2 rounded-2xl border border-[#E5E7EB] bg-white py-4 text-[14px] font-bold text-[#4B5563] hover:border-[#C4B5FD] hover:text-[#7C3AED]">{t("co.gate.guest")} <ArrowRight className="h-4 w-4" /></button>
             </>}
           </motion.div>
 
@@ -214,8 +215,8 @@ export default function AccountGate({ productName, productId, priceMinor, coverU
           </motion.div>
         </div>
 
-        {/* Sağ/Özet — mobilde ÖNCE */}
-        <div className="order-1 lg:order-2">{Summary}</div>
+        {/* Sağ/Özet — mobilde SONRA */}
+        <div className="order-2">{Summary}</div>
       </div>
     </motion.div>
   );

@@ -6,7 +6,7 @@
 // ADDITIVE: mevcut formu ve /api/orders akışını olduğu gibi sarar.
 // ---------------------------------------------------------------------------
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import AccountGate from "./AccountGate";
 import CheckoutWizard from "./CheckoutWizard";
 import type { PendingDelivery } from "@/lib/pendingDelivery";
@@ -48,6 +48,12 @@ export default function CheckoutFlow({ productName, productId, variantId, priceM
   const [phase, setPhase] = useState<"gate" | "form">("gate");
   // Hesap adımındaki "Düzenle" ile gelindiyse sihirbaz teslimat panelini açık başlatır.
   const [openDeliveryEditor, setOpenDeliveryEditor] = useState(false);
+
+  // Form her zaman BAŞTAN görünür: hesap adımındaki kaydırma konumu taşınmaz
+  // (form çizildikten sonra, sayfadaki yumuşak kaydırmaya takılmadan).
+  useEffect(() => {
+    if (phase === "form") window.scrollTo({ top: 0, behavior: "instant" });
+  }, [phase]);
 
   if (phase === "gate") {
     return (

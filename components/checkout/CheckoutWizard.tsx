@@ -39,6 +39,7 @@ import { cartTotalMinor, deliveryMethodLabel } from "@/lib/deliveryFee";
 import { clearPendingCoupon, readPendingCoupon, savePendingCoupon } from "@/lib/pendingCoupon";
 import { attemptField, newAttemptKey } from "@/lib/checkoutAttempt";
 import { isValidRecipientPhone, isValidSenderPhone, senderPhoneForApi } from "@/lib/senderPhone";
+import { firstMissingRecipientField } from "@/lib/recipientStep";
 import { BankAccountCard } from "@/components/checkout/BankAccountCard";
 import { PaytrFrame } from "@/components/checkout/PaytrFrame";
 import { orderNumberFromOid, trackVisit } from "@/lib/visitTracker";
@@ -372,16 +373,27 @@ export default function CheckoutWizard({ productName, productId, variantId, pric
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stepKey, paymentMethod]);
   const canNext = useMemo(() => {
-    if (stepKey === "alici") return recipientName.trim().length > 0 && isValidRecipientPhone(recipientPhone);
+    if (stepKey === "alici") return recipientName.trim().length > 0 && isValidRecipientPhone(recipientPhone) && address.trim().length > 0;
     if (stepKey === "gonderen")
       return senderName.trim().length > 0
         && isValidSenderPhone(senderPhone)
         && isValidEmail(senderEmail);
     return true;
-  }, [stepKey, recipientName, recipientPhone, senderName, senderPhone, senderEmail]);
+  }, [stepKey, recipientName, recipientPhone, address, senderName, senderPhone, senderEmail]);
+
+  // ALICI ADIMI (28 Ara 2026): eksik alan varken düğme sessizce kilitli durmaz;
+  // basınca İLK eksik alan kırmızı gösterilir ve odaklanır. Kural aynı, yalnız görünür.
+  const [recipientTried, setRecipientTried] = useState(false);
 
   const go = (dir: 1 | -1) => {
     setError(null);
+    if (dir === 1 && stepKey === "alici" && !canNext) {
+      setRecipientTried(true);
+      const field = firstMissingRecipientField({ name: recipientName, phone: recipientPhone, address });
+      const el = field && typeof document !== "undefined" ? document.getElementById(`co-recipient-${field}`) : null;
+      if (el) { el.focus({ preventScroll: true }); el.scrollIntoView({ block: "center", behavior: "smooth" }); }
+      return;
+    }
     setStepIdx((i) => Math.min(steps.length - 1, Math.max(2, i + dir)));
     if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -795,6 +807,7 @@ export default function CheckoutWizard({ productName, productId, variantId, pric
             <motion.div key={stepKey} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}>
               {stepKey === "alici" && (
                 <StepAlici
+                  tried={recipientTried}
                   recipientName={recipientName} setRecipientName={setRecipientName}
                   recipientPhone={recipientPhone} setRecipientPhone={setRecipientPhone}
                   occasion={occasion} setOccasion={setOccasion}
@@ -840,8 +853,8 @@ export default function CheckoutWizard({ productName, productId, variantId, pric
               </button>
             )}
             {stepKey !== "odeme" ? (
-              <button onClick={() => go(1)} disabled={!canNext}
-                className={`group flex-1 flex items-center justify-center gap-2 rounded-2xl text-white text-[15px] font-bold py-4 transition-all shadow-[0_12px_30px_-10px_rgba(124,58,237,0.6)] ${canNext ? "bg-[#7C3AED] hover:bg-[#6D28D9] active:scale-[0.99]" : "bg-[#C4B5FD] cursor-not-allowed"}`}>
+              <button onClick={() => go(1)} disabled={!canNext && stepKey !== "alici"}
+                className={`group flex-1 flex items-center justify-center gap-2 rounded-2xl text-white text-[15px] font-bold py-4 transition-all shadow-[0_12px_30px_-10px_rgba(124,58,237,0.6)] ${canNext || stepKey === "alici" ? "bg-[#7C3AED] hover:bg-[#6D28D9] active:scale-[0.99]" : "bg-[#C4B5FD] cursor-not-allowed"}`}>
                 {stepKey === "ekurun" ? t("co.continueWithAddons") : t("common.continue")} <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
               </button>
             ) : (
@@ -944,7 +957,25 @@ function StepTeslimatDuzenle(p: {
 }
 
 /* ---------------------------- Adım: Alıcı ------------------------------- */
+/** İSTEĞE BAĞLI bölüm: kapalı satır; seçim yapıldıysa özeti satırda görünür. */
+function OptionalCard({ title, subtitle, value, children }: { title: string; subtitle?: string; value?: string | null; children: React.ReactNode }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <section data-optional-card className="rounded-[22px] border border-[#F1F0F5] bg-white mb-3 shadow-[0_10px_40px_-24px_rgba(124,58,237,0.25)]">
+      <button type="button" aria-expanded={open} onClick={() => setOpen((v) => !v)} className="flex w-full items-center justify-between gap-3 px-6 py-4 text-start">
+        <span className="min-w-0">
+          <span className="block text-[15px] font-semibold text-[#111827]">{title}</span>
+          {!open && value && <span className="mt-0.5 block truncate text-[13px] text-[#6D28D9]">{value}</span>}
+        </span>
+        <span aria-hidden="true" className="shrink-0 text-[20px] leading-none text-[#7C3AED]">{open ? "−" : "+"}</span>
+      </button>
+      {open && <div className="px-6 pb-6">{subtitle && <p className="mb-4 text-[13.5px] leading-relaxed text-[#6B7280]">{subtitle}</p>}{children}</div>}
+    </section>
+  );
+}
+
 function StepAlici(p: {
+  tried: boolean;
   recipientName: string; setRecipientName: (v: string) => void;
   recipientPhone: string; setRecipientPhone: (v: string) => void;
   occasion: string | null; setOccasion: (v: string) => void;
@@ -956,18 +987,29 @@ function StepAlici(p: {
   const { t } = useI18n();
   // Alıcı telefonu isteğe bağlı; doluysa ülkesine göre uzunluk denetlenir. Hata alan terk edilince görünür.
   const [phoneTouched, setPhoneTouched] = useState(false);
-  const recipientPhoneErr = phoneTouched && !isValidRecipientPhone(p.recipientPhone);
+  const nameErr = p.tried && !p.recipientName.trim();
+  const addressErr = p.tried && !p.address.trim();
+  const recipientPhoneErr = (phoneTouched || p.tried) && !isValidRecipientPhone(p.recipientPhone);
   const errInputCls = "w-full px-4 py-3.5 rounded-2xl border border-[#FCA5A5] bg-[#FEF2F2] text-[15px] text-[#1F2937] placeholder-[#9CA3AF] focus:outline-none focus:border-[#F87171] focus:bg-white focus:ring-4 focus:ring-[#FEE2E2] transition-all";
   return (
     <div>
       <Card title={t("co.recipientTitle")} subtitle={t("co.recipientDesc")}>
         <div className="grid sm:grid-cols-2 gap-4">
-          <div><label className={labelCls}>{t("co.recipientName")}</label><input className={inputCls} value={p.recipientName} onChange={(e) => p.setRecipientName(e.target.value)} placeholder={t("co.recipientNamePh")} /></div>
-          <div><label className={labelCls}>{t("co.recipientPhone")}</label><input className={recipientPhoneErr ? errInputCls : inputCls} value={p.recipientPhone} inputMode="tel" aria-invalid={recipientPhoneErr || undefined} onChange={(e) => p.setRecipientPhone(e.target.value)} onBlur={() => setPhoneTouched(true)} placeholder="+90 5xx xxx xx xx" />{recipientPhoneErr && <p data-recipient-phone-error className="mt-1.5 text-[12px] font-medium text-[#DC2626]">{t("co.recipientPhoneErr")}</p>}</div>
+          <div><label htmlFor="co-recipient-name" className={labelCls}>{t("co.recipientName")}</label><input id="co-recipient-name" aria-invalid={nameErr || undefined} className={nameErr ? errInputCls : inputCls} value={p.recipientName} onChange={(e) => p.setRecipientName(e.target.value)} placeholder={t("co.recipientNamePh")} /></div>
+          <div><label htmlFor="co-recipient-phone" className={labelCls}>{t("co.recipientPhone")}</label><input id="co-recipient-phone" className={recipientPhoneErr ? errInputCls : inputCls} value={p.recipientPhone} inputMode="tel" aria-invalid={recipientPhoneErr || undefined} onChange={(e) => p.setRecipientPhone(e.target.value)} onBlur={() => setPhoneTouched(true)} placeholder="+90 5xx xxx xx xx" />{recipientPhoneErr && <p data-recipient-phone-error className="mt-1.5 text-[12px] font-medium text-[#DC2626]">{t("co.recipientPhoneErr")}</p>}</div>
         </div>
       </Card>
 
-      <Card title={t("co.forWhom")} subtitle={t("co.forWhomDesc")}>
+      <Card title={t("co.openAddress")} subtitle={t("co.openAddressSub")}>
+        {p.regionLabel.trim() && (
+          <div className="inline-flex items-center gap-1.5 mb-3 px-3 py-1.5 rounded-full bg-[#F5F3FF] text-[#6D28D9] text-[12.5px] font-semibold">
+            <MapPin className="w-3.5 h-3.5" /> {p.regionLabel}
+          </div>
+        )}
+        <textarea id="co-recipient-address" aria-label={t("co.openAddress")} aria-invalid={addressErr || undefined} className={`${addressErr ? errInputCls : inputCls} min-h-[96px] resize-y`} value={p.address} onChange={(e) => p.setAddress(e.target.value)} placeholder={t("co.openAddressPh")} />
+      </Card>
+
+      <OptionalCard title={t("co.forWhom")} subtitle={t("co.forWhomDesc")} value={OCCASIONS.some((o) => o.id === p.occasion) ? t(("occ." + p.occasion) as DictKey) : null}>
         <div className="flex flex-wrap gap-2.5">
           {OCCASIONS.map((o) => {
             const on = p.occasion === o.id;
@@ -979,9 +1021,9 @@ function StepAlici(p: {
             );
           })}
         </div>
-      </Card>
+      </OptionalCard>
 
-      <Card title={t("co.deliveryNoteTitle")} subtitle={t("co.courierNotes")}>
+      <OptionalCard title={t("co.deliveryNoteTitle")} subtitle={t("co.courierNotes")} value={[...p.notes.map((id) => t(("note." + id) as DictKey)), p.specialNote.trim()].filter(Boolean).join(", ") || null}>
         <div className="flex flex-wrap gap-2.5">
           {DELIVERY_NOTES.map((d) => {
             const on = p.notes.includes(d.id);
@@ -994,16 +1036,7 @@ function StepAlici(p: {
           })}
         </div>
         <textarea className={`${inputCls} mt-4 min-h-[76px] resize-y`} value={p.specialNote} onChange={(e) => p.setSpecialNote(e.target.value)} placeholder={t("co.notePh")} />
-      </Card>
-
-      <Card title={t("co.openAddress")} subtitle={t("co.openAddressSub")}>
-        {p.regionLabel.trim() && (
-          <div className="inline-flex items-center gap-1.5 mb-3 px-3 py-1.5 rounded-full bg-[#F5F3FF] text-[#6D28D9] text-[12.5px] font-semibold">
-            <MapPin className="w-3.5 h-3.5" /> {p.regionLabel}
-          </div>
-        )}
-        <textarea className={`${inputCls} min-h-[120px] resize-y`} value={p.address} onChange={(e) => p.setAddress(e.target.value)} placeholder={t("co.openAddressPh")} />
-      </Card>
+      </OptionalCard>
     </div>
   );
 }
