@@ -4,6 +4,8 @@ import type { V80View } from "@/lib/global/v80/view";
 import { V80HeroCard } from "./V80HeroCard";
 import { Flourish } from "./V80Icons";
 import { V80ArtImage } from "./V80Banners";
+import { QuickPicks } from "@/components/global/QuickPicks";
+import { pickQuick } from "@/lib/global/quickPicks";
 
 export function V80Hero({ view }: { view: V80View }) {
   const t = view.texts;
@@ -18,6 +20,9 @@ export function V80Hero({ view }: { view: V80View }) {
             {h.lines.map((l, i) => <span key={i} style={{ display: "block" }}>{l}</span>)}
             {h.em ? <em style={{ fontStyle: "italic", color: "var(--v80-primary)" }}>{h.em}</em> : null}
           </h1>
+          {/* EK (28 Ara 2026 — TELEFON İLK EKRAN, EN pilotu): vitrinin ilk ürünleri; masaüstünde görünmez. */}
+          <QuickPicks title={t["shop.title"]} bleed="-mx-6 px-6"
+            items={pickQuick(view.locale, view.shop.products.map((p) => ({ id: p.id, href: p.href, name: p.name, image: p.image, priceMinor: p.priceMinor, derivatives: p.meta.derivatives, blurhash: p.meta.blurhash })))} />
           <Flourish />
           <p style={{ fontSize: "0.9375rem", color: "var(--v80-ink-subtle)", lineHeight: 1.72, marginBottom: 32, maxWidth: 400 }}>{t["hero.body"]}</p>
           <V80HeroCard t={t} occasionGroup={occasionGroup} categories={view.categories} />
