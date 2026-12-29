@@ -446,6 +446,7 @@ const tr = {
 
   // Release 1 — Global Foundation (kart rozetleri, PDP/sepet metinleri, WhatsApp hazır mesajı)
   "card.tag.fresh": "Taze Çiçek",
+  "card.tag.cake": "Pasta",
   "card.tag.plant": "Saksı Bitkisi",
   "card.tag.artificial": "Solmayan Çiçek",
   "card.tag.wreath": "Çelenk",

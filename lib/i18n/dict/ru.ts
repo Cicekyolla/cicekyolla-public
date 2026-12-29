@@ -433,6 +433,7 @@ const ru: Dict = {
 
   // Release 1 — Global Foundation (kart rozetleri, PDP/sepet metinleri, WhatsApp hazır mesajı)
   "card.tag.fresh": "Свежие цветы",
+  "card.tag.cake": "Торт",
   "card.tag.plant": "Растение в горшке",
   "card.tag.artificial": "Неувядающие цветы",
   "card.tag.wreath": "Венок",
