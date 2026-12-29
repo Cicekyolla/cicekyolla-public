@@ -21,6 +21,7 @@ import AddressAutocomplete, { type AddressResult } from "@/components/delivery/A
 import { readPendingDelivery, hasPendingAddress, savePendingAddress, markDeliveryPopupDismissed, OPEN_ADDRESS_POPUP_EVENT } from "@/lib/pendingDelivery";
 import { acquireOverlay, releaseOverlay, onOverlayFree, isMarketingBlockedPath } from "@/components/consent/ConsentManager";
 import { cookieDecided } from "@/components/consent/NewMemberPopup";
+import { addressPopupCoversProducts } from "@/lib/addressPopupPolicy";
 import { useT } from "@/lib/i18n";
 
 const OVERLAY_ID = "address";
@@ -63,6 +64,7 @@ export function DeliveryAddressPopup() {
 
     const eligible = () => {
       if (shouldSkipPath()) return false;
+      if (addressPopupCoversProducts(window.location.pathname, window.innerWidth)) return false; // telefonda kategori ürünlerini örtmesin
       const p = readPendingDelivery();
       if (p?.popupDismissed) return false;
       if (hasPendingAddress(p)) return false; // geçerli adres zaten var → tekrar sorma
