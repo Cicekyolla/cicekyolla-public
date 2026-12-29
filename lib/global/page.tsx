@@ -1530,7 +1530,7 @@ export async function LocalePage({ locale, path, searchParams }: {
     const shop = SHOP[locale];
     return (
       <V80Shell locale={locale} header={v80HeaderFromCatalog(locale, catalog)} footer={footer}>
-      <main lang={locale} dir={DIR[locale]} className="mx-auto w-full max-w-6xl px-4 py-10">
+      <main lang={locale} dir={DIR[locale]} className="mx-auto w-full max-w-6xl px-4 pb-10 pt-5 sm:pt-10">
         <h1 style={{ fontSize: 30, fontWeight: 700, marginBottom: 10 }}>{surface.name}</h1>
 
         {/* 1) Kısa giriş — kategorinin kendi locale metni (meta_description; 2–3 satır,
@@ -1542,19 +1542,21 @@ export async function LocalePage({ locale, path, searchParams }: {
         ) : null}
 
         {/* 2) Kategori keşfi — müşteri bulunduğu koleksiyonu ve komşularını
-            ürünlerden ÖNCE görür (alışveriş akışı: anla → keşfet → satın al). */}
+            ürünlerden ÖNCE görür (alışveriş akışı: anla → keşfet → satın al).
+            EK (29 Ara 2026): telefonda (<640px) aynı bağlantılar tek satır, yana kayan düğmelerdir; kutular ilk
+            ekranı doldurup ürünleri aşağı itiyordu. ≥640px görünüm AYNEN; bağlantı ve sıra değişmez. */}
         {ilgili.length > 0 && (
-          <section className="mt-9">
-            <h2 className="mb-4 text-[19px] font-semibold text-[#1C0838]">{ui.categories}</h2>
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
+          <section className="mt-5 sm:mt-9" data-category-discovery>
+            <h2 className="mb-4 text-[19px] font-semibold text-[#1C0838] max-sm:sr-only">{ui.categories}</h2>
+            <div className="-mx-4 flex gap-2 overflow-x-auto px-4 py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-3 sm:overflow-visible sm:p-0 md:grid-cols-4">
               {ilgili.map((c) => (
                 <Link
                   key={c.slug}
                   href={`/${locale}/${seg.category}/${c.slug}`}
-                  className="rounded-[16px] border border-[#EDE9FE] bg-white px-4 py-3.5 transition duration-200 hover:-translate-y-0.5 hover:border-[#8B5CF6] hover:shadow-[0_10px_26px_rgba(124,58,237,0.10)]"
+                  className="shrink-0 rounded-[16px] border border-[#EDE9FE] bg-white px-4 py-3 transition duration-200 hover:-translate-y-0.5 hover:border-[#8B5CF6] hover:shadow-[0_10px_26px_rgba(124,58,237,0.10)] sm:shrink sm:py-3.5"
                 >
                   <p className="truncate text-[14px] font-bold text-[#111827]">{c.name}</p>
-                  <p className="mt-0.5 text-[11.5px] text-[#8B5CF6]">{c.live_products} {shop.unit}</p>
+                  <p className="mt-0.5 hidden text-[11.5px] text-[#8B5CF6] sm:block">{c.live_products} {shop.unit}</p>
                 </Link>
               ))}
             </div>
@@ -1562,7 +1564,7 @@ export async function LocalePage({ locale, path, searchParams }: {
         )}
 
         {/* 3) Ürün vitrini — keşiften hemen sonra satın alınabilir ürünler (bu sayfanın dilimi). */}
-        <div className="mt-8 grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
+        <div className="mt-5 grid grid-cols-2 gap-4 sm:mt-8 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
           {cards.map(({ card: c, href }, idx) => (
             <ProductCard key={c.id} product={c} idx={Math.min(idx, 7)} href={href} />
           ))}

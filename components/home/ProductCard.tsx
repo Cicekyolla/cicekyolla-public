@@ -13,6 +13,7 @@ import { Heart, Zap, Clock3 } from "lucide-react";
 import { FlowerGuaranteeBadge } from "@/components/FlowerGuaranteeBadge";
 import { ProductImage } from "@/components/product/ProductImage";
 import { avifMediaFromSizes } from "@/lib/avifPolicy";
+import { isCakeProduct } from "@/lib/cakeProduct";
 
 // Adım 3b: kart görselinin sizes'ı ve ondan türeyen AVIF koşulu (bkz. lib/avifPolicy.ts).
 // Yaygın ekranlarda responsive WebP (11–29 KB) seçilir; AVIF (41 KB) yalnız
@@ -80,7 +81,8 @@ export function deriveTags(p: Product, ctx: CardContextTag | undefined, t: CardT
   if (ctx && !ctx.isOccasion && tags.length < 3) {
     tags.push({ label: ctx.label, icon: "🌿", tone: "category" });
   } else if (tags.length < 3) {
-    if (has("orkide", "orchid")) tags.push({ label: t("card.tag.orchid"), icon: "🌸", tone: "category" });
+    if (isCakeProduct(p)) tags.push({ label: t("card.tag.cake"), icon: "🍰", tone: "category" });
+    else if (has("orkide", "orchid")) tags.push({ label: t("card.tag.orchid"), icon: "🌸", tone: "category" });
     else if (has("gül", "gul", "rose")) tags.push({ label: t("card.tag.roses"), icon: "🌹", tone: "category" });
     else if (p.productType === "plant") tags.push({ label: t("card.tag.plant"), icon: "🪴", tone: "category" });
     else if (p.productType === "artificial") tags.push({ label: t("card.tag.artificial"), icon: "🌼", tone: "category" });
