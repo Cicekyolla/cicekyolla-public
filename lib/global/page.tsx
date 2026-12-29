@@ -1548,7 +1548,7 @@ export async function LocalePage({ locale, path, searchParams }: {
         {ilgili.length > 0 && (
           <section className="mt-5 sm:mt-9" data-category-discovery>
             <h2 className="mb-4 text-[19px] font-semibold text-[#1C0838] max-sm:sr-only">{ui.categories}</h2>
-            <div className="-mx-4 flex gap-2 overflow-x-auto px-4 py-1 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-3 sm:overflow-visible sm:p-0 md:grid-cols-4">
+            <div className="-mx-4 flex gap-2 overflow-x-auto px-4 py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-3 sm:overflow-visible sm:p-0 md:grid-cols-4">
               {ilgili.map((c) => (
                 <Link
                   key={c.slug}
