@@ -308,11 +308,11 @@ test("pinned: mergePinnedFirst (önce pinned, sıra korunur, tekrar yok, limit);
 test("KAYNAK: app/[...slug]/page.tsx — lokasyon (il city-only / ilçe / mahalle) + özel gün tek sorgu yardımcısıyla uca gider, null'da bugünkü fallback", () => {
   const page = oku("../app/[...slug]/page.tsx");
   // EK (27 Eki 2026): uzak/sınır İstanbul ilçesinde alt fiyat aynı yardımcıdan iletilir.
-  assert.ok(page.includes("const listing = await fetchListingPage(listingQueryFor(cfg, pageNumber, floorMinor != null ? { minPriceMinor: floorMinor } : {}));"), "sorgu tek yerde (pinned_ids / paginate / max none / locale / alt fiyat)");
+  assert.ok(page.includes("const listing = await fetchListingPage(listingQueryFor(cfg, pageNumber, floorMinor != null ? { minPriceMinor: floorMinor } : {}), readOpts);"), "sorgu tek yerde (pinned_ids / paginate / max none / locale / alt fiyat)");
   assert.ok(page.includes("if (!listing) return null; // FAIL-OPEN: uç yok / 404 / 5xx / zaman aşımı → bugünkü yol (LocationProducts / fetchProducts / per-id)"));
   assert.ok(page.includes("totalPages: resolvedTotalPagesFrom(cfg, listing.pagination),"), "toplam sayfa listing pagination'dan (motor tavanları, tek sayfa modu)");
   assert.ok(page.includes("const rows = pageNumber === 1 && cfg.pinnedIds.length ? mergePinnedFirst(cfg.pinnedIds, listing.items) : listing.items;"), "eski uç pinned'ı tanımasa da önce");
-  assert.ok(page.includes("const cards = await fetchListingCardsByIds(cfg.items);"), "manual: kartlar toplu uç");
+  assert.ok(page.includes("const cards = await fetchListingCardsByIds(cfg.items, readOpts);"), "manual: kartlar toplu uç");
   assert.ok(page.includes("if (cards === null) {"), "ids ucu yoksa per-id yola düşer");
   assert.ok(page.includes("loadShowcaseCards("), "per-id fallback korunur");
   // EK (27 Eki 2026): alt fiyatlı ilçede eşik altı kartlar düşer → toplam kalan kart sayısından (alt fiyat yoksa kept = cards).
@@ -327,7 +327,7 @@ test("KAYNAK: app/[...slug]/page.tsx — lokasyon (il city-only / ilçe / mahall
   const iState = page.indexOf('listingPageState(parsed.page, view.totalPages, true) !== "ok"');
   assert.ok(iSafe > 0 && iFetch > iSafe && iRedirect > iFetch && iState > iRedirect);
   // Ayarlar fail-open; sentetik sayfada seri yok; blok yokken seri yalnız yayınlı lokasyon + özel gün (bağlı kategori) sayfasında.
-  assert.ok(page.includes("fetchListingSettings()"));
+  assert.ok(page.includes("fetchListingSettings(strict ? { strict } : undefined)"));
   assert.ok(page.includes("if (!block && (page.synthetic === true || !autoSeriesPageType(page.page_type))) return null;"));
   assert.ok(page.includes('return isLocationPageType(pageType) || (pageType ?? "").toLowerCase() === "special_day";'));
   // v2: il sayfası (tek parça) city-only bağlam → uç city-only'yi tanımıyorsa null → bugünkü 30/100 vitrin.

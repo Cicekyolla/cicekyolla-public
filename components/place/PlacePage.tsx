@@ -1,15 +1,16 @@
 // components/place/PlacePage.tsx — YER SAYFALARI (hastane, otel, fuar, cami, AVM) ortak sayfası (27 Eki 2026, ADDITIVE).
-// Dekorasyon yöntemi: içerik paneldeki SEO kaydından (fetchSeoPage) — başlık, açıklama, H1, giriş, bloklar, SSS,
+// Dekorasyon yöntemi: içerik paneldeki SEO kaydından (fetchSeoPageChecked) — başlık, açıklama, H1, giriş, bloklar, SSS,
 // index durumu ve ürün kategorisi panelden. Kayıt yayında değilse 404 (taslak görünmez).
 // Kurallar: kapatma "noindex, follow" (indexRobots); fiyat rakamı ve kargo sözü bu şablonda YOK.
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MapPin, MessageCircle, Truck } from "lucide-react";
-import { fetchCategoryById, fetchListingPage, fetchSeoPage, isCategoryVisible, toCardProduct, type SeoPublicPage } from "@/lib/api";
+import { fetchCategoryById, fetchListingPage, fetchSeoPageChecked, isCategoryVisible, toCardProduct, type SeoPublicPage } from "@/lib/api";
 import { ShowcaseGrid } from "@/components/location/ShowcaseGrid";
 import { absoluteUrl, indexRobots } from "@/lib/site-config";
 import { escapeJsonLdText } from "@/lib/jsonLdSafe";
+import { ContentApiUnavailableError } from "@/lib/productFetchOutcome";
 import { getPlaceHub, getPlaceInfo, placeCategoryHref, placeDistrictHref, placeKindDef, placePath, siblingPlaceHubs, textBlocks, validCategoryId, type PlaceKind } from "@/lib/placePages";
 import { KOMSU_ILCELER } from "@/lib/istanbulKomsuIlceler";
 
@@ -29,7 +30,9 @@ async function loadPage(kind: PlaceKind, params: { slug?: string[] }): Promise<{
   const slug = slugOf(params);
   if (slug === false) return null;
   const path = placePath(kind, slug);
-  const page = await fetchSeoPage(path);
+  // EK (30 Ara 2026): kayıt okunamadıysa (API kesintisi) 404 değil hata → arama motoru geçici sayar.
+  const { ok, page } = await fetchSeoPageChecked(path);
+  if (!ok) throw new ContentApiUnavailableError(path);
   return page ? { page, path, slug } : null;
 }
 

@@ -1,4 +1,5 @@
-import { fetchSeoPage } from "@/lib/api";
+import { fetchSeoPageChecked } from "@/lib/api";
+import { ContentApiUnavailableError } from "@/lib/productFetchOutcome";
 import { mediaUrl } from "@/lib/media";
 import type { BlogPost, BlogPostState } from "@/components/blog/BlogExperience";
 const FALLBACK:BlogPost[]=[{title:"Gül Renklerinin Anlamları: Doğru Mesaj İçin Çiçek Seçme Rehberi",slug:"gul-renklerinin-anlamlari",category:"Rehber",image:"https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1600&q=85",excerpt:"Kırmızıdan beyaza, pembeden sarıya her gül rengi farklı bir duygu taşır. Hediye edeceğiniz gülün mesajını bilinçli seçin.",content:"Güller yalnızca zarif görünümleriyle değil, taşıdıkları güçlü anlamlarla da özel günlerin vazgeçilmezidir. Doğru renk seçimi, söylemek istediğiniz duyguyu kelimelere ihtiyaç bırakmadan anlatır.\n\nKırmızı gül romantik sevginin ve tutkunun en güçlü simgesidir. Eşinize ya da sevgilinize gönderdiğiniz kırmızı güller, kalıcı ve derin bir bağlılığı ifade eder.\n\nBeyaz güller saflığı, zarafeti ve yeni başlangıçları temsil eder. Düğünlerde, kutlamalarda ve içten bir teşekkür sunmak istediğiniz anlarda seçilebilir.\n\nPembe güller hayranlık, incelik ve mutluluk mesajı taşır; sarı güller ise dostluğu, enerjiyi ve neşeyi anlatır. Turuncu güller coşku ve heyecanı öne çıkarır.\n\nÇiçek seçerken yalnızca renge değil, alıcının tarzına ve aranızdaki bağa da dikkat edin. ÇiçekYolla’nın usta floristleri, duygunuzu en doğru renk ve aranjmanla yansıtmanız için her tasarımı özenle hazırlar."},{title:"Orkide Bakımı: Evde Uzun Süre Çiçekli Tutmanın 9 Yolu",slug:"orkide-bakimi-uzun-sure-cicekli-tutma",category:"Bakım",image:"https://images.unsplash.com/photo-1610397648930-477b8c7f0943?auto=format&fit=crop&w=1600&q=85",excerpt:"Orkidenizin doğru ışık, sulama ve nem dengesiyle aylarca sağlıklı kalmasını sağlayacak uygulanabilir bakım rehberi.",content:"Orkide, doğru koşullar sağlandığında aylarca çiçekli kalabilen zarif ve dayanıklı bir bitkidir. Bakımın temelinde doğrudan güneşten koruma, kontrollü sulama ve hava alan bir kök yapısı bulunur.\n\nOrkidenizi aydınlık fakat filtrelenmiş ışık alan bir pencere yakınına yerleştirin. Yapraklarda sararma fazla ışığa, koyu yeşil görünüm ise yetersiz ışığa işaret edebilir.\n\nSulamadan önce kökleri kontrol edin. Gri ve mat kökler su ihtiyacını, canlı yeşil kökler yeterli nemi gösterir. Saksı tabağında su bırakmayın; köklerin havasız kalması çürümeye yol açabilir.\n\nOda sıcaklığındaki suyu tercih edin ve yaprakların birleşim noktasında su birikmesini önleyin. Çiçeklenme döneminde dengeli orkide besinini önerilen ölçüde kullanın.\n\nÇiçekler döküldüğünde bitkinizi atmayın. Sağlıklı bir boğumun üzerinden yapılan doğru budama ve sabırlı bakım, orkidenin yeniden çiçeklenmesini destekler. ÇiçekYolla’dan gelen orkideniz için bakım kartındaki özel önerileri de uygulayın."},{"title":"Balkon ve Teras Peyzajı: Küçük Alanlarda Etkileyici Bitki Düzeni","slug":"balkon-teras-peyzaji-bitki-duzeni","category":"Peyzaj","image":"https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1600&q=85","excerpt":"Küçük balkon ve terasları doğru bitki, saksı ve katmanlama seçimleriyle dört mevsim yaşayan ferah alanlara dönüştürün.","content":"İyi tasarlanmış bir balkon veya teras, evin yalnızca dış mekânı değil; günün temposundan uzaklaşabileceğiniz yaşayan bir dinlenme alanıdır. Başarılı peyzajın ilk adımı, alanın güneş alma süresini ve rüzgâr yönünü doğru değerlendirmektir.\n\nGüneşli balkonlarda lavanta, sardunya ve biberiye; yarı gölgeli alanlarda ortanca, begonya ve eğrelti otu güçlü seçeneklerdir. Aynı bakım ihtiyacına sahip bitkileri bir arada kullanmak hem daha dengeli bir görünüm hem de kolay bakım sağlar.\n\nDar alanlarda zemini doldurmak yerine duvar saksıları, bitki rafları ve askılı çözümlerle dikey katmanlar oluşturun. Büyük bir odak bitkisini orta boy yeşiller ve sarkıcı türlerle tamamlamak profesyonel bir derinlik etkisi yaratır.\n\nSaksı seçiminde renk birliği kurun; iki veya üç materyalle sınırlı bir palet, bitkilerin doğal dokusunu öne çıkarır. Drenaj deliği ve kaliteli toprak kullanımı, estetik kadar bitki sağlığı açısından da önemlidir.\n\nMevsim geçişlerinde kuruyan yaprakları temizleyin, bitkileri ışık ihtiyacına göre yeniden konumlandırın ve boşalan alanları mevsimlik çiçeklerle yenileyin. Böylece küçük alanınız yıl boyunca düzenli, ferah ve davetkâr kalır."},{"title":"2026 Düğün Çiçeği Trendleri: Zarif ve Zamansız Bir Konsept Nasıl Kurulur?","slug":"2026-dugun-cicegi-trendleri","category":"Düğün","image":"https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=1600&q=85","excerpt":"Gelin buketinden masa aranjmanına 2026 düğün çiçeği trendlerini, renk paletlerini ve şık konsept kurmanın püf noktalarını keşfedin.","content":"2026 düğün çiçeği trendleri, gösterişli kalabalıklar yerine güçlü bir hikâyesi olan doğal ve rafine tasarımlara yöneliyor. Çiçek seçimini mekân, mevsim ve çiftin kişisel tarzıyla birlikte düşünmek bütünlüklü bir atmosfer yaratıyor.\n\nŞakayık, bahçe gülü, lisyantus ve orkide zarif dokularıyla öne çıkarken; zeytin dalı ve okaliptüs gibi yeşillikler aranjmanlara doğal hareket kazandırıyor. Tek bir baskın renk yerine aynı rengin farklı tonlarını kullanmak fotoğraflarda zamansız bir sonuç veriyor.\n\nGelin buketinde elbisenin formunu dengelemek önemlidir. Sade bir elbise heykelsi bir buketi taşıyabilir; yoğun işlemeli modellerde ise daha kontrollü ve ince bir tasarım görünümü tamamlar.\n\nMasa çiçeklerinde misafirlerin görüşünü engellemeyen alçak aranjmanlar ile belirli noktalarda kullanılan yüksek tasarımlar birlikte değerlendirilebilir. Giriş, nikâh alanı ve fotoğraf köşesinde aynı çiçek dilini sürdürmek konsepti güçlendirir.\n\nMevsiminde bulunan çiçeklere öncelik vermek tazeliği artırır ve bütçeyi daha verimli kullanmanızı sağlar. ÇiçekYolla’nın kurumsal ve organizasyon ekibi, mekâna özel ölçülendirme ve kurulum planıyla düğününüz için kişisel bir çiçek hikâyesi tasarlar."},{"title":"Yapay Çiçek Dekorasyonu: Kalıcı ve Premium Görünüm İçin Tasarım Rehberi","slug":"yapay-cicek-dekorasyonu-premium-rehber","category":"Yapay Çiçekler","image":"https://images.unsplash.com/photo-1487412912498-0447578fcca8?auto=format&fit=crop&w=1600&q=85","excerpt":"Kaliteli yapay çiçekleri doğru renk, doku ve vazo seçimiyle ev, ofis ve mağazalarda doğal görünümlü kalıcı dekorasyona dönüştürün.","content":"Yeni nesil yapay çiçekler, doğru seçildiğinde canlı çiçeklerin zarafetini uzun ömürlü kullanım avantajıyla birleştirir. Premium görünümün sırrı çok sayıda tür kullanmak değil; gerçekçi doku, dengeli renk ve doğru ölçek seçmektir.\n\nYaprak damarları, doğal renk geçişleri ve mat yüzeyler kaliteli bir yapay çiçeği ayırt eden temel detaylardır. Fazla parlak plastik yüzeylerden kaçının ve aynı aranjmanda benzer mevsime ait türleri bir araya getirin.\n\nVazonun yüksekliği ile sapların boyu arasında dengeli bir oran kurun. Büyük salonlarda heykelsi dallar ve hacimli tasarımlar etkili olurken, çalışma masalarında daha sade ve düşük aranjmanlar ferahlığı korur.\n\nEv dekorasyonunda mevcut tekstil ve duvar renklerinden bir veya iki tonu çiçeklerde tekrar etmek bütünlük sağlar. Ofis, otel ve mağazalarda marka renklerini küçük vurgularla kullanmak profesyonel bir kimlik yaratır.\n\nYapay çiçekleri düzenli olarak yumuşak bir bez veya düşük ayarlı hava ile temizleyin; doğrudan güneşte uzun süre bırakmayın. ÇiçekYolla’nın tasarım ekibi, mekânın ölçüsüne ve kullanım amacına göre kalıcı, bakım kolaylığı yüksek dekorasyon çözümleri hazırlar."}];
@@ -56,11 +57,12 @@ function codePosts(): BlogPost[] {
   return FALLBACK.concat(NEW_BLOG_POSTS, AUGUST_BLOG_POSTS);
 }
 
-/** Yönetilen + kod kayıtlarının birleşimi. Kalıcı silinenler hariç, diğer tüm durumlar. */
-export async function getManagedBlogPosts(): Promise<BlogPost[]> {
+/** Birleşik kayıtlar + panel kaydının okunup okunamadığı (ok=false → liste yalnız kod kayıtlarıdır, EKSİK olabilir). */
+async function readBlogPosts(): Promise<{ posts: BlogPost[]; ok: boolean }> {
   let saved: BlogPost[] = [];
+  let ok = false;
   try {
-    const managed = await fetchSeoPage("/blog");
+    const { ok: readable, page: managed } = await fetchSeoPageChecked("/blog");
     // R2 mutlak URL'leri (pub-*.r2.dev) Türkiye ağlarında bağlantı reset'i alıyor →
     // same-origin /r2/ proxy yoluna çevrilir. Harici URL'ler (Unsplash) ve göreli
     // yollar (/blog/…) aynen korunur.
@@ -68,10 +70,16 @@ export async function getManagedBlogPosts(): Promise<BlogPost[]> {
       ...p,
       image: mediaUrl(p.image),
     }));
+    ok = readable;
   } catch {
     saved = []; // DB'ye ulaşılamadı → güvenlik ağı devrede, site boş kalmaz.
   }
-  return mergeSources(saved, codePosts());
+  return { posts: mergeSources(saved, codePosts()), ok };
+}
+
+/** Yönetilen + kod kayıtlarının birleşimi. Kalıcı silinenler hariç, diğer tüm durumlar. */
+export async function getManagedBlogPosts(): Promise<BlogPost[]> {
+  return (await readBlogPosts()).posts;
 }
 
 /** Blog listesi ve /api/blog: yalnız yayında olanlar. */
@@ -83,10 +91,16 @@ export async function getBlogPosts(): Promise<BlogPost[]> {
  * Detay sayfası kaynağı. Yayından kaldırılan yazının ADRESİ ayakta kalır
  * (noindex ile) — canlı bir URL tek tıkla 404'e düşmez. Taslak ve kalıcı
  * silinen yazı ise public'te yoktur → 404.
+ * EK (30 Ara 2026): panel kaydı OKUNAMADIYSA kodda olmayan yazı "yok" sayılmaz → hata
+ * fırlatılır (Next son iyi sayfayı sunar; önbellek yoksa 5xx). Kural: lib/productFetchOutcome.ts.
  */
 export async function getBlogPostBySlug(slug: string): Promise<BlogPost | null> {
-  const post = (await getManagedBlogPosts()).find((p) => p.slug === slug);
-  if (!post) return null;
+  const { posts, ok } = await readBlogPosts();
+  const post = posts.find((p) => p.slug === slug);
+  if (!post) {
+    if (!ok) throw new ContentApiUnavailableError(`/blog/${slug}`);
+    return null;
+  }
   return isReachableDetail(post) ? post : null;
 }
 

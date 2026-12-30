@@ -19,6 +19,17 @@ export function isDefinitiveMiss(status: number): boolean {
   return ![401, 403, 408, 425, 429].includes(status);
 }
 
+/**
+ * EK (30 Ara 2026): SEO kaydı / liste için aynı kural (blog yazısı, yer sayfası, /sayfa/N).
+ * Okunamayan kayıt "yok" DEĞİLDİR → sayfa 404 yerine hata verir (son iyi sayfa ya da 5xx).
+ */
+export class ContentApiUnavailableError extends Error {
+  constructor(what: string) {
+    super(`icerik_api_ulasilamadi: ${what}`);
+    this.name = "ContentApiUnavailableError";
+  }
+}
+
 /** Ürün API'sine ulaşılamadı (5xx, ağ hatası, yetki/hız sınırı). 404 DEĞİLDİR. */
 export class ProductApiUnavailableError extends Error {
   readonly slug: string;
