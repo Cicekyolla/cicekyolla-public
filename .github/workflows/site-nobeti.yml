@@ -1,0 +1,43 @@
+# DIŞ NÖBET: site ya da sunucu tümden kapanırsa API içindeki hata nöbeti de susar; bunu buradan yakalarız.
+# Üç denemede de açılmazsa iş kırmızı olur ve GitHub, depo hesabına e-posta gönderir. Hiçbir şeyi değiştirmez.
+name: Site Nöbeti
+
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+  pull_request:
+    paths: [".github/workflows/site-nobeti.yml"]
+
+permissions: {}
+
+concurrency:
+  group: site-nobeti
+  cancel-in-progress: false
+
+jobs:
+  bak:
+    name: Site ve sunucu açık mı
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Üç kez dene
+        run: |
+          kapali=0
+          bak() {
+            for deneme in 1 2 3; do
+              kod=$(curl -s -o /dev/null -m 20 -w '%{http_code}' -A 'CicekYolla-DisNobet/1.0' "$2" || true)
+              echo "$1 · deneme $deneme · cevap $kod"
+              case "$kod" in
+                2??|3??) return 0 ;;
+                401|403|429) echo "::warning::$1 ölçülemedi ($kod)"; return 0 ;;
+              esac
+              [ "$deneme" = 3 ] || sleep 30
+            done
+            echo "::error::$1 açılmıyor (son cevap $kod)"
+            kapali=1
+          }
+          bak "Ana sayfa" "https://www.cicekyolla.com.tr/"
+          bak "Sepet" "https://www.cicekyolla.com.tr/sepet"
+          bak "Sunucu" "https://cicekyolla-api.skyversal.xyz/health"
+          exit $kapali
