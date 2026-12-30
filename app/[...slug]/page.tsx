@@ -248,12 +248,12 @@ function autoSeriesPageType(pageType: string | null | undefined): boolean {
   return isLocationPageType(pageType) || (pageType ?? "").toLowerCase() === "special_day";
 }
 
-async function showcaseConfigFor(page: SeoPublicPage, path: string): Promise<ResolvedShowcase | null> {
+async function showcaseConfigFor(page: SeoPublicPage, path: string, strict = false): Promise<ResolvedShowcase | null> {
   const block = getShowcaseBlock(page);
   // Blok yoksa otomatik seri YALNIZ yayınlı lokasyon / özel gün sayfasında; diğer sayfalar blok olmadan
   // bugünkü gibi ürün göstermez (ayar okuması da yapılmaz — gereksiz istek yok).
   if (!block && (page.synthetic === true || !autoSeriesPageType(page.page_type))) return null;
-  const settings = await fetchListingSettings();
+  const settings = await fetchListingSettings(strict ? { strict } : undefined);
   const categoryId = Number((page as { category_id?: unknown }).category_id);
   return resolveShowcaseConfig(block, settings, {
     pageType: page.page_type,
@@ -282,11 +282,12 @@ async function showcaseFloorFor(page: SeoPublicPage, path: string): Promise<numb
   return data?.meta?.listing_min_price_minor ?? null;
 }
 
-async function loadListingView(cfg: ResolvedShowcase, pageNumber: number, floorMinor: number | null = null): Promise<ShowcaseView | null> {
+async function loadListingView(cfg: ResolvedShowcase, pageNumber: number, floorMinor: number | null = null, strict = false): Promise<ShowcaseView | null> {
+  const readOpts = strict ? { strict } : undefined;
   const pageSize = resolvedPageSize(cfg);
   const { offset, limit } = cfg.paginationEnabled ? pageSlice(pageNumber, pageSize) : { offset: 0, limit: pageSize };
   if (cfg.mode === "manual") {
-    const cards = await fetchListingCardsByIds(cfg.items);
+    const cards = await fetchListingCardsByIds(cfg.items, readOpts);
     if (cards === null) {
       // FAIL-OPEN (ids ucu yok): ürün başına yol; toplam sayfa aktif kimlik sayısından (bugünkü kural).
       const items = await loadShowcaseCards(cfg.items.slice(offset, offset + limit));
@@ -296,7 +297,7 @@ async function loadListingView(cfg: ResolvedShowcase, pageNumber: number, floorM
     const kept = floorMinor != null ? cards.filter((c) => Number(c.sale_price_minor ?? c.price_minor) >= floorMinor) : cards;
     return { items: kept.slice(offset, offset + limit).map(toCardProduct), total: kept.length, totalPages: resolvedTotalPages(cfg, kept.length) };
   }
-  const listing = await fetchListingPage(listingQueryFor(cfg, pageNumber, floorMinor != null ? { minPriceMinor: floorMinor } : {}));
+  const listing = await fetchListingPage(listingQueryFor(cfg, pageNumber, floorMinor != null ? { minPriceMinor: floorMinor } : {}), readOpts);
   if (!listing) return null; // FAIL-OPEN: uç yok / 404 / 5xx / zaman aşımı → bugünkü yol (LocationProducts / fetchProducts / per-id)
   // Uç pinned_ids'i tanımıyorsa (eski uç) öne çıkarılanlar 1. sayfada burada öne alınır (tekrar yok); tanıyorsa aynı sonuç.
   const rows = pageNumber === 1 && cfg.pinnedIds.length ? mergePinnedFirst(cfg.pinnedIds, listing.items) : listing.items;
@@ -316,6 +317,15 @@ async function staticLocationDecision(parts: string[]): Promise<StaticLocationDe
   return coreNeighborhoodDecision(parts[2], core ? core.neighborhoods.map((n) => n.slug) : null);
 }
 
+/**
+ * EK (30 Ara 2026): kayıt bulunamadı → bu KESİN mi? Okunamadıysa ya da ikinci okumada kayıt geldiyse
+ * (ilk okuma geçici hataydı) 404 yazılmaz, hata fırlatılır → Next son iyi sayfayı sunar / 5xx.
+ */
+async function assertSeoPageMissing(path: string): Promise<void> {
+  const checked = await fetchSeoPageChecked(path);
+  if (!checked.ok || checked.page) throw new Error(`seo_api_ulasilamadi: ${path}`);
+}
+
 /** Vitrin sayfalaması dahil çözümleme. Sayfalama/vitrin yoksa resolvePage ile BİREBİR aynı akış. */
 async function resolveRequest(requestedPath: string): Promise<Resolved> {
   const parsed = parseShowcasePath(requestedPath);
@@ -323,11 +333,15 @@ async function resolveRequest(requestedPath: string): Promise<Resolved> {
     // Sonsuz URL uzayı açma: taban yol published SEO sayfası + vitrin / otomatik seri + N<=toplam sayfa.
     if (!isSafeInternalPath(parsed.basePath)) return { kind: "notfound" }; // "//evil.com/sayfa/1" açık yönlendirme olmasın
     const base = await fetchSeoPage(parsed.basePath);
-    if (!base) return { kind: "notfound" };
-    const cfg = await showcaseConfigFor(base, parsed.basePath);
+    if (!base) {
+      await assertSeoPageMissing(parsed.basePath);
+      return { kind: "notfound" };
+    }
+    // strict: ayar / liste ucu okunamadıysa /sayfa/N 404 olmaz (ulaşılamama = hata; kesin "yok" = 404).
+    const cfg = await showcaseConfigFor(base, parsed.basePath, true);
     if (!cfg) return { kind: "notfound" }; // ne vitrin ne otomatik seri → bugünkü gibi 404
     if (parsed.page === 1) return { kind: "redirect", to: parsed.basePath }; // yalnız vitrinli / serili, yayındaki taban sayfaya
-    const view = await loadListingView(cfg, parsed.page, await showcaseFloorFor(base, parsed.basePath));
+    const view = await loadListingView(cfg, parsed.page, await showcaseFloorFor(base, parsed.basePath), true);
     if (!view || listingPageState(parsed.page, view.totalPages, true) !== "ok" || view.items.length === 0) return { kind: "notfound" };
     return { kind: "ok", path: parsed.basePath, pageNumber: parsed.page, page: base, showcase: view };
   }
@@ -338,8 +352,7 @@ async function resolveRequest(requestedPath: string): Promise<Resolved> {
     // içeriği düzeltse de durum 404'te kaldı (Google dizinden düşürdü). Kural #345 (ürün) ile aynı:
     // yalnız API'nin KESİN "yok" dediği yol 404'tür; API'ye ulaşılamadıysa hata → Next son iyi
     // sayfayı sunmaya devam eder (önbellek yoksa 5xx, arama motoru geçici sayar).
-    const checked = await fetchSeoPageChecked(requestedPath);
-    if (!checked.ok) throw new Error(`seo_api_ulasilamadi: ${requestedPath}`);
+    await assertSeoPageMissing(requestedPath);
     return { kind: "notfound" };
   }
   // EK (2 Kas 2026): sabit 4 ilin KAYITSIZ yolu (syntheticDeliveryPage) artık doğrulanır — uydurma segment

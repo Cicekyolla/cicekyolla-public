@@ -13,7 +13,7 @@ import { mediaUrl, mediaUrlOrNull, mediaDerivatives } from "./media";
 import { formatMoney } from "./currency/format";
 import { categoryTreeAttempts, fetchTreeViaAttempts, fetchCategoryRowById } from "./categoryTreeFetch";
 import { lastResortInit } from "./fetchFallback";
-import { isDefinitiveMiss, ProductApiUnavailableError } from "./productFetchOutcome";
+import { ContentApiUnavailableError, isDefinitiveMiss, ProductApiUnavailableError } from "./productFetchOutcome";
 import { fetchWithDeadline } from "./fetchWithDeadline";
 import { globalReads } from "./global/readCoalesce.ts";
 import { isPillarPage, productDetailToListItem } from "./showcaseBlocks.ts";
@@ -964,6 +964,11 @@ export interface ListingPageResult {
 /** EK (ADMİN TEK MERKEZ): Global yüzeyler Data Cache'siz okur (globalNoStore sözleşmesi) — { noStore: true }. */
 export interface ListingReadOptions {
   noStore?: boolean;
+  /**
+   * EK (30 Ara 2026): uca ULAŞILAMADIYSA (ağ / zaman aşımı / 5xx / 429 / bozuk gövde) null yerine
+   * ContentApiUnavailableError fırlat. Kesin "yok" yanıtı (4xx) yine null. Yalnız TR /sayfa/N kullanır.
+   */
+  strict?: boolean;
 }
 
 function listingCacheInit(opts: ListingReadOptions | undefined, revalidate: number): RequestInit & { headers: Record<string, string> } {
@@ -979,6 +984,19 @@ function listingCacheInit(opts: ListingReadOptions | undefined, revalidate: numb
  * 2xx dışı / ağ hatası → null (bugünkü davranış); fırlatma yok.
  */
 async function listingReadText(url: string, opts: ListingReadOptions | undefined, revalidate: number, deadlineMs: number): Promise<string | null> {
+  if (opts?.strict) {
+    let res: Response;
+    let text: string;
+    try {
+      res = await fetchWithDeadline(url, listingCacheInit(opts, revalidate), deadlineMs, fetch, false);
+      text = await res.text();
+    } catch {
+      throw new ContentApiUnavailableError("liste");
+    }
+    if (res.ok) return text;
+    if (isDefinitiveMiss(res.status)) return null;
+    throw new ContentApiUnavailableError(`liste ${res.status}`);
+  }
   const load = async (): Promise<string | null> => {
     try {
       const res = await fetchWithDeadline(url, listingCacheInit(opts, revalidate), deadlineMs, fetch, false);
@@ -997,7 +1015,8 @@ export async function fetchListingSettings(opts?: ListingReadOptions): Promise<L
     if (text === null) return { ...DEFAULT_LISTING_SETTINGS };
     const json = JSON.parse(text) as { data?: { settings?: unknown } } | null;
     return normalizeListingSettings(json?.data?.settings);
-  } catch {
+  } catch (e) {
+    if (opts?.strict) throw e instanceof ContentApiUnavailableError ? e : new ContentApiUnavailableError("liste ayarı");
     return { ...DEFAULT_LISTING_SETTINGS };
   }
 }
@@ -1042,7 +1061,8 @@ export async function fetchListingPage(params: ListingQuery, opts?: ListingReadO
       pagination: { page, per_page, total, total_pages, has_more: typeof p.has_more === "boolean" ? p.has_more : page < total_pages, ...(pinned_count !== undefined ? { pinned_count } : {}) },
       meta: data.meta ?? null,
     };
-  } catch {
+  } catch (e) {
+    if (opts?.strict) throw e instanceof ContentApiUnavailableError ? e : new ContentApiUnavailableError("liste");
     return null;
   }
 }
