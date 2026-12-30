@@ -93,7 +93,7 @@ const ko: Dict = {
   "planner.hint": "주소를 선택하면 해당 지역의 배송 날짜와 시간대를 바로 보여드립니다.",
   "planner.chatDistrict": "채팅에서는 {chat}에 대해 이야기했지만 저장된 주소는 {saved}입니다. 아래에서 배송 주소를 선택해 주세요.",
   "planner.closed": "마감",
-  "planner.calendar": "달력에서 날짜 선택 (30일)",
+  "planner.calendar": "달력에서 날짜 선택 (60일)",
   "planner.selected": "선택: {day}, {date}",
   "planner.checking": "배송 가능 여부 확인 중…",
   "planner.errPrefix": "배송 확인 실패 ({status}) — {detail}",

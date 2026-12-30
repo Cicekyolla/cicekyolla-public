@@ -100,7 +100,7 @@ const tr = {
   "planner.hint": "Adresinizi seçin; bölgenize uygun teslimat günü ve saatlerini anında gösterelim.",
   "planner.chatDistrict": "Sohbette {chat} için konuştuk, kayıtlı adresiniz ise {saved}. Çiçeğin gideceği adresi aşağıdan seçin.",
   "planner.closed": "Kapandı",
-  "planner.calendar": "Takvimden gün seç (30 gün)",
+  "planner.calendar": "Takvimden gün seç (60 gün)",
   "planner.selected": "Seçili: {day}, {date}",
   "planner.checking": "Uygun teslimat kontrol ediliyor…",
   "planner.errPrefix": "Teslimat kontrolü başarısız ({status}) — {detail}",

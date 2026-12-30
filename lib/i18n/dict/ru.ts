@@ -93,7 +93,7 @@ const ru: Dict = {
   "planner.hint": "Выберите адрес — мы сразу покажем дни и интервалы доставки для вашего района.",
   "planner.chatDistrict": "В чате мы говорили о {chat}, а сохранённый адрес — {saved}. Выберите адрес доставки ниже.",
   "planner.closed": "Закрыто",
-  "planner.calendar": "Выбрать день в календаре (30 дней)",
+  "planner.calendar": "Выбрать день в календаре (60 дней)",
   "planner.selected": "Выбрано: {day}, {date}",
   "planner.checking": "Проверяем доступную доставку…",
   "planner.errPrefix": "Проверка доставки не удалась ({status}) — {detail}",

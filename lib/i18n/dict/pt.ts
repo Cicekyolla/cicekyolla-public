@@ -93,7 +93,7 @@ const pt: Dict = {
   "planner.hint": "Selecione a morada; mostraremos de imediato os dias e horários de entrega da sua zona.",
   "planner.chatDistrict": "No chat falámos de {chat}, mas o seu endereço guardado é {saved}. Escolha abaixo o endereço de entrega.",
   "planner.closed": "Fechado",
-  "planner.calendar": "Escolher dia no calendário (30 dias)",
+  "planner.calendar": "Escolher dia no calendário (60 dias)",
   "planner.selected": "Selecionado: {day}, {date}",
   "planner.checking": "A verificar entrega disponível…",
   "planner.errPrefix": "Falha na verificação de entrega ({status}) — {detail}",

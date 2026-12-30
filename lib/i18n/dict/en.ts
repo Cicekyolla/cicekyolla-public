@@ -93,7 +93,7 @@ const en: Dict = {
   "planner.hint": "Select your address; we'll instantly show delivery days and time slots for your area.",
   "planner.chatDistrict": "In the chat we talked about {chat}, but your saved address is {saved}. Please choose the delivery address below.",
   "planner.closed": "Closed",
-  "planner.calendar": "Pick a day from the calendar (30 days)",
+  "planner.calendar": "Pick a day from the calendar (60 days)",
   "planner.selected": "Selected: {day}, {date}",
   "planner.checking": "Checking available delivery…",
   "planner.errPrefix": "Delivery check failed ({status}) — {detail}",

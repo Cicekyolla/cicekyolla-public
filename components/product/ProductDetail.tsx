@@ -399,7 +399,7 @@ export function ProductDetail({
             </section>
           )}
 
-          {/* Teslimat planlayıcı — adres + 30 gün takvim + banda endeksli slot (Delivery Engine V2).
+          {/* Teslimat planlayıcı — adres + 60 gün takvim + banda endeksli slot (Delivery Engine V2).
               id: mobil CTA kilitliyken buraya kaydırmak için çapa. */}
           <div id="cy-teslimat-planlayici" className="scroll-mt-24" />
           <DeliveryPlanner
