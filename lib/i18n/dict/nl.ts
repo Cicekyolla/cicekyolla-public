@@ -93,7 +93,7 @@ const nl: Dict = {
   "planner.hint": "Kies uw adres; we tonen direct bezorgdagen en tijdvakken voor uw gebied.",
   "planner.chatDistrict": "In de chat ging het over {chat}, maar uw opgeslagen adres is {saved}. Kies hieronder het bezorgadres.",
   "planner.closed": "Gesloten",
-  "planner.calendar": "Kies een dag in de kalender (30 dagen)",
+  "planner.calendar": "Kies een dag in de kalender (60 dagen)",
   "planner.selected": "Geselecteerd: {day}, {date}",
   "planner.checking": "Beschikbare bezorging controleren…",
   "planner.errPrefix": "Bezorgcontrole mislukt ({status}) — {detail}",

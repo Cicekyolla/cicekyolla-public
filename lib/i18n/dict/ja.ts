@@ -93,7 +93,7 @@ const ja: Dict = {
   "planner.hint": "住所を選ぶと、お住まいの地域の配達日と時間帯をすぐに表示します。",
   "planner.chatDistrict": "チャットでは{chat}についてお話ししましたが、保存済みの住所は{saved}です。下でお届け先住所を選択してください。",
   "planner.closed": "受付終了",
-  "planner.calendar": "カレンダーから日付を選ぶ（30日間）",
+  "planner.calendar": "カレンダーから日付を選ぶ（60日間）",
   "planner.selected": "選択中：{day}、{date}",
   "planner.checking": "配達可否を確認中…",
   "planner.errPrefix": "配達確認に失敗しました（{status}）— {detail}",

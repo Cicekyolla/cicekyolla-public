@@ -93,7 +93,7 @@ const de: Dict = {
   "planner.hint": "Wählen Sie Ihre Adresse; wir zeigen sofort Liefertage und Zeitfenster für Ihr Gebiet.",
   "planner.chatDistrict": "Im Chat ging es um {chat}, Ihre gespeicherte Adresse ist aber {saved}. Bitte wählen Sie unten die Lieferadresse.",
   "planner.closed": "Geschlossen",
-  "planner.calendar": "Tag im Kalender wählen (30 Tage)",
+  "planner.calendar": "Tag im Kalender wählen (60 Tage)",
   "planner.selected": "Ausgewählt: {day}, {date}",
   "planner.checking": "Verfügbare Lieferung wird geprüft…",
   "planner.errPrefix": "Lieferprüfung fehlgeschlagen ({status}) — {detail}",

@@ -93,7 +93,7 @@ const fr: Dict = {
   "planner.hint": "Sélectionnez votre adresse ; nous afficherons aussitôt les jours et créneaux de livraison de votre zone.",
   "planner.chatDistrict": "Dans le chat, nous avons parlé de {chat}, mais votre adresse enregistrée est {saved}. Choisissez l’adresse de livraison ci-dessous.",
   "planner.closed": "Fermé",
-  "planner.calendar": "Choisir un jour dans le calendrier (30 jours)",
+  "planner.calendar": "Choisir un jour dans le calendrier (60 jours)",
   "planner.selected": "Sélectionné : {day}, {date}",
   "planner.checking": "Vérification de la livraison disponible…",
   "planner.errPrefix": "Échec de la vérification ({status}) — {detail}",

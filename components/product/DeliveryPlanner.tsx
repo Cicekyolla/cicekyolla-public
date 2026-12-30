@@ -17,6 +17,7 @@ import AddressAutocomplete, { type AddressResult } from "@/components/delivery/A
 import DeliveryAlternatives from "@/components/product/DeliveryAlternatives";
 import { farZoneListingHref } from "@/lib/farZoneListing";
 import { readPendingDelivery, hasPendingAddress, PENDING_ADDRESS_EVENT } from "@/lib/pendingDelivery";
+import { calendarMonths } from "@/lib/deliveryCalendar";
 import { areaConflict, consumeConciergeSeed, dayOffsetFor, normalizeSlotLabel } from "@/lib/conciergeSeed";
 import { useI18n, Num } from "@/lib/i18n";
 import { localizeBandLabel } from "@/lib/deliveryBandLabel";
@@ -89,6 +90,7 @@ function makeFmts(intl: string) {
     fmtDay: new Intl.DateTimeFormat(intl, { day: "numeric", month: "long" }),
     fmtWd: new Intl.DateTimeFormat(intl, { weekday: "long" }),
     fmtWdShort: new Intl.DateTimeFormat(intl, { weekday: "short" }),
+    fmtMonth: new Intl.DateTimeFormat(intl, { month: "long", year: "numeric" }),
   };
 }
 
@@ -206,7 +208,7 @@ export default function DeliveryPlanner({ product, onSelect, onBlocked }: Props)
     if (seed.focus) window.setTimeout(() => rootRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }), 350);
   }, []);
 
-  const days = useMemo(() => Array.from({ length: 30 }, (_, i) => ({ offset: i, ...labelOf(i) })), [labelOf]);
+  const quickDays = useMemo(() => [0, 1, 2].map((i) => ({ offset: i, ...labelOf(i) })), [labelOf]);
 
   // POPUP → PDP: ortak kayıtta doğrulanmış adres varsa (Teslimat Adresi popup'ı / önceki PDP)
   // adres tekrar sorulmaz; aynı delivery-check motoru bu adresle çalışır. Slot/mode TAŞINMAZ
@@ -227,7 +229,6 @@ export default function DeliveryPlanner({ product, onSelect, onBlocked }: Props)
     window.addEventListener(PENDING_ADDRESS_EVENT, onPicked);
     return () => window.removeEventListener(PENDING_ADDRESS_EVENT, onPicked);
   }, []);
-  const quickDays = days.slice(0, 3);
 
   const check = useCallback(
     async (addr: AddressResult, offset: number) => {
@@ -470,7 +471,7 @@ export default function DeliveryPlanner({ product, onSelect, onBlocked }: Props)
             })}
           </div>
 
-          {/* 30 günlük takvim aç/kapa */}
+          {/* 60 günlük takvim aç/kapa — aynı gün sayısı iki ayda geçebildiği için ay başlıklı */}
           <button
             onClick={() => setShowCalendar((v) => !v)}
             className="mt-2 inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#7C3AED] hover:text-[#6D28D9] transition-colors"
@@ -481,8 +482,12 @@ export default function DeliveryPlanner({ product, onSelect, onBlocked }: Props)
           </button>
 
           {showCalendar && (
-            <div className="mt-2 rounded-xl border border-[#EDE9FE] bg-white p-2 grid grid-cols-5 gap-1.5">
-              {days.map((d) => (
+            <div className="mt-2 rounded-xl border border-[#EDE9FE] bg-white p-2 max-h-[340px] overflow-y-auto overscroll-contain">
+              {calendarMonths(new Date()).map((m) => (
+                <div key={m.key} className="mb-2 last:mb-0">
+                  <div className="px-1 pb-1.5 pt-1 text-[12px] font-bold text-[#374151]">{fmts.fmtMonth.format(m.days[0].date)}</div>
+                  <div className="grid grid-cols-5 gap-1.5">
+              {m.days.map((d) => (
                 <button
                   key={d.offset}
                   onClick={() => { setDayOffset(d.offset); setShowCalendar(false); }}
@@ -492,9 +497,12 @@ export default function DeliveryPlanner({ product, onSelect, onBlocked }: Props)
                       : "bg-[#FBFAFE] text-[#374151] border-transparent hover:border-[#C4B5FD]"
                   }`}
                 >
-                  <div className="text-[10.5px] font-semibold leading-none">{fmts.fmtWdShort.format(new Date(Date.now() + d.offset * 86400000))}</div>
-                  <div className="text-[12px] font-bold mt-0.5">{new Date(Date.now() + d.offset * 86400000).getDate()}</div>
+                  <div className="text-[10.5px] font-semibold leading-none">{fmts.fmtWdShort.format(d.date)}</div>
+                  <div className="text-[12px] font-bold mt-0.5">{d.date.getDate()}</div>
                 </button>
+              ))}
+                  </div>
+                </div>
               ))}
             </div>
           )}

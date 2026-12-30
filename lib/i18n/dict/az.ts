@@ -93,7 +93,7 @@ const az: Dict = {
   "planner.hint": "Ünvanınızı seçin; bölgənizə uyğun çatdırılma günü və saatlarını dərhal göstərək.",
   "planner.chatDistrict": "Söhbətdə {chat} barədə danışdıq, yadda saxlanmış ünvanınız isə {saved}. Çatdırılma ünvanını aşağıdan seçin.",
   "planner.closed": "Bağlandı",
-  "planner.calendar": "Təqvimdən gün seç (30 gün)",
+  "planner.calendar": "Təqvimdən gün seç (60 gün)",
   "planner.selected": "Seçilib: {day}, {date}",
   "planner.checking": "Uyğun çatdırılma yoxlanılır…",
   "planner.errPrefix": "Çatdırılma yoxlanışı uğursuz oldu ({status}) — {detail}",

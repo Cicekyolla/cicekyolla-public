@@ -93,7 +93,7 @@ const es: Dict = {
   "planner.hint": "Seleccione su dirección; mostraremos al instante los días y franjas de entrega de su zona.",
   "planner.chatDistrict": "En el chat hablamos de {chat}, pero su dirección guardada es {saved}. Elija abajo la dirección de entrega.",
   "planner.closed": "Cerrado",
-  "planner.calendar": "Elegir día en el calendario (30 días)",
+  "planner.calendar": "Elegir día en el calendario (60 días)",
   "planner.selected": "Seleccionado: {day}, {date}",
   "planner.checking": "Comprobando entrega disponible…",
   "planner.errPrefix": "Error al comprobar la entrega ({status}) — {detail}",

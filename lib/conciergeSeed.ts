@@ -8,6 +8,8 @@
 // arama metni olarak yazılır, müşteri yine haritadan seçer. Telefon / açık adres hiç taşınmaz.
 // ============================================================================
 
+import { CALENDAR_DAYS } from "./deliveryCalendar.ts";
+
 export const CONCIERGE_SEED_KEY = "cy_concierge_seed";
 export const CONCIERGE_SEED_TTL_MS = 30 * 60_000;
 
@@ -62,14 +64,14 @@ export function readSeed(raw: string | null | undefined, pathname: string, now: 
   } catch { return null; }
 }
 
-/** Bugünden (yerel takvim) hedef güne kaç gün (0-29); aralık dışı / geçmiş → null. */
+/** Bugünden (yerel takvim) hedef güne kaç gün (takvimde gösterilen aralık); aralık dışı / geçmiş → null. */
 export function dayOffsetFor(date: string | null, today: Date): number | null {
   if (!date || !ISO.test(date)) return null;
   const [y, m, d] = date.split("-").map(Number);
   const target = Date.UTC(y, m - 1, d);
   const base = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
   const diff = Math.round((target - base) / 86_400_000);
-  return diff >= 0 && diff <= 29 ? diff : null;
+  return diff >= 0 && diff < CALENDAR_DAYS ? diff : null;
 }
 
 /** İlçe adları karşılaştırması (büyük/küçük harf ve Türkçe karakter farkı yok sayılır). */

@@ -93,7 +93,7 @@ const zh: Dict = {
   "planner.hint": "选择地址后，我们会立即显示您所在区域的配送日期和时段。",
   "planner.chatDistrict": "聊天中我们说的是{chat}，但您保存的地址是{saved}。请在下方选择配送地址。",
   "planner.closed": "已关闭",
-  "planner.calendar": "从日历选择日期（30 天）",
+  "planner.calendar": "从日历选择日期（60 天）",
   "planner.selected": "已选：{day}，{date}",
   "planner.checking": "正在检查可用配送…",
   "planner.errPrefix": "配送检查失败（{status}）— {detail}",

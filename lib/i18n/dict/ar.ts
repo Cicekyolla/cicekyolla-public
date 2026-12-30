@@ -94,7 +94,7 @@ const ar: Dict = {
   "planner.hint": "اختر عنوانك؛ سنعرض فورًا أيام وأوقات التوصيل المتاحة لمنطقتك.",
   "planner.chatDistrict": "تحدثنا في المحادثة عن {chat}، لكن عنوانك المحفوظ هو {saved}. اختر عنوان التوصيل أدناه.",
   "planner.closed": "مغلق",
-  "planner.calendar": "اختر يومًا من التقويم (30 يومًا)",
+  "planner.calendar": "اختر يومًا من التقويم (60 يومًا)",
   "planner.selected": "المحدد: {day}، {date}",
   "planner.checking": "جارٍ التحقق من التوصيل المتاح…",
   "planner.errPrefix": "فشل التحقق من التوصيل ({status}) — {detail}",
