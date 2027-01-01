@@ -27,11 +27,11 @@ test("13 dil: kuruluş yılı yok, el yazısı kart yok, çoğul atölye ağı y
 test("Türkçe yüzeyler: 1986, el yazısı kart ve dayanaksız rakamlar yok", () => {
   const dosyalar = [
     "../app/page.tsx", "../app/layout.tsx", "../app/opengraph-image.tsx", "../app/hakkimizda/page.tsx", "../app/kurumsal/page.tsx",
-    "../app/api/site-map/data.ts", "../components/home/BrandStory.tsx", "../components/home/FlowerJourney.tsx",
+    "../app/api/site-map/data.ts", "../components/home/BrandStory.tsx", "../components/home/FlowerJourney.tsx", "../components/home/FeatureSplit.tsx",
     "../components/corporate/CorporateExperience.tsx", "../components/decor/DecorationExperience.tsx",
     "../components/global/v80/V80Sections.tsx", "../public/llms.txt",
   ];
-  for (const d of dosyalar) assert.doesNotMatch(oku(d), /1986|el yazısı|5\.000\+|150\+|%98|"500\+"|"12\+"|24\/7|7\/24|15–25 Yıl/, d);
+  for (const d of dosyalar) assert.doesNotMatch(oku(d), /1986|el yazısı|5\.000\+|150\+|%98|"500\+"|"12\+"|24\/7|7\/24|15–25 Yıl|tamamlanan proje/, d);
 });
 
 test("dekorasyon: müşteriye panel notu gösterilmez; bağlantısız video/tur bölümü basılmaz", () => {
