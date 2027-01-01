@@ -105,7 +105,7 @@ export function FeatureSplit() {
                   <br />
                   Dönüştürün
                 </h3>
-                <p className="text-white/60 text-sm mb-5">500+ tamamlanan proje. Otel, kafe, restoran, ofis — her mekan için premium çözümler.</p>
+                <p className="text-white/60 text-sm mb-5">Otel, kafe, restoran, ofis — her mekan için premium çözümler.</p>
                 <span className="inline-flex items-center gap-2 text-sm font-bold text-white border border-white/30 rounded-full px-5 py-2.5 group-hover:bg-white group-hover:text-[#7C3AED] transition-all w-fit">
                   Projeleri İncele <ArrowRight className="w-3.5 h-3.5" />
                 </span>
