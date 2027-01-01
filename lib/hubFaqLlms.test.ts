@@ -18,7 +18,7 @@ test("C9: FAQPage yalnız İstanbul hub'ında, 1. sayfada, SSS bölümü görün
 
 test("C10: llms.txt — TR bölümü aynen, İngilizce uluslararası bölüm + 13 dil hub + otel/hastane", () => {
   const t = oku("../public/llms.txt");
-  assert.ok(t.startsWith("# Çiçekyolla\n\n> Çiçekyolla, 1986 yılında kurulan"), "TR başlık aynen");
+  assert.ok(t.startsWith("# Çiçekyolla\n\n> Çiçekyolla, Maltepe / İstanbul'daki atölyesinde"), "TR başlık aynen");
   assert.ok(t.includes("## Sitemap\n- https://www.cicekyolla.com.tr/sitemap.xml\n"), "TR sitemap aynen");
   assert.ok(t.indexOf("## International customers (English)") > t.indexOf("## Sitemap"), "yeni bölüm sonda");
   const hubs = t.match(/\(https:\/\/www\.cicekyolla\.com\.tr\/(en|de|fr|nl|it|es|pt|az|ru|ar|zh|ja|ko)\/[^)]+\)/g) ?? [];

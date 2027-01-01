@@ -4,11 +4,11 @@ import { fetchSeoPage } from "@/lib/api";
 export const metadata: Metadata = {
   title: "Hakkımızda",
   alternates: { canonical: "/hakkimizda" },
-  description: "1986'dan bu yana çiçekçilik sanatı, taze çiçekler ve özenli teslimatla sevdiklerinize mutluluk ulaştırıyoruz.",
+  description: "Maltepe atölyemizde hazırladığımız taze çiçekler ve özenli teslimatla sevdiklerinize mutluluk ulaştırıyoruz.",
 };
 
 const FALLBACK = [
-  { title:"Hikâyemiz", text:"Ustalarımızın hazırladığı çiçekleri özenle kapınıza ulaştırıyoruz. 1986 yılından bu yana çiçekçilik sanatıyla sevdiklerinize mutluluk taşıyoruz. Siz mutluysanız, biz de mutluyuz." },
+  { title:"Hikâyemiz", text:"Ustalarımızın hazırladığı çiçekleri özenle kapınıza ulaştırıyoruz. Maltepe'deki atölyemizde çiçekçilik sanatıyla sevdiklerinize mutluluk taşıyoruz. Siz mutluysanız, biz de mutluyuz." },
   { title:"Kalite Politikamız", text:"En iyi malzemeleri ve taze, özel çiçekleri seçiyor; yüksek kalite standartlarında hazırladığımız ürünlerle %100 Gülümseme Garantisi sunuyoruz." },
   { title:"Misyonumuz", text:"En taze ve özel çiçeklerle müşterilerimizin duygularına dokunmak ve ürünü alan insanların yüzünde değeri ölçülemeyecek bir tebessüm bırakmak." },
   { title:"Vizyonumuz", text:"Daima iyi çiçekler, daima yeni modeller ve sürekli gelişim." },
@@ -23,7 +23,7 @@ export default async function AboutPage() {
   return (
     <main className="bg-[#FCFBFD] text-[#171221]">
       <section className="bg-[linear-gradient(135deg,#090014_0%,#16052C_55%,#2A0B52_100%)] px-5 py-20 text-white md:px-8 lg:py-28">
-        <div className="mx-auto max-w-[1180px]"><p className="mb-5 text-[10px] font-bold uppercase tracking-[0.34em] text-[#C084FC]">1986'dan beri çiçekçilik sanatı</p><h1 className="max-w-4xl text-4xl font-semibold leading-[1.08] md:text-6xl" style={{fontFamily:"var(--font-display)"}}>Duygularınızı çiçeklerle özenle ulaştırıyoruz.</h1><p className="mt-7 max-w-3xl text-[16px] leading-8 text-[#D7CDE3]">Her çiçek, en özel duyguların sessiz ama unutulmaz bir ifadesidir.</p></div>
+        <div className="mx-auto max-w-[1180px]"><p className="mb-5 text-[10px] font-bold uppercase tracking-[0.34em] text-[#C084FC]">Maltepe'de çiçekçilik sanatı</p><h1 className="max-w-4xl text-4xl font-semibold leading-[1.08] md:text-6xl" style={{fontFamily:"var(--font-display)"}}>Duygularınızı çiçeklerle özenle ulaştırıyoruz.</h1><p className="mt-7 max-w-3xl text-[16px] leading-8 text-[#D7CDE3]">Her çiçek, en özel duyguların sessiz ama unutulmaz bir ifadesidir.</p></div>
       </section>
       <section className="mx-auto max-w-[1180px] px-5 py-16 md:px-8 lg:py-24">
         <div className="grid gap-5 md:grid-cols-2">

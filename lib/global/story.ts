@@ -71,7 +71,7 @@ const en: StoryCopy = {
     sub: "You choose the feeling. Our Istanbul florists prepare it by hand. We deliver it to the person you love.",
     steps: [
       ["Far away, thinking of you.", "Anywhere in the world"],
-      ["Our Istanbul atelier.", "Nişantaşı, İstanbul"],
+      ["Our Istanbul atelier.", "Maltepe, İstanbul"],
       ["The person you love.", "Istanbul, Türkiye"],
     ],
   },
@@ -150,7 +150,7 @@ const de: StoryCopy = {
     sub: "Sie wählen das Gefühl. Unsere Floristen in Istanbul binden es von Hand. Wir bringen es zu dem Menschen, den Sie lieben.",
     steps: [
       ["Weit weg – und in Gedanken bei ihr.", "Überall auf der Welt"],
-      ["Unser Atelier in Istanbul.", "Nişantaşı, Istanbul"],
+      ["Unser Atelier in Istanbul.", "Maltepe, Istanbul"],
       ["Der Mensch, den Sie lieben.", "Istanbul, Türkei"],
     ],
   },
@@ -229,7 +229,7 @@ const fr: StoryCopy = {
     sub: "Vous choisissez l'émotion. Nos fleuristes à Istanbul la composent à la main. Nous la livrons à la personne que vous aimez.",
     steps: [
       ["Loin, et pourtant je pense à toi.", "Partout dans le monde"],
-      ["Notre atelier à Istanbul.", "Nişantaşı, Istanbul"],
+      ["Notre atelier à Istanbul.", "Maltepe, Istanbul"],
       ["La personne que vous aimez.", "Istanbul, Turquie"],
     ],
   },
@@ -308,7 +308,7 @@ const nl: StoryCopy = {
     sub: "U kiest het gevoel. Onze bloemisten in Istanbul binden het met de hand. Wij bezorgen het bij de persoon van wie u houdt.",
     steps: [
       ["Ver weg, en toch aan je denken.", "Overal ter wereld"],
-      ["Ons atelier in Istanbul.", "Nişantaşı, Istanbul"],
+      ["Ons atelier in Istanbul.", "Maltepe, Istanbul"],
       ["De persoon van wie u houdt.", "Istanbul, Turkije"],
     ],
   },
@@ -387,7 +387,7 @@ const it: StoryCopy = {
     sub: "Voi scegliete l'emozione. I nostri fioristi a Istanbul la compongono a mano. Noi la consegniamo alla persona che amate.",
     steps: [
       ["Lontano, eppure ti penso.", "Ovunque nel mondo"],
-      ["Il nostro atelier a Istanbul.", "Nişantaşı, Istanbul"],
+      ["Il nostro atelier a Istanbul.", "Maltepe, Istanbul"],
       ["La persona che amate.", "Istanbul, Turchia"],
     ],
   },
@@ -466,7 +466,7 @@ const es: StoryCopy = {
     sub: "Usted elige el sentimiento. Nuestros floristas en Estambul lo preparan a mano. Nosotros lo entregamos a la persona que quiere.",
     steps: [
       ["Lejos, pero pensando en ti.", "Desde cualquier lugar del mundo"],
-      ["Nuestro taller en Estambul.", "Nişantaşı, Estambul"],
+      ["Nuestro taller en Estambul.", "Maltepe, Estambul"],
       ["La persona que quiere.", "Estambul, Turquía"],
     ],
   },
@@ -545,7 +545,7 @@ const pt: StoryCopy = {
     sub: "Você escolhe o sentimento. Os nossos floristas em Istambul preparam-no à mão. Nós entregamo-lo à pessoa que ama.",
     steps: [
       ["Longe, e a pensar em ti.", "Em qualquer parte do mundo"],
-      ["O nosso atelier em Istambul.", "Nişantaşı, Istambul"],
+      ["O nosso atelier em Istambul.", "Maltepe, Istambul"],
       ["A pessoa que ama.", "Istambul, Turquia"],
     ],
   },
@@ -624,7 +624,7 @@ const az: StoryCopy = {
     sub: "Siz hissi seçirsiniz. İstanbuldakı floristlərimiz onu əl ilə hazırlayır. Biz sevdiyiniz insana çatdırırıq.",
     steps: [
       ["Uzaqda, amma səni düşünürəm.", "Dünyanın istənilən yerindən"],
-      ["İstanbuldakı emalatxanamız.", "Nişantaşı, İstanbul"],
+      ["İstanbuldakı emalatxanamız.", "Maltepe, İstanbul"],
       ["Sevdiyiniz insan.", "İstanbul, Türkiyə"],
     ],
   },
@@ -703,7 +703,7 @@ const ru: StoryCopy = {
     sub: "Вы выбираете чувство. Наши флористы в Стамбуле собирают его вручную. Мы вручаем его человеку, которого вы любите.",
     steps: [
       ["Далеко — и всё же думаю о тебе.", "Из любой точки мира"],
-      ["Наша мастерская в Стамбуле.", "Нишанташи, Стамбул"],
+      ["Наша мастерская в Стамбуле.", "Малтепе, Стамбул"],
       ["Человек, которого вы любите.", "Стамбул, Турция"],
     ],
   },
@@ -782,7 +782,7 @@ const ar: StoryCopy = {
     sub: "أنت تختار الشعور. منسّقونا في إسطنبول يحضّرونه يدويًا. ونحن نسلّمه لمن تحب.",
     steps: [
       ["بعيد، ومع ذلك أفكر فيك.", "من أي مكان في العالم"],
-      ["ورشتنا في إسطنبول.", "نيشانتاشي، إسطنبول"],
+      ["ورشتنا في إسطنبول.", "مالتيبي، إسطنبول"],
       ["الشخص الذي تحبه.", "إسطنبول، تركيا"],
     ],
   },
@@ -861,7 +861,7 @@ const zh: StoryCopy = {
     sub: "您选择心意，我们的伊斯坦布尔花艺师亲手完成，我们把它送到您爱的人手中。",
     steps: [
       ["身在远方，心在你处。", "世界任何角落"],
-      ["我们在伊斯坦布尔的工作室。", "尼相塔什，伊斯坦布尔"],
+      ["我们在伊斯坦布尔的工作室。", "马尔泰佩，伊斯坦布尔"],
       ["您所爱的人。", "土耳其，伊斯坦布尔"],
     ],
   },
@@ -940,7 +940,7 @@ const ja: StoryCopy = {
     sub: "あなたが気持ちを選び、イスタンブールのフローリストが手で束ね、大切な方へお届けします。",
     steps: [
       ["遠くにいても、あなたを想って。", "世界のどこからでも"],
-      ["イスタンブールの工房。", "ニシャンタシュ、イスタンブール"],
+      ["イスタンブールの工房。", "マルテペ、イスタンブール"],
       ["あなたの大切な方。", "トルコ、イスタンブール"],
     ],
   },
@@ -1019,7 +1019,7 @@ const ko: StoryCopy = {
     sub: "마음은 당신이 고르고, 이스탄불 플로리스트가 손으로 만들고, 저희가 사랑하는 분께 전합니다.",
     steps: [
       ["멀리 있어도, 당신을 생각합니다.", "세계 어디에서든"],
-      ["이스탄불의 저희 작업실.", "니샨타시, 이스탄불"],
+      ["이스탄불의 저희 작업실.", "말테페, 이스탄불"],
       ["당신이 사랑하는 사람.", "튀르키예 이스탄불"],
     ],
   },

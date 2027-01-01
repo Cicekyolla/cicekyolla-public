@@ -131,14 +131,13 @@ function HomeJsonLd({ logoUrl, identity }: { logoUrl: string; identity: SiteIden
       "@context": "https://schema.org",
       // TEK DAMAR (25 Eyl 2026): Organization + Florist, tam NAP, saat, harita, GBP bağı — Admin hero.config → resolveSiteIdentity.
       ...floristLocalFields(identity),
-     foundingDate: "1986",
-      slogan: "1986'dan beri, her çiçekte bir usta dokunuşu.",
+      slogan: "Her çiçekte bir usta dokunuşu.",
       knowsAbout: ["Çiçek tasarımı", "Özel tasarım buket ve aranjman", "Saksı bitkileri toptan ve perakende", "Canlı ve yapay çiçek dekorasyonu", "Peyzaj tasarım ve bakım", "Düğün, davet ve kurumsal organizasyon çiçekçiliği", "Online çiçek gönderimi"],
       areaServed: [{ "@type": "City", name: "İstanbul" }, { "@type": "Country", name: "Türkiye" }],
       url: SITE_URL,
       logo: logoUrl,
       description:
-        "Çiçekyolla, 1986 yılında kurulan, çiçekçilik sektöründe kırk yıla yaklaşan tecrübeye sahip köklü bir markadır. Özel tasarım buket ve aranjmanlar, saksı bitkileri, düğün ve kurumsal organizasyon çiçekçiliği ile peyzaj tasarımı sunar. İstanbul'da aynı gün, Türkiye genelinde güvenli kargo ile teslimat.",
+        "Çiçekyolla, Maltepe / İstanbul'daki atölyesinde çiçek hazırlayan bir çiçekçi ve çiçek gönderim markasıdır. Özel tasarım buket ve aranjmanlar, saksı bitkileri, düğün ve kurumsal organizasyon çiçekçiliği ile peyzaj tasarımı sunar. İstanbul'da aynı gün, Türkiye genelinde güvenli kargo ile teslimat.",
       contactPoint: {
         "@type": "ContactPoint",
         telephone: "+90-507-441-3474",

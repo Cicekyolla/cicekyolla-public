@@ -11,11 +11,11 @@ export const it: V80Copy = {
     body: "Ovunque tu sia nel mondo — il nostro atelier locale lo prepara e lo lascia alla loro porta. Tu dici solo chi ami e dove si trova.",
     cta: "Vedi i fiori", cta2: "Come funziona?",
     occasion: "Occasione", occasionAny: "Scegli un'occasione", date: "Data di consegna", datePick: "Scegli una data", where: "Dove", whereEmpty: "Scegli un indirizzo di consegna", whereChange: "Cambia indirizzo",
-    sameDay: "Consegna in giornata nei quartieri idonei di Istanbul", cargo: "Spedizione in tutta la Turchia · 1–3 giorni lavorativi", founded: "Dal 1986 — con atelier locali in tutta la Turchia",
+    sameDay: "Consegna in giornata nei quartieri idonei di Istanbul", cargo: "Spedizione in tutta la Turchia · 1–3 giorni lavorativi", founded: "Preparato nel nostro atelier di Istanbul — consegnato in tutta la Turchia",
     statusOpen: "La consegna in giornata è ancora disponibile oggi per questo indirizzo", statusClosed: "Gli ordini in giornata di oggi sono chiusi — la consegna per domani è aperta",
   },
-  ticker: { hand: "Legato a mano · da un atelier locale", since: "Dal 1986 · verso la Turchia", fresh: "Appena tagliato · fresco di giornata", world: "Ordinato dal mondo · consegnato alla porta", types: "Rose · Peonie · Tulipani · Di stagione", care: "Ogni bouquet preparato con cura" },
-  trustMini: { ssl: "Pagamento crittografato SSL", whatsapp: "Assistenza WhatsApp", since: "Dal 1986" },
+  ticker: { hand: "Legato a mano · da un atelier locale", since: "In giornata a Istanbul · con corriere in tutta la Turchia", fresh: "Appena tagliato · fresco di giornata", world: "Ordinato dal mondo · consegnato alla porta", types: "Rose · Peonie · Tulipani · Di stagione", care: "Ogni bouquet preparato con cura" },
+  trustMini: { ssl: "Pagamento crittografato SSL", whatsapp: "Assistenza WhatsApp", since: "In giornata a Istanbul" },
   discovery: {
     eyebrow: "Troviamolo insieme",
     groups: { who: "Per chi è?", occasion: "Per quale occasione?", what: "Cosa vuoi mandare?", where: "Dove in Turchia?" },
@@ -36,7 +36,7 @@ export const it: V80Copy = {
       cities: { label: "Antalya · Muğla · İzmir", title: "Città costiere", sub: "Fiori confezionati freschi verso il Mediterraneo e l'Egeo, spediti all'indirizzo che scegli." },
     },
   },
-  collections: { eyebrow: "Collezioni", title: "Troviamo quello che cerchi", sub: "I nostri atelier locali preparano ogni bouquet a mano. Il giorno della consegna lascia l'atelier e raggiunge la porta di chi ami.", view: "Vedi →" },
+  collections: { eyebrow: "Collezioni", title: "Troviamo quello che cerchi", sub: "Il nostro atelier di Istanbul prepara ogni bouquet a mano. Il giorno della consegna lascia l'atelier e raggiunge la porta di chi ami.", view: "Vedi →" },
   mood: {
     eyebrow: "Sentimento e occasione", title: "Cosa vuoi dire?",
     items: {
@@ -48,7 +48,7 @@ export const it: V80Copy = {
     },
   },
   card: {
-    eyebrow: "Biglietto scritto a mano — gratuito", title: "Cosa scriviamo sul tuo biglietto?", sub: "Scrivi il tuo messaggio al momento del pagamento; noi lo ricopiamo a mano su un biglietto inserito nel bouquet.", note: "Messaggio aggiunto al pagamento · fino a 200 caratteri", preview: "Il tuo messaggio apparirà qui…", brand: "ÇiçekYolla", cta: "Scegli i fiori con questo messaggio →",
+    eyebrow: "Biglietto con il tuo messaggio — gratuito", title: "Cosa scriviamo sul tuo biglietto?", sub: "Scrivi il tuo messaggio al momento del pagamento; noi lo riportiamo su un biglietto inserito nel bouquet.", note: "Messaggio aggiunto al pagamento · fino a 200 caratteri", preview: "Il tuo messaggio apparirà qui…", brand: "ÇiçekYolla", cta: "Scegli i fiori con questo messaggio →",
     occasions: { love: "Amore", birthday: "Compleanno", sorry: "Scusa", thanks: "Grazie", condolence: "Condoglianze", getwell: "Guarisci presto" },
     lines: {
       love: ["Ti penso.", "Che bello che esisti.", "Sono lontano, ma il mio cuore è lì.", "Oggi è tuo."],
@@ -62,15 +62,15 @@ export const it: V80Copy = {
   destinations: { eyebrow: "Destinazioni di consegna", title: "Dove lo mandiamo?", sameDay: "In giornata", cargo: "Spedizione", districts: "{n} quartieri", subs: { istanbul: "Europa e Anatolia", antalya: "Costa mediterranea", mugla: "Bodrum, Marmaris, Fethiye", izmir: "Perla dell'Egeo" } },
   journey: {
     title1: "Ordina da qualsiasi parte del mondo.", title2: "Consegnato in Turchia.", body: "Ovunque tu sia — fai l'ordine, il nostro atelier lo prepara.",
-    bullets: ["Pagamento crittografato SSL · checkout sicuro", "Assistenza WhatsApp · tracciamento ordine", "Dal 1986, in tutta la Turchia"], cta: "Ordina ora",
+    bullets: ["Pagamento crittografato SSL · checkout sicuro", "Assistenza WhatsApp · tracciamento ordine", "In giornata a Istanbul · con corriere in tutta la Turchia"], cta: "Ordina ora",
     steps: [
       { t: "Inizia nel mondo", d: "Ovunque tu sia. Il tuo ordine inizia." },
-      { t: "Preparato in Turchia", d: "Il nostro atelier locale più vicino lo prepara con cura. Appena tagliato, in giornata." },
+      { t: "Preparato in Turchia", d: "Il nostro atelier di Istanbul lo prepara con cura. Appena tagliato, in giornata." },
       { t: "Arriva alla loro porta", d: "Confezionato fresco, fatto a mano. All'indirizzo che scegli, alla velocità che scegli." },
       { t: "Lo sai anche tu", d: "Preparato · In viaggio · Consegnato. Ti teniamo aggiornato." },
     ],
-    quote: "Dal 1986 lavoriamo con fioristi locali in tutta la Turchia. Il tuo ordine è preparato da mani locali e consegnato alla porta di chi ami.",
-    help: "Aiuto e assistenza", wa: "Scrivi su WhatsApp", waNote: "Risposte nella tua lingua · Ora della Turchia", facts: { founded: "Fondata nel", local: "Rete di atelier" },
+    quote: "Il tuo ordine è preparato a mano nel nostro atelier di Istanbul e consegnato alla porta di chi ami.",
+    help: "Aiuto e assistenza", wa: "Scrivi su WhatsApp", waNote: "Risposte nella tua lingua · Ora della Turchia", facts: { founded: "Distretti di Istanbul", local: "Province con corriere" },
   },
   reviews: { eyebrow: "Recensioni dei clienti", title: "Lo raccontano loro.", source: "Recensioni Google reali" },
   cta: { eyebrow: "Pronto?", title1: "Manda qualcosa oggi.", titleEm: "La distanza non è un ostacolo per l'amore.", body: "Ovunque tu sia, fai il tuo ordine. I fiori preparati nel nostro atelier di Istanbul vengono consegnati in giornata nei quartieri idonei e spediti in tutta la Turchia.", button: "Manda ora →", bullets: ["Istanbul · Consegna in giornata", "Tutta la Turchia · Fiori freschi con spedizione"] },
@@ -82,7 +82,7 @@ export const it: V80Copy = {
   },
   content: { faq: "Domande frequenti", more: "Leggi di più" },
   footer: {
-    journey: "Mondo → ÇiçekYolla → Turchia → Atelier locale → Fiori → Persone → Ricordo", tagline1: "Dal 1986.", tagline2: "Ogni fiore, in mani locali.", since: "dal 1986",
+    journey: "Mondo → ÇiçekYolla → Turchia → Atelier locale → Fiori → Persone → Ricordo", tagline1: "Da Istanbul.", tagline2: "Ogni fiore, in mani locali.", since: "Maltepe, Istanbul",
     shop: "Negozio", all: "Tutti i prodotti", help: "Aiuto", how: "Come funziona", areas: "Destinazioni di consegna", whatsapp: "Assistenza WhatsApp", faq: "FAQ",
     deliver: "Consegna", follow: "Seguici", contact: "Contatti", country: "Turchia", cta: "Invia fiori", rights: "© {year} ÇiçekYolla. Tutti i diritti riservati.", cookies: "Preferenze cookie", hours: "Tutti i giorni {opens}–{closes}",
   },
@@ -98,11 +98,11 @@ export const es: V80Copy = {
     body: "Estés donde estés — nuestro taller local lo prepara y lo deja en su puerta. Tú solo dices a quién quieres y dónde está.",
     cta: "Ver las flores", cta2: "¿Cómo funciona?",
     occasion: "Ocasión", occasionAny: "Elige una ocasión", date: "Fecha de entrega", datePick: "Elige una fecha", where: "A dónde", whereEmpty: "Elige una dirección de entrega", whereChange: "Cambiar dirección",
-    sameDay: "Entrega el mismo día en los distritos habilitados de Estambul", cargo: "Envío a toda Turquía · 1–3 días laborables", founded: "Desde 1986 — con talleres locales en toda Turquía",
+    sameDay: "Entrega el mismo día en los distritos habilitados de Estambul", cargo: "Envío a toda Turquía · 1–3 días laborables", founded: "Preparado en nuestro taller de Estambul — entregado en toda Turquía",
     statusOpen: "La entrega el mismo día sigue disponible hoy para esta dirección", statusClosed: "Los pedidos del mismo día ya cerraron hoy — la entrega de mañana está abierta",
   },
-  ticker: { hand: "Atado a mano · de un taller local", since: "Desde 1986 · a Turquía", fresh: "Recién cortado · fresco del día", world: "Pedido desde el mundo · entregado en la puerta", types: "Rosas · Peonías · Tulipanes · De temporada", care: "Cada ramo preparado con cuidado" },
-  trustMini: { ssl: "Pago cifrado SSL", whatsapp: "Soporte por WhatsApp", since: "Desde 1986" },
+  ticker: { hand: "Atado a mano · de un taller local", since: "El mismo día en Estambul · por paquetería en toda Turquía", fresh: "Recién cortado · fresco del día", world: "Pedido desde el mundo · entregado en la puerta", types: "Rosas · Peonías · Tulipanes · De temporada", care: "Cada ramo preparado con cuidado" },
+  trustMini: { ssl: "Pago cifrado SSL", whatsapp: "Soporte por WhatsApp", since: "El mismo día en Estambul" },
   discovery: {
     eyebrow: "Encontrémoslo juntos",
     groups: { who: "¿Para quién es?", occasion: "¿Qué ocasión?", what: "¿Qué quieres enviar?", where: "¿A dónde en Turquía?" },
@@ -123,7 +123,7 @@ export const es: V80Copy = {
       cities: { label: "Antalya · Muğla · İzmir", title: "Ciudades costeras", sub: "Flores empaquetadas frescas al Mediterráneo y al Egeo, enviadas a la dirección que elijas." },
     },
   },
-  collections: { eyebrow: "Colecciones", title: "Encontremos lo que buscas", sub: "Nuestros talleres locales preparan cada ramo a mano. El día de la entrega sale del taller y llega a la puerta de quienes amas.", view: "Ver →" },
+  collections: { eyebrow: "Colecciones", title: "Encontremos lo que buscas", sub: "Nuestro taller de Estambul prepara cada ramo a mano. El día de la entrega sale del taller y llega a la puerta de quienes amas.", view: "Ver →" },
   mood: {
     eyebrow: "Sentimiento y ocasión", title: "¿Qué quieres decir?",
     items: {
@@ -135,7 +135,7 @@ export const es: V80Copy = {
     },
   },
   card: {
-    eyebrow: "Tarjeta escrita a mano — gratis", title: "¿Qué escribimos en tu tarjeta?", sub: "Escribes tu mensaje al pagar; nosotros lo copiamos a mano en una tarjeta que va dentro del ramo.", note: "El mensaje se añade al pagar · hasta 200 caracteres", preview: "Tu mensaje aparecerá aquí…", brand: "ÇiçekYolla", cta: "Elegir flores con este mensaje →",
+    eyebrow: "Tarjeta con tu mensaje — gratis", title: "¿Qué escribimos en tu tarjeta?", sub: "Escribes tu mensaje al pagar; nosotros lo ponemos en una tarjeta que va dentro del ramo.", note: "El mensaje se añade al pagar · hasta 200 caracteres", preview: "Tu mensaje aparecerá aquí…", brand: "ÇiçekYolla", cta: "Elegir flores con este mensaje →",
     occasions: { love: "Amor", birthday: "Cumpleaños", sorry: "Perdón", thanks: "Gracias", condolence: "Condolencias", getwell: "Que te mejores" },
     lines: {
       love: ["Pienso en ti.", "Qué bien que existas.", "Estoy lejos, pero mi corazón está ahí.", "Hoy es tuyo."],
@@ -149,15 +149,15 @@ export const es: V80Copy = {
   destinations: { eyebrow: "Destinos de entrega", title: "¿A dónde lo enviamos?", sameDay: "Mismo día", cargo: "Envío", districts: "{n} distritos", subs: { istanbul: "Europa y Anatolia", antalya: "Costa mediterránea", mugla: "Bodrum, Marmaris, Fethiye", izmir: "Perla del Egeo" } },
   journey: {
     title1: "Pide desde cualquier lugar del mundo.", title2: "Entregado en Turquía.", body: "Estés donde estés — haz el pedido y nuestro taller lo prepara.",
-    bullets: ["Pago cifrado SSL · compra segura", "Soporte por WhatsApp · seguimiento del pedido", "Desde 1986, en toda Turquía"], cta: "Pedir ahora",
+    bullets: ["Pago cifrado SSL · compra segura", "Soporte por WhatsApp · seguimiento del pedido", "El mismo día en Estambul · por paquetería en toda Turquía"], cta: "Pedir ahora",
     steps: [
       { t: "Empieza en el mundo", d: "Estés donde estés. Tu pedido comienza." },
-      { t: "Se prepara en Turquía", d: "Nuestro taller local más cercano lo prepara con cuidado. Recién cortado, en el día." },
+      { t: "Se prepara en Turquía", d: "Nuestro taller de Estambul lo prepara con cuidado. Recién cortado, en el día." },
       { t: "Llega a su puerta", d: "Empaquetado fresco, hecho a mano. A la dirección que elijas, a la velocidad que elijas." },
       { t: "Tú también lo sabes", d: "Preparado · En camino · Entregado. Te mantenemos informado." },
     ],
-    quote: "Desde 1986 trabajamos con floristas locales en toda Turquía. Tu pedido se prepara en manos locales y se entrega en la puerta de quienes amas.",
-    help: "Ayuda y soporte", wa: "Escribir por WhatsApp", waNote: "Respuesta en tu idioma · Hora de Turquía", facts: { founded: "Fundada en", local: "Red de talleres" },
+    quote: "Tu pedido se prepara a mano en nuestro taller de Estambul y se entrega en la puerta de quienes amas.",
+    help: "Ayuda y soporte", wa: "Escribir por WhatsApp", waNote: "Respuesta en tu idioma · Hora de Turquía", facts: { founded: "Distritos de Estambul", local: "Provincias por paquetería" },
   },
   reviews: { eyebrow: "Opiniones de clientes", title: "Ellos lo cuentan.", source: "Reseñas reales de Google" },
   cta: { eyebrow: "¿Listo?", title1: "Envía algo hoy.", titleEm: "La distancia no es obstáculo para el amor.", body: "Estés donde estés, haz tu pedido. Las flores preparadas en nuestro taller de Estambul se entregan el mismo día en los distritos habilitados y se envían a toda Turquía.", button: "Enviar ahora →", bullets: ["Estambul · Entrega el mismo día", "Toda Turquía · Flores frescas por envío"] },
@@ -169,7 +169,7 @@ export const es: V80Copy = {
   },
   content: { faq: "Preguntas frecuentes", more: "Leer más" },
   footer: {
-    journey: "Mundo → ÇiçekYolla → Turquía → Taller local → Flores → Personas → Recuerdo", tagline1: "Desde 1986.", tagline2: "Cada flor, en manos locales.", since: "desde 1986",
+    journey: "Mundo → ÇiçekYolla → Turquía → Taller local → Flores → Personas → Recuerdo", tagline1: "Desde Estambul.", tagline2: "Cada flor, en manos locales.", since: "Maltepe, Estambul",
     shop: "Tienda", all: "Todos los productos", help: "Ayuda", how: "Cómo funciona", areas: "Destinos de entrega", whatsapp: "Soporte por WhatsApp", faq: "Preguntas frecuentes",
     deliver: "Entrega", follow: "Síguenos", contact: "Contacto", country: "Turquía", cta: "Enviar flores", rights: "© {year} ÇiçekYolla. Todos los derechos reservados.", cookies: "Preferencias de cookies", hours: "Todos los días {opens}–{closes}",
   },
@@ -185,11 +185,11 @@ export const pt: V80Copy = {
     body: "Onde quer que esteja — o nosso atelier local prepara e deixa à porta. Só nos diz quem ama e onde está.",
     cta: "Ver as flores", cta2: "Como funciona?",
     occasion: "Ocasião", occasionAny: "Escolher uma ocasião", date: "Data de entrega", datePick: "Escolher uma data", where: "Para onde", whereEmpty: "Escolher uma morada de entrega", whereChange: "Alterar morada",
-    sameDay: "Entrega no mesmo dia nos distritos elegíveis de Istambul", cargo: "Envio para toda a Turquia · 1–3 dias úteis", founded: "Desde 1986 — com ateliers locais em toda a Turquia",
+    sameDay: "Entrega no mesmo dia nos distritos elegíveis de Istambul", cargo: "Envio para toda a Turquia · 1–3 dias úteis", founded: "Preparado no nosso atelier em Istambul — entregue em toda a Turquia",
     statusOpen: "A entrega no mesmo dia ainda está disponível hoje para esta morada", statusClosed: "As encomendas do dia já fecharam — a entrega no dia seguinte está aberta",
   },
-  ticker: { hand: "Atado à mão · de um atelier local", since: "Desde 1986 · para a Turquia", fresh: "Acabado de cortar · fresco do dia", world: "Encomendado do mundo · entregue à porta", types: "Rosas · Peónias · Tulipas · Da época", care: "Cada ramo preparado com cuidado" },
-  trustMini: { ssl: "Pagamento encriptado SSL", whatsapp: "Apoio por WhatsApp", since: "Desde 1986" },
+  ticker: { hand: "Atado à mão · de um atelier local", since: "No próprio dia em Istambul · por transportadora em toda a Turquia", fresh: "Acabado de cortar · fresco do dia", world: "Encomendado do mundo · entregue à porta", types: "Rosas · Peónias · Tulipas · Da época", care: "Cada ramo preparado com cuidado" },
+  trustMini: { ssl: "Pagamento encriptado SSL", whatsapp: "Apoio por WhatsApp", since: "No próprio dia em Istambul" },
   discovery: {
     eyebrow: "Vamos encontrar juntos",
     groups: { who: "Para quem é?", occasion: "Qual é a ocasião?", what: "O que quer enviar?", where: "Para onde na Turquia?" },
@@ -210,7 +210,7 @@ export const pt: V80Copy = {
       cities: { label: "Antalya · Muğla · İzmir", title: "Cidades costeiras", sub: "Flores embaladas frescas para o Mediterrâneo e o Egeu, enviadas para a morada que escolher." },
     },
   },
-  collections: { eyebrow: "Coleções", title: "Vamos encontrar o que procura", sub: "Os nossos ateliers locais fazem cada ramo à mão. No dia da entrega sai do atelier e chega à porta de quem ama.", view: "Ver →" },
+  collections: { eyebrow: "Coleções", title: "Vamos encontrar o que procura", sub: "O nosso atelier em Istambul faz cada ramo à mão. No dia da entrega sai do atelier e chega à porta de quem ama.", view: "Ver →" },
   mood: {
     eyebrow: "Sentimento e ocasião", title: "O que quer dizer?",
     items: {
@@ -222,7 +222,7 @@ export const pt: V80Copy = {
     },
   },
   card: {
-    eyebrow: "Cartão escrito à mão — grátis", title: "O que escrevemos no seu cartão?", sub: "Escreve a mensagem no pagamento; nós copiamo-la à mão num cartão colocado dentro do ramo.", note: "A mensagem é adicionada no pagamento · até 200 caracteres", preview: "A sua mensagem aparecerá aqui…", brand: "ÇiçekYolla", cta: "Escolher flores com esta mensagem →",
+    eyebrow: "Cartão com a sua mensagem — grátis", title: "O que escrevemos no seu cartão?", sub: "Escreve a mensagem no pagamento; nós colocamo-la num cartão que vai dentro do ramo.", note: "A mensagem é adicionada no pagamento · até 200 caracteres", preview: "A sua mensagem aparecerá aqui…", brand: "ÇiçekYolla", cta: "Escolher flores com esta mensagem →",
     occasions: { love: "Amor", birthday: "Aniversário", sorry: "Desculpa", thanks: "Obrigado", condolence: "Condolências", getwell: "As melhoras" },
     lines: {
       love: ["Penso em ti.", "Ainda bem que existes.", "Estou longe, mas o meu coração está aí.", "Hoje é teu."],
@@ -236,15 +236,15 @@ export const pt: V80Copy = {
   destinations: { eyebrow: "Destinos de entrega", title: "Para onde enviamos?", sameDay: "Mesmo dia", cargo: "Envio", districts: "{n} distritos", subs: { istanbul: "Europa e Anatólia", antalya: "Costa mediterrânica", mugla: "Bodrum, Marmaris, Fethiye", izmir: "Pérola do Egeu" } },
   journey: {
     title1: "Encomende de qualquer lugar do mundo.", title2: "Entregue na Turquia.", body: "Onde quer que esteja — faça a encomenda e o nosso atelier prepara.",
-    bullets: ["Pagamento encriptado SSL · checkout seguro", "Apoio por WhatsApp · rastreio da encomenda", "Desde 1986, em toda a Turquia"], cta: "Encomendar",
+    bullets: ["Pagamento encriptado SSL · checkout seguro", "Apoio por WhatsApp · rastreio da encomenda", "No próprio dia em Istambul · por transportadora em toda a Turquia"], cta: "Encomendar",
     steps: [
       { t: "Começa no mundo", d: "Onde quer que esteja. A sua encomenda começa." },
-      { t: "Preparado na Turquia", d: "O nosso atelier local mais próximo prepara com cuidado. Acabado de cortar, no dia." },
+      { t: "Preparado na Turquia", d: "O nosso atelier em Istambul prepara com cuidado. Acabado de cortar, no dia." },
       { t: "Chega à porta", d: "Embalado fresco, feito à mão. Para a morada que escolher, à velocidade que escolher." },
       { t: "Também fica a saber", d: "Preparado · A caminho · Entregue. Mantemo-lo informado." },
     ],
-    quote: "Desde 1986 trabalhamos com floristas locais em toda a Turquia. A sua encomenda é preparada por mãos locais e entregue à porta de quem ama.",
-    help: "Ajuda e apoio", wa: "Escrever no WhatsApp", waNote: "Resposta no seu idioma · Hora da Turquia", facts: { founded: "Fundada em", local: "Rede de ateliers" },
+    quote: "A sua encomenda é preparada à mão no nosso atelier em Istambul e entregue à porta de quem ama.",
+    help: "Ajuda e apoio", wa: "Escrever no WhatsApp", waNote: "Resposta no seu idioma · Hora da Turquia", facts: { founded: "Distritos de Istambul", local: "Províncias por transportadora" },
   },
   reviews: { eyebrow: "Opiniões de clientes", title: "Eles contam.", source: "Avaliações reais do Google" },
   cta: { eyebrow: "Pronto?", title1: "Envie algo hoje.", titleEm: "A distância não é obstáculo ao amor.", body: "Onde quer que esteja, faça a sua encomenda. As flores preparadas no nosso atelier de Istambul são entregues no mesmo dia nos distritos elegíveis e enviadas para toda a Turquia.", button: "Enviar agora →", bullets: ["Istambul · Entrega no mesmo dia", "Toda a Turquia · Flores frescas por envio"] },
@@ -256,7 +256,7 @@ export const pt: V80Copy = {
   },
   content: { faq: "Perguntas frequentes", more: "Ler mais" },
   footer: {
-    journey: "Mundo → ÇiçekYolla → Turquia → Atelier local → Flores → Pessoas → Memória", tagline1: "Desde 1986.", tagline2: "Cada flor, em mãos locais.", since: "desde 1986",
+    journey: "Mundo → ÇiçekYolla → Turquia → Atelier local → Flores → Pessoas → Memória", tagline1: "De Istambul.", tagline2: "Cada flor, em mãos locais.", since: "Maltepe, Istambul",
     shop: "Loja", all: "Todos os produtos", help: "Ajuda", how: "Como funciona", areas: "Destinos de entrega", whatsapp: "Suporte por WhatsApp", faq: "Perguntas frequentes",
     deliver: "Entrega", follow: "Siga-nos", contact: "Contacto", country: "Turquia", cta: "Enviar flores", rights: "© {year} ÇiçekYolla. Todos os direitos reservados.", cookies: "Preferências de cookies", hours: "Todos os dias {opens}–{closes}",
   },
@@ -272,11 +272,11 @@ export const az: V80Copy = {
     body: "Dünyanın harasında olursan ol — yerli emalatxanamız hazırlayır, sevdiklərinin qapısına çatdırır. Sən yalnız kimi sevdiyini və harada olduğunu de.",
     cta: "Gülləri gör", cta2: "Necə işləyir?",
     occasion: "Münasibət", occasionAny: "Münasibət seç", date: "Çatdırılma tarixi", datePick: "Tarix seç", where: "Haraya", whereEmpty: "Çatdırılma ünvanı seç", whereChange: "Ünvanı dəyiş",
-    sameDay: "Uyğun İstanbul rayonlarında elə həmin gün çatdırılma", cargo: "Türkiyə üzrə karqo · 1–3 iş günü", founded: "1986-dan bəri — Türkiyənin hər yerində yerli emalatxanalarla",
+    sameDay: "Uyğun İstanbul rayonlarında elə həmin gün çatdırılma", cargo: "Türkiyə üzrə karqo · 1–3 iş günü", founded: "İstanbuldakı emalatxanamızda hazırlanır — Türkiyənin hər yerinə çatdırılır",
     statusOpen: "Bu ünvan üçün bu gün həmin gün çatdırılma hələ mümkündür", statusClosed: "Bu günün həmin gün sifarişləri bağlandı — sabah çatdırılma açıqdır",
   },
-  ticker: { hand: "Əl ilə bağlanır · yerli emalatxanadan", since: "1986-dan bəri · Türkiyəyə", fresh: "Təzə kəsilmiş · günü günə", world: "Dünyadan sifariş · qapıya çatdırılma", types: "Qızılgül · Pion · Lalə · Mövsümi", care: "Hər buket diqqətlə hazırlanır" },
-  trustMini: { ssl: "SSL şifrəli ödəniş", whatsapp: "WhatsApp dəstəyi", since: "1986-dan bəri" },
+  ticker: { hand: "Əl ilə bağlanır · yerli emalatxanadan", since: "İstanbulda eyni gün · Türkiyənin hər yerinə karqo ilə", fresh: "Təzə kəsilmiş · günü günə", world: "Dünyadan sifariş · qapıya çatdırılma", types: "Qızılgül · Pion · Lalə · Mövsümi", care: "Hər buket diqqətlə hazırlanır" },
+  trustMini: { ssl: "SSL şifrəli ödəniş", whatsapp: "WhatsApp dəstəyi", since: "İstanbulda eyni gün" },
   discovery: {
     eyebrow: "Birlikdə tapaq",
     groups: { who: "Kimə göndərirsən?", occasion: "Hansı münasibətlə?", what: "Nə göndərmək istəyirsən?", where: "Türkiyədə haraya?" },
@@ -297,7 +297,7 @@ export const az: V80Copy = {
       cities: { label: "Antalya · Muğla · İzmir", title: "Sahil şəhərləri", sub: "Aralıq dənizi və Egey sahillərinə təzə qablaşdırılmış güllər, seçdiyin ünvana karqo ilə." },
     },
   },
-  collections: { eyebrow: "Kolleksiyalar", title: "Axtardığını tapaq", sub: "Yerli emalatxanalarımız hər buketi əl ilə hazırlayır. Çatdırılma günü emalatxanadan çıxır, sevdiklərinin qapısına çatır.", view: "Bax →" },
+  collections: { eyebrow: "Kolleksiyalar", title: "Axtardığını tapaq", sub: "İstanbuldakı emalatxanamız hər buketi əl ilə hazırlayır. Çatdırılma günü emalatxanadan çıxır, sevdiklərinin qapısına çatır.", view: "Bax →" },
   mood: {
     eyebrow: "Duyğu və münasibət", title: "Nə demək istəyirsən?",
     items: {
@@ -309,7 +309,7 @@ export const az: V80Copy = {
     },
   },
   card: {
-    eyebrow: "Əl yazısı kart — pulsuz", title: "Kartına nə yazaq?", sub: "Mesajını ödəniş addımında yazırsan; biz onu əl ilə karta yazıb buketə qoyuruq.", note: "Mesaj ödənişdə əlavə olunur · 200 simvola qədər", preview: "Mesajın burada görünəcək…", brand: "ÇiçekYolla", cta: "Bu mesajla gül seç →",
+    eyebrow: "Mesaj kartı — pulsuz", title: "Kartına nə yazaq?", sub: "Mesajını ödəniş addımında yazırsan; biz onu karta köçürüb buketə qoyuruq.", note: "Mesaj ödənişdə əlavə olunur · 200 simvola qədər", preview: "Mesajın burada görünəcək…", brand: "ÇiçekYolla", cta: "Bu mesajla gül seç →",
     occasions: { love: "Sevgi", birthday: "Ad günü", sorry: "Üzr", thanks: "Təşəkkür", condolence: "Başsağlığı", getwell: "Keçmiş olsun" },
     lines: {
       love: ["Səni düşünürəm.", "Yaxşı ki varsan.", "Uzaqdayam, amma ürəyim oradadır.", "Bu gün sənindir."],
@@ -323,15 +323,15 @@ export const az: V80Copy = {
   destinations: { eyebrow: "Çatdırılma nöqtələri", title: "Haraya göndərək?", sameDay: "Həmin gün", cargo: "Karqo", districts: "{n} rayon", subs: { istanbul: "Avropa və Anadolu", antalya: "Aralıq dənizi sahili", mugla: "Bodrum, Marmaris, Fethiye", izmir: "Egeyin incisi" } },
   journey: {
     title1: "Dünyanın harasından olursa olsun sifariş ver.", title2: "Türkiyədə çatdırılır.", body: "Harada olursan ol — sifarişi ver, emalatxanamız hazırlasın.",
-    bullets: ["SSL şifrəli ödəniş · təhlükəsiz ödəmə", "WhatsApp dəstəyi · sifariş izləmə", "1986-dan bəri Türkiyənin hər yerində"], cta: "Sifariş ver",
+    bullets: ["SSL şifrəli ödəniş · təhlükəsiz ödəmə", "WhatsApp dəstəyi · sifariş izləmə", "İstanbulda eyni gün · Türkiyənin hər yerinə karqo ilə"], cta: "Sifariş ver",
     steps: [
       { t: "Dünyadan başlayır", d: "Harada olursan ol. Sifarişin başlayır." },
-      { t: "Türkiyədə hazırlanır", d: "Ən yaxın yerli emalatxanamız diqqətlə hazırlayır. Təzə kəsilmiş, elə həmin gün." },
+      { t: "Türkiyədə hazırlanır", d: "İstanbuldakı emalatxanamız diqqətlə hazırlayır. Təzə kəsilmiş, elə həmin gün." },
       { t: "Qapısına çatır", d: "Təzə qablaşdırılmış, əl ilə hazırlanmış. Seçdiyin ünvana, seçdiyin sürətlə." },
       { t: "Sən də bilirsən", d: "Hazırlandı · Yola çıxdı · Çatdırıldı. Səni məlumatlandırırıq." },
     ],
-    quote: "1986-dan bəri Türkiyənin hər yerindəki yerli gülçülərlə işləyirik. Sifarişin yerli əllərdə hazırlanır, sevdiklərinin qapısına çatdırılır.",
-    help: "Kömək və dəstək", wa: "WhatsApp-dan yaz", waNote: "Öz dilinizdə cavab · Türkiyə vaxtı", facts: { founded: "Quruluş ili", local: "Emalatxana sistemi" },
+    quote: "Sifarişin İstanbuldakı emalatxanamızda əl ilə hazırlanır, sevdiklərinin qapısına çatdırılır.",
+    help: "Kömək və dəstək", wa: "WhatsApp-dan yaz", waNote: "Öz dilinizdə cavab · Türkiyə vaxtı", facts: { founded: "İstanbul rayonu", local: "Karqo ilə vilayət" },
   },
   reviews: { eyebrow: "Müştəri rəyləri", title: "Onlar danışdı.", source: "Həqiqi Google rəyləri" },
   cta: { eyebrow: "Hazırsan?", title1: "Bu gün bir şey göndər.", titleEm: "Məsafə sevgiyə maneə deyil.", body: "Harada olursan ol, sifarişini ver. İstanbul emalatxanamızda hazırlanan güllər uyğun rayonlara həmin gün, bütün Türkiyəyə isə karqo ilə çatdırılır.", button: "İndi göndər →", bullets: ["İstanbul · Həmin gün çatdırılma", "Bütün Türkiyə · Karqo ilə təzə gül"] },
@@ -343,7 +343,7 @@ export const az: V80Copy = {
   },
   content: { faq: "Tez-tez verilən suallar", more: "Daha çox oxu" },
   footer: {
-    journey: "Dünya → ÇiçekYolla → Türkiyə → Yerli emalatxana → Güllər → İnsanlar → Xatirə", tagline1: "1986-cı ildən.", tagline2: "Hər gül yerli əllərdə.", since: "1986-cı ildən",
+    journey: "Dünya → ÇiçekYolla → Türkiyə → Yerli emalatxana → Güllər → İnsanlar → Xatirə", tagline1: "İstanbuldan.", tagline2: "Hər gül yerli əllərdə.", since: "Maltepe, İstanbul",
     shop: "Mağaza", all: "Bütün məhsullar", help: "Kömək", how: "Necə işləyir", areas: "Çatdırılma istiqamətləri", whatsapp: "WhatsApp dəstəyi", faq: "Suallar",
     deliver: "Çatdırılma", follow: "İzləyin", contact: "Əlaqə", country: "Türkiyə", cta: "Gül göndər", rights: "© {year} ÇiçekYolla. Bütün hüquqlar qorunur.", cookies: "Kuki tənzimləmələri", hours: "Hər gün {opens}–{closes}",
   },
