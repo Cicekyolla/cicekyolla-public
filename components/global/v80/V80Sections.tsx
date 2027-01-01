@@ -225,8 +225,9 @@ export function V80Journey({ view }: { view: V80View }) {
             <p style={{ fontSize: "0.6875rem", color: "var(--v80-on-dark-muted)", marginTop: 5, letterSpacing: "0.02em" }}>{t["journey.waNote"]}</p>
           </div>
         </div>
+        {/* 1 Oca 2027 (sahip kararı): kuruluş yılı / "atölye ağı" yerine doğrulanabilir teslimat gerçeği — 39 İstanbul ilçesi, 81 il kargo. Metin anahtarları panel uyumu için aynı kaldı. */}
         <div style={{ display: "flex", gap: 44, borderTop: "1px solid rgba(250,248,245,0.06)", paddingTop: 32, marginTop: 28, alignItems: "flex-start", flexWrap: "wrap" }}>
-          {[["1986", t["journey.facts.founded"]], ["100%", t["journey.facts.local"]]].map(([v, l], i) => (
+          {[["39", t["journey.facts.founded"]], ["81", t["journey.facts.local"]]].map(([v, l], i) => (
             <div key={l} data-v80-reveal data-d={i}>
               <p className="v80-serif" style={{ fontSize: "2rem", fontWeight: 200, color: "var(--v80-bg)", letterSpacing: "-0.04em", lineHeight: 1, marginBottom: 8 }}>{v}</p>
               <p style={{ fontSize: "0.6875rem", fontWeight: 600, letterSpacing: "0.2em", textTransform: "uppercase", color: "var(--v80-on-dark-muted)" }}>{l}</p>

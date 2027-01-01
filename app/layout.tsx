@@ -55,7 +55,7 @@ export const metadata: Metadata = {
     template: "%s | ÇiçekYolla",
   },
   description:
-    "1986'dan beri premium çiçek tasarımları. İstanbul'da aynı gün teslimat, Türkiye genelinde 1–3 iş günü kargo.",
+    "Maltepe atölyemizden premium çiçek tasarımları. İstanbul'da aynı gün teslimat, Türkiye genelinde 1–3 iş günü kargo.",
   authors: [{ name: "ÇiçekYolla", url: SITE_URL }],
   creator: "ÇiçekYolla",
   publisher: "ÇiçekYolla",

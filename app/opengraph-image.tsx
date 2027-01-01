@@ -62,7 +62,7 @@ export default function OpenGraphImage() {
               textTransform: "uppercase",
             }}
           >
-            1986'dan beri premium çiçekçi
+            Maltepe · İstanbul çiçek atölyesi
           </div>
           <div
             style={{

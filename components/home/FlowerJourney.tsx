@@ -29,7 +29,7 @@ const STEPS = [
   {
     no: "03",
     title: "Paketlenir",
-    text: "Özel koruyucu ambalaj, zarif şerit ve el yazısı kart ile sipariş hediye gibi hazırlanır.",
+    text: "Özel koruyucu ambalaj, zarif şerit ve mesaj kartınız ile sipariş hediye gibi hazırlanır.",
     Icon: Gift,
   },
   {

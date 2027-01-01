@@ -66,7 +66,7 @@ export const categories: SiteMapCategory[] = [
   { title: "İzmir Teslimat", slug: "teslimat-bolgeleri", desc: "İzmir'e gönderilebilen çiçek ve hediyeleri genel teslimat rehberimizde keşfedin.", section: "Teslimat Bölgeleri", isPage: true },
   { title: "Türkiye Geneli Kargo", slug: "turkiye-geneli-kargo", desc: "Uygun ürünlerde Türkiye geneline 1–3 iş günü kargo.", section: "Teslimat Bölgeleri" },
 
-  { title: "Hakkımızda", slug: "hakkimizda", desc: "1986'dan beri İstanbul'da çiçekçilik tutkumuzu ve hikâyemizi keşfedin.", section: "Bilgi Sayfaları", isPage: true },
+  { title: "Hakkımızda", slug: "hakkimizda", desc: "İstanbul'da çiçekçilik tutkumuzu ve hikâyemizi keşfedin.", section: "Bilgi Sayfaları", isPage: true },
   { title: "İletişim", slug: "iletisim", desc: "ÇiçekYolla ekibine ulaşın; sipariş ve hizmetler hakkında destek alın.", section: "Bilgi Sayfaları", isPage: true },
   { title: "Blog", slug: "blog", desc: "Çiçek bakımı, hediye önerileri ve özel gün fikirlerini okuyun.", section: "Bilgi Sayfaları", isPage: true },
   { title: "Sıkça Sorulan Sorular", slug: "blog", desc: "Sipariş, teslimat ve ürünler hakkında faydalı yanıtlara ulaşın.", section: "Bilgi Sayfaları", isPage: true },
