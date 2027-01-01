@@ -1378,7 +1378,7 @@ export async function LocalePage({ locale, path, searchParams }: {
         {/* Release 1: locale ana sayfada da işletme şeması (TR ana sayfa ile aynı kaynak/düğüm). */}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: escapeJsonLdText(localeHomeJsonLd(identity, locale)) }} />
         <V80Page view={view} guide={<GlobalBlogRail locale={locale} posts={homepageBlogPosts(blogPosts)} />}
-          afterHero={locale === "de" ? <DeliveryFactsNote locale="de" variant="home" abroad /> : undefined} />
+          afterHero={<DeliveryFactsNote locale={locale} variant="home" abroad />} />
       </V80Shell>
     );
   }

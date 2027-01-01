@@ -55,7 +55,7 @@ test("bileşen ve motor okuyucuda sabit saat ya da ücretsiz vaadi yok — saatl
   assert.match(comp, /Teslimatlar saat \$\{b\.teslimatSonSaat\}'ye kadar yapılabilir/);
 });
 
-test("kapsam: TR İstanbul ilçe + mahalle sayfaları (kargo/uzak/belirsiz hariç), EN Kadıköy, DE iki sayfa, TR ana sayfa", () => {
+test("kapsam: TR İstanbul ilçe + mahalle sayfaları (kargo/uzak/belirsiz hariç), EN Kadıköy, DE İstanbul sayfası, TR + 13 dil ana sayfa", () => {
   const slug = readFileSync(new URL("../app/[...slug]/page.tsx", import.meta.url), "utf8");
   const home = readFileSync(new URL("../app/page.tsx", import.meta.url), "utf8");
   const global = readFileSync(new URL("./global/page.tsx", import.meta.url), "utf8");
@@ -63,7 +63,10 @@ test("kapsam: TR İstanbul ilçe + mahalle sayfaları (kargo/uzak/belirsiz hari�
   assert.equal((home.match(/<DeliveryFactsNote /g) ?? []).length, 2, "TR ana sayfa: CMS ve yedek düzen");
   assert.match(global, /loc\.district === "kadikoy"/);
   assert.match(global, /locale === "de" && row\.page_key === DESTINATION_ROOT/);
-  assert.match(global, /afterHero=\{locale === "de" \?/);
+  // 1 Oca 2027: son sipariş saati notu 13 dilin ana sayfasında (önceden yalnız DE); metin her dilde var.
+  assert.match(global, /afterHero=\{<DeliveryFactsNote locale=\{locale\} variant="home" abroad \/>\}/);
+  const comp = readFileSync(new URL("../components/DeliveryFactsNote.tsx", import.meta.url), "utf8");
+  for (const l of ["fr", "nl", "it", "es", "pt", "az", "ru", "ar", "zh", "ja", "ko"]) assert.match(comp, new RegExp(`\\n  ${l}: \\{\\n    cityTitle: `), l);
 });
 
 test("mahalle notu ilçe adını Türkçe harflerle yazar (39 ilçe, slug'dan türetilmiş 'Kadikoy' değil)", () => {
