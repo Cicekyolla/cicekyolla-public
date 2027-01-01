@@ -44,3 +44,12 @@ export function withMovedHtmlHrefs(html: string, redirects: RedirectMap): string
     return to && to !== normalizeInternalPath(path) ? `${attr}${q}${to}${rest ?? ""}${q}` : all;
   });
 }
+
+// EK (19 Ara 2026): İstanbul'da mahalle sayfaları yeni adrese taşındı; eski /istanbul/... adresi yönlendirme
+// haritasında yoksa o mahallenin sayfası yoktur (ör. "Nişantaşı", "Bomonti" resmi mahalle değil) → 404'e bağ verme, düz metin.
+// Diğer şehirlerde davranış aynen.
+export function neighborhoodHref(city:string,legacyPath:string,to:(p:string)=>string):string|null{
+ const target=to(legacyPath);
+ if(city==="İstanbul"&&target===legacyPath) return null;
+ return target;
+}
